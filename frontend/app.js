@@ -2396,6 +2396,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const [query, setQuery] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [quickQty, setQuickQty] = useState('');
+  const [quickUom, setQuickUom] = useState('pcs');
   const [quickPrice, setQuickPrice] = useState('');
   const skipCompletionRef = React.useRef(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -2894,10 +2895,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       // Print as soon as the receipt is on screen (next painted frame) instead of waiting on the
       // background refresh - no artificial delay, and still never before the receipt is rendered.
       if (printAfter || printerCfg.autoPrint) schedulePrint();
-      if (draftId) {
-        // Fire and forget: clearing the draft must not hold up the receipt.
-        client.del(`/api/drafts/${draftId}`).catch(() => {});
-      }
       // The save response already carries the saved invoice, so the screen is patched from it here
       // rather than pulling the whole store down again. A full /api/bootstrap fetch after every bill
       // was a second round trip the cashier waited through before the next one could start.
