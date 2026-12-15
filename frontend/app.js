@@ -2407,7 +2407,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const [cart, setCart] = useState(Array.isArray(restored.cart) ? restored.cart : []);
   // Which bill row the pointer/focus is on. Visual only - it never changes what is billed.
   const [focusIndex, setFocusIndex] = useState(-1);
-  const [draftId, setDraftId] = useState(restored.draftId || null);
   const [customerSearch, setCustomerSearch] = useState(restoredCustomerName);
   const [customerOpen, setCustomerOpen] = useState(false);
   const [customerIdx, setCustomerIdx] = useState(-1);
@@ -2711,7 +2710,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     const keepCustomerId = (options && options.keepCustomerId) || 'cus_walkin';
     setCart([]);
     setFocusIndex(-1);
-    setDraftId(null);
     setCustomerId(keepCustomerId);
     if (keepCustomerId === 'cus_walkin') setCustomerSearch('');
     setWalkInName('');
@@ -2744,8 +2742,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
         additionalDiscount: '',
         reference: '',
         extraCharge: { title: '', qty: '1', amount: '' },
-        draftId: null
-      });
+        });
     } catch (_) {}
   }
 
@@ -3054,62 +3051,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     addFromCode(code);
   }
 
-  async function saveDraft() {
-    if (!cart.length || cart.some(item => !(Number(item.qty) > 0))) {
-      flash(t('saveDraftFirst'));
-      return;
-    }
-    try {
-      const response = await client.post('/api/drafts', {
-        ...(draftId ? { id: draftId } : {}),
-        clientId: `client_${Date.now()}`,
-        customerId,
-        paymentType,
-        discount: discountNum,
-        additionalDiscount: addDiscNum,
-        receivedAmount: receivedNum,
-        reference,
-        charge: extraCharge,
-        items: cart
-      });
-      const saved = response.draft || response;
-      setDraftId(saved.id);
-      flash(t('draftSavedMsg'));
-      refresh();
-    } catch (err) {
-      setMessage(friendlyError(err));
-    }
-  }
-
-  async function deleteDraft(draft) {
-    const ok = await askConfirm(LANG === 'ur' ? `یہ ڈرافٹ ڈیلیٹ کریں؟` : t('deleteDraftConfirm'));
-    if (!ok) return;
-    try {
-      await client.del(`/api/drafts/${draft.id}`);
-      if (draftId === draft.id) setDraftId(null);
-      refresh();
-      flash(t('draftDeletedMsg'));
-    } catch (err) {
-      setMessage(friendlyError(err));
-    }
-  }
-
-  function loadDraft(draft) {
-    setDraftId(draft.id);
-    setCart((draft.items || []).map(item => ({ productId: item.productId || null, name: item.name, sku: item.sku || '', unit: item.unit || 'pcs', price: Number(item.price) || 0, qty: Number(item.qty) || 1, manual: !!item.manual, mode: 'qty' })));
-    if (draft.customerId) {
-      setCustomerId(draft.customerId);
-      setCustomerSearch((data.customers.find(c => c.id === draft.customerId) || {}).name || '');
-    }
-    setPaymentType(draft.paymentType === 'Credit' || draft.paymentType === 'Partial' ? (draft.paymentType === 'Partial' ? 'Partial' : 'Credit') : (draft.paymentType === 'Card' ? 'Card' : 'Cash'));
-    setDiscount(String(draft.discount || ''));
-    setAdditionalDiscount(String(draft.additionalDiscount || ''));
-    setReceivedInput(draft.receivedAmount ? String(draft.receivedAmount) : '');
-    setReference(draft.reference || '');
-    setExtraCharge(draft.charge ? { title: String(draft.charge.title || ''), qty: String(draft.charge.qty ?? '1'), amount: String(draft.charge.amount ?? '') } : { title: '', qty: '1', amount: '' });
-    setDraftsModal(false);
-    flash(t('draftLoadedMsg'));
-  }
 
   function setChargeField(key, value) {
     setExtraCharge(c => ({ ...c, [key]: value }));
@@ -3122,7 +3063,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
 
   function currentBillPreview() {
     return {
-      invoiceNo: draftId ? `${t('draftsLabel')} #${draftId}` : t('pendingInvoice'),
+      invoiceNo: t('pendingInvoice'),
       at: Date.now(),
       createdAt: new Date().toISOString(),
       customerName: (selectedCustomer && selectedCustomer.name) || (customerId === 'cus_walkin' ? walkInName.trim() : ''),
@@ -3153,8 +3094,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
 
   // Keep the open bill on the device, so changing tab and coming back never loses a half-entered sale.
   useEffect(() => {
-    saveJson(posDraftKey, { cart, customerId, walkInName, paymentType, receivedInput, discount, additionalDiscount, reference, extraCharge, draftId });
-  }, [cart, customerId, walkInName, paymentType, receivedInput, discount, additionalDiscount, reference, extraCharge, draftId]);
+    saveJson(posDraftKey, { cart, customerId, walkInName, paymentType, receivedInput, discount, additionalDiscount, reference, extraCharge });
+  }, [cart, customerId, walkInName, paymentType, receivedInput, discount, additionalDiscount, reference, extraCharge]);
 
   useEffect(() => {
     let buffer = '';
