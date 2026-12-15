@@ -3406,7 +3406,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
 
   const searchSection = h('section', { className: 'search-section pos-panel' },
     h('div', { className: 'search-row search-row-5' },
-        h('label', { className: 'search' },
+        h('div', { className: 'search' },
           h('input', { ref: searchRef, autoFocus: true, value: query, onChange: e => {
             const typed = e.target.value;
             const shouldComplete = !skipCompletionRef.current;
@@ -3433,7 +3433,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
             if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = true;
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { handleQuickNav(e, 0); if (e.defaultPrevented) return; }
             handleSearchKey(e);
-          }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false })),
+          }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false }),
+          h('button', { className: 'secondary icon-btn search-scan-btn', title: t('scanCamera'), onClick: () => setCameraOpen(true) }, cameraGlyph)),
       h('input', { ref: quickQtyRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 1); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
       h('select', { ref: quickUomRef, className: 'search-quick-input search-quick-select', title: t('unitLabelWord'), value: quickUom, onChange: e => { const next = e.target.value; setQuickUom(next); if (selectedSearchProduct) { const base = selectedSearchProduct.unit || next; const basePrice = Number(selectedSearchProduct.price) || 0; setQuickPrice(basePrice > 0 ? String(rateForUnit(basePrice, next, base, selectedSearchProduct)) : quickPrice); } }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 2); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } },
         quickUomOptions.map(unit => h('option', { key: unit.value, value: unit.value }, unitLabel(unit.value)))),

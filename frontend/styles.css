@@ -666,7 +666,9 @@ td {
 /* Search bar + dropdown */
 .search-section { grid-area: search; position: relative; }
 .search-row { display: flex; align-items: center; gap: 8px; position: relative; }
-.search-row .search { flex: 1; margin: 0; }
+.search-row .search { flex: 1; margin: 0; position: relative; }
+.search-row .search input { padding-right: 48px; }
+.search-scan-btn { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); z-index: 1; }
 .search-quick-input { width: 92px; padding: 10px 10px; border: 2px solid var(--line); border-radius: 10px; font-size: 13px; flex: none; }
 .search-quick-input:focus { border-color: var(--green); outline: none; }
 
