@@ -242,7 +242,7 @@ const STRINGS = {
     thInvoice: 'Invoice', thCustomer: 'Customer', thPayment: 'Payment', thDate: 'Date', thTotal: 'Total', thStatus: 'Status',
     walkIn: 'Walk-in Customer', voided: 'Voided', posted: 'Posted', noSalesYet: 'No sales recorded yet.',
     counterOnline: 'COUNTER ONLINE', counterOffline: 'COUNTER OFFLINE', synced: 'Synced', queued: 'queued', revertBill: 'Revert / Return bill',
-    searchPlaceholder: 'Scan barcode or search product name', looseItem: 'Loose item (کھلا مال)', productName: 'Product name',
+    searchPlaceholder: 'Scan barcode or search product name', looseItem: 'Loose item', productName: 'Product name',
     ratePer: 'Rate per', weightQty: 'Weight/Qty', add: 'Add', qtyAdd: 'Qty', available: 'available', currentInvoice: 'CURRENT INVOICE', cart: 'Cart',
     cash: 'Cash', card: 'Card', credit: 'Credit', cartEmpty: 'Cart is empty', scanOrSelect: 'Scan or select a product.',
     discount: 'Discount', taxWord: 'Tax', subtotal: 'Subtotal', customerPaysNow: 'Customer pays now', udharRemaining: 'Udhar (remaining)',
@@ -379,7 +379,7 @@ const STRINGS = {
     thInvoice: 'بل نمبر', thCustomer: 'گاہک', thPayment: 'ادائیگی', thDate: 'تاریخ', thTotal: 'کل', thStatus: 'حالت',
     walkIn: 'عمومی گاہک', voided: 'منسوخ', posted: 'درج', noSalesYet: 'ابھی کوئی فروخت نہیں ہوئی۔',
     counterOnline: 'کاؤنٹر آن لائن', counterOffline: 'کاؤنٹر آف لائن', synced: 'سنک', queued: 'زیرِ انتظار', revertBill: 'بل واپسی / ریٹرن',
-    searchPlaceholder: 'بارکوڈ اسکین کریں یا پروڈکٹ کا نام لکھیں', looseItem: 'کھلا مال', productName: 'پروڈکٹ کا نام',
+    searchPlaceholder: 'بارکوڈ اسکین کریں یا پروڈکٹ کا نام لکھیں', looseItem: 'Loose item', productName: 'پروڈکٹ کا نام',
     ratePer: 'ریٹ فی', weightQty: 'وزن/تعداد', add: 'شامل کریں', qtyAdd: 'تعداد', available: 'موجود', currentInvoice: 'موجودہ بل', cart: 'کارٹ',
     cash: 'نقد', card: 'کارڈ', credit: 'اُدھار', cartEmpty: 'کارٹ خالی ہے', scanOrSelect: 'پروڈکٹ اسکین کریں یا منتخب کریں۔',
     discount: 'رعایت', taxWord: 'ٹیکس', subtotal: 'ذیلی کل', customerPaysNow: 'گاہک اب دے رہا ہے', udharRemaining: 'اُدھار (باقی)',
@@ -3389,13 +3389,13 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const quickRefs = [searchRef, quickQtyRef, quickUomRef, quickPriceRef, quickAddRef];
   function handleQuickNav(e, idx) {
     if (e.key === 'ArrowLeft' && idx > 0) {
-      const el = e.target;
-      const atStart = el.tagName !== 'SELECT' && (el.selectionStart == null || (el.selectionStart === 0 && el.selectionEnd === 0));
-      if (atStart) { e.preventDefault(); const n = quickRefs[idx - 1] && quickRefs[idx - 1].current; if (n && n.focus) { n.focus(); if (n.select) n.select(); } }
+      e.preventDefault();
+      const n = quickRefs[idx - 1] && quickRefs[idx - 1].current;
+      if (n && n.focus) { n.focus(); if (n.select) n.select(); }
     } else if (e.key === 'ArrowRight' && idx < quickRefs.length - 1) {
-      const el = e.target;
-      const atEnd = el.tagName === 'SELECT' || el.selectionStart == null || (el.selectionStart === String(el.value || '').length && el.selectionEnd === String(el.value || '').length);
-      if (atEnd) { e.preventDefault(); const n = quickRefs[idx + 1] && quickRefs[idx + 1].current; if (n && n.focus) { n.focus(); if (n.select) n.select(); } }
+      e.preventDefault();
+      const n = quickRefs[idx + 1] && quickRefs[idx + 1].current;
+      if (n && n.focus) { n.focus(); if (n.select) n.select(); }
     }
   }
   function addQuickSelected() {
