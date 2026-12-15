@@ -2416,6 +2416,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     : ((data.customers || []).find(row => row.id === restoredCustomerId) || {}).name || '';
   const [query, setQuery] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [quickQty, setQuickQty] = useState('');
+  const [quickPrice, setQuickPrice] = useState('');
   const skipCompletionRef = React.useRef(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchIndex, setSearchIndex] = useState(-1);
@@ -2494,6 +2496,12 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const shown = q
     ? activeProducts.filter(product => productSearchText(product).includes(q))
     : [];
+  const selectedSearchProduct = (searchIndex >= 0 && shown[searchIndex]) || (shown.length === 1 ? shown[0] : null);
+  useEffect(() => {
+    if (!selectedSearchProduct) { setQuickQty(''); setQuickPrice(''); return; }
+    setQuickQty(isWeightUnit(selectedSearchProduct.unit) ? '1' : '1');
+    setQuickPrice(Number(selectedSearchProduct.price) > 0 ? String(Number(selectedSearchProduct.price)) : '');
+  }, [selectedSearchProduct && selectedSearchProduct.id]);
   // The extra charge is folded in as one more line so the grand total, the bill and the khata all see
   // the same money. The typed Amount is the whole charge - Qty is only how many of it, so the per-unit
   // rate is worked out from the two and the line always adds up to exactly the Amount.
@@ -2535,23 +2543,33 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     flash(LANG === 'ur' ? `${product.name} شامل ہو گئی۔` : `${product.name} added.`);
   }
 
-  function addFromSearch(product) {
-    addProduct(product);
+  function addFromSearch(product, options) {
+    const qtyOverride = options && options.qty;
+    const priceOverride = options && options.price;
+    if (qtyOverride != null || priceOverride != null) {
+      addProductQty(product, qtyOverride != null ? qtyOverride : 1, priceOverride);
+    } else {
+      addProduct(product);
+    }
     setQuery('');
     setSearchTerm('');
     setSearchOpen(false);
     setSearchIndex(-1);
+    setQuickQty('');
+    setQuickPrice('');
     if (searchRef.current) searchRef.current.focus();
   }
 
-  function addProductQty(product, qty) {
+  function addProductQty(product, qty, priceOverride) {
     const addQty = isWeightUnit(product.unit) ? round3(Number(qty)) : Math.max(1, Math.round(Number(qty) || 1));
+    const hasPrice = priceOverride !== '' && priceOverride != null && Number(priceOverride) >= 0;
+    const nextPrice = hasPrice ? round3(Number(priceOverride)) : round3(Number(product.price));
     setCart(items => {
          const old = items.find(item => item.productId === product.id);
-         if (old) return items.map(item => item.productId === product.id ? { ...item, qty: round3(Number(item.qty) + addQty) } : item);
-         return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: Number(product.price), basePrice: Number(product.price), productUnit: product.unit, qty: addQty, unit: product.unit, manual: false, customRate: false, mode: 'qty' }];
+         if (old) return items.map(item => item.productId === product.id ? { ...item, qty: round3(Number(item.qty) + addQty), price: hasPrice ? nextPrice : item.price, basePrice: hasPrice ? nextPrice : item.basePrice, customRate: hasPrice ? true : item.customRate } : item);
+         return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: nextPrice, basePrice: nextPrice, productUnit: product.unit, qty: addQty, unit: product.unit, manual: false, customRate: hasPrice, mode: 'qty' }];
     });
-    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(product.unit)} شامل ہوئی۔` : `${addQty} ${unitLabel(product.unit)} of ${product.name} added.`);
+    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(product.unit)} شامل ہوگئیں` : `${addQty} ${unitLabel(product.unit)} of ${product.name} added.`);
     if (searchRef.current) searchRef.current.focus();
   }
 
@@ -3214,7 +3232,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
           || (shown.length === 1 ? shown[0] : null);
         if (pick) {
           e.preventDefault();
-          addFromSearch(pick);
+          const useQuick = (quickQty !== '' && quickQty != null) || (quickPrice !== '' && quickPrice != null);
+          addFromSearch(pick, useQuick ? { qty: quickQty || 1, price: quickPrice } : undefined);
           return;
         }
       }
@@ -3473,6 +3492,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
             if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = true;
             handleSearchKey(e);
           }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false })),
+      h('input', { type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addFromSearch(selectedSearchProduct, { qty: quickQty || 1, price: quickPrice }); } } }),
+      h('input', { type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('rateLabel'), placeholder: t('rateLabel'), value: quickPrice, onChange: e => setQuickPrice(e.target.value), onKeyDown: e => { if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addFromSearch(selectedSearchProduct, { qty: quickQty || 1, price: quickPrice }); } } }),
       h('button', { className: 'secondary icon-btn', title: t('scanCamera'), onClick: () => setCameraOpen(true) }, cameraGlyph),
       h('button', { className: 'secondary' + (manualOpen ? ' active' : ''), onClick: () => setManualOpen(v => !v) }, t('looseItem')),
       h('button', { className: 'secondary', onClick: () => setDraftsModal(true) }, `${t('draftsLabel')} (${(data.drafts || []).length})`)),
@@ -3615,7 +3636,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       },
       onClose: () => setNewCustomerOpen(false)
     }),
-    khataOpen && selectedCustomer && h(KhataModal, { customer: profile && profile.customer && profile.customer.id === selectedCustomer.id && Object.keys(profile.customer).length > 1 ? { ...selectedCustomer, ...profile.customer } : selectedCustomer, client, settings: data.settings, user: data.user, refresh, onClose: () => setKhataOpen(false) }),
+    khataOpen && selectedCustomer && h(KhataModal, { customer: profile && profile.customer && profile.customer.id === selectedCustomer.id && Object.keys(profile.customer).length > 1 ? { ...selectedCustomer, ...profile.customer } : selectedCustomer, initialLedger: profile && profileFor.current === selectedCustomer.id ? profile : null, client, settings: data.settings, user: data.user, refresh, onClose: () => setKhataOpen(false) }),
     draftsModal && h(DraftsModal, { drafts: data.drafts || [], customers: data.customers, onLoad: loadDraft, onDelete: deleteDraft, onClose: () => setDraftsModal(false) }));
 }
 
@@ -4158,14 +4179,21 @@ function WarehousePage({ data, client, refresh }) {
     editWh && h(WarehouseEditModal, { item: editWh, client, refresh, onClose: () => setEditWh(null) }));
 }
 
-function KhataModal({ customer, client, settings, user, onClose, refresh }) {
+function KhataModal({ customer, client, settings, user, onClose, refresh, initialLedger }) {
   // Paint the last ledger for this customer immediately, then refresh it in the background. Opening the
   // same khata a second time no longer waits on the network just to show rows that have not changed.
   const cachedLedger = khataLedgerCache[customer.id];
-  const [entries, setEntries] = useState(cachedLedger ? cachedLedger.entries : null);
-  const [history, setHistory] = useState(cachedLedger ? cachedLedger.history : []);
-  const [balanceAfter, setBalanceAfter] = useState(cachedLedger ? cachedLedger.balanceAfter : {});
-  const [clearedAt, setClearedAt] = useState(cachedLedger ? cachedLedger.clearedAt : null);
+  const seed = cachedLedger || (initialLedger && initialLedger.customer && initialLedger.customer.id === customer.id ? {
+    entries: initialLedger.entries || [],
+    history: initialLedger.history || [],
+    balanceAfter: initialLedger.historyBalanceAfter || initialLedger.balanceAfter || {},
+    clearedAt: initialLedger.clearedAt || (initialLedger.customer && initialLedger.customer.khataClearedAt) || null,
+    balance: Number((initialLedger.customer && initialLedger.customer.balance) != null ? initialLedger.customer.balance : customer.balance)
+  } : null);
+  const [entries, setEntries] = useState(seed ? seed.entries : null);
+  const [history, setHistory] = useState(seed ? seed.history : []);
+  const [balanceAfter, setBalanceAfter] = useState(seed ? seed.balanceAfter : {});
+  const [clearedAt, setClearedAt] = useState(seed ? seed.clearedAt : null);
   const [monthFilter, setMonthFilter] = useState('all');
   const [printMonth, setPrintMonth] = useState('');
   const [fromDate, setFromDate] = useState('');
@@ -4173,7 +4201,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh }) {
   const [fromTime, setFromTime] = useState('');
   const [toTime, setToTime] = useState('');
   const [summary, setSummary] = useState({ creditPurchases: customer.creditPurchases || 0, totalPaid: customer.totalPaid || 0 });
-  const [balance, setBalance] = useState(cachedLedger ? cachedLedger.balance : customer.balance);
+  const [balance, setBalance] = useState(seed ? seed.balance : customer.balance);
   const [amount, setAmount] = useState('');
   const [payDate, setPayDate] = useState(toDateInputValue(new Date().toISOString()));
   const [payTime, setPayTime] = useState(toTimeInputValue(new Date().toISOString()));
