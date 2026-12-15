@@ -2383,27 +2383,6 @@ function ScanCamera({ onCode, onClose }) {
     document.body);
 }
 
-function DraftsModal({ drafts, customers, onLoad, onDelete, onClose }) {
-  const nameOf = id => (customers.find(c => c.id === id) || {}).name || t('walkInCustomer');
-  return ReactDOM.createPortal(h('div', { className: 'modal', onClick: onClose },
-    h('section', { className: 'draft-modal', onClick: function(e) { e.stopPropagation(); } },
-      h('header', { className: 'khata-head' }, h('div', null, h('p', { className: 'eyebrow' }, t('draftsLabel')), h('h2', null, t('openDrafts'))), h('button', { className: 'secondary small', onClick: onClose }, t('close'))),
-      drafts.length ? h('div', { className: 'draft-list' }, drafts.map(draft => {
-        const count = (draft.items || []).length;
-        const estimate = (draft.items || []).reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-        const when = new Date(draft.updatedAt || draft.createdAt).toLocaleString();
-        return h('div', { className: 'draft-row', key: draft.id },
-          h('div', { className: 'draft-info' },
-            h('strong', null, `${count} ${t('itemsShort')} - ${money(estimate)}`),
-            h('small', null, `${nameOf(draft.customerId)} - ${when}${draft.createdByName ? ` - ${t('createdBy2')} ${draft.createdByName}` : ''}`)),
-          h('div', { className: 'draft-actions' },
-            h('button', { className: 'secondary small', onClick: () => onLoad(draft) }, t('loadingDrafts')),
-            h('button', { className: 'secondary small danger-btn', onClick: () => onDelete(draft) }, t('delete'))));
-      })) : h('div', { className: 'empty' }, h('h3', null, t('noDrafts'))),
-      h('div', { className: 'success-actions' }, h('button', { className: 'primary', onClick: onClose }, t('close'))))),
-    document.body);
-}
-
 function POS({ client, data, refresh, applySale, applyCustomer, online, setOnline, go }) {
   const restoredRef = React.useRef(null);
   if (restoredRef.current === null) restoredRef.current = readPosDraft() || {};
@@ -2465,7 +2444,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const [manual, setManual] = useState({ name: '', price: '', qty: '1', unit: 'pcs' });
   const [receipt, setReceipt] = useState(null);
   const [cameraOpen, setCameraOpen] = useState(false);
-  const [draftsModal, setDraftsModal] = useState(false);
   const [khataOpen, setKhataOpen] = useState(false);
   // When a bill is completed for a named customer, their khata is the natural next screen. It is opened
   // once the receipt is dismissed so the printed bill is the last thing on screen while it prints.
@@ -2480,6 +2458,10 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   // authority, but this lets the qty box warn before a round trip when a line is billed in grams.
   const stockLimits = React.useRef({});
   const searchRef = React.useRef(null);
+  const quickQtyRef = React.useRef(null);
+  const quickUomRef = React.useRef(null);
+  const quickPriceRef = React.useRef(null);
+  const quickAddRef = React.useRef(null);
   const customerInputRef = React.useRef(null);
   const billRef = React.useRef(null);
   const printerCfg = loadJson(printerConfigKey, { autoPrint: false, paperSize: '80' });
@@ -2498,8 +2480,9 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     : [];
   const selectedSearchProduct = (searchIndex >= 0 && shown[searchIndex]) || (shown.length === 1 ? shown[0] : null);
   useEffect(() => {
-    if (!selectedSearchProduct) { setQuickQty(''); setQuickPrice(''); return; }
-    setQuickQty(isWeightUnit(selectedSearchProduct.unit) ? '1' : '1');
+    if (!selectedSearchProduct) { setQuickQty(''); setQuickUom('pcs'); setQuickPrice(''); return; }
+    setQuickQty('1');
+    setQuickUom(selectedSearchProduct.unit || 'pcs');
     setQuickPrice(Number(selectedSearchProduct.price) > 0 ? String(Number(selectedSearchProduct.price)) : '');
   }, [selectedSearchProduct && selectedSearchProduct.id]);
   // The extra charge is folded in as one more line so the grand total, the bill and the khata all see
@@ -2546,8 +2529,9 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   function addFromSearch(product, options) {
     const qtyOverride = options && options.qty;
     const priceOverride = options && options.price;
-    if (qtyOverride != null || priceOverride != null) {
-      addProductQty(product, qtyOverride != null ? qtyOverride : 1, priceOverride);
+    const uomOverride = options && options.uom;
+    if (qtyOverride != null || priceOverride != null || uomOverride) {
+      addProductQty(product, qtyOverride != null ? qtyOverride : 1, priceOverride, uomOverride);
     } else {
       addProduct(product);
     }
@@ -2560,16 +2544,18 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     if (searchRef.current) searchRef.current.focus();
   }
 
-  function addProductQty(product, qty, priceOverride) {
-    const addQty = isWeightUnit(product.unit) ? round3(Number(qty)) : Math.max(1, Math.round(Number(qty) || 1));
+  function addProductQty(product, qty, priceOverride, uomOverride) {
+    const selectedUnit = uomOverride || product.unit || 'pcs';
+    const addQty = isWeightUnit(selectedUnit) ? round3(Number(qty)) : Math.max(1, Math.round(Number(qty) || 1));
     const hasPrice = priceOverride !== '' && priceOverride != null && Number(priceOverride) >= 0;
-    const nextPrice = hasPrice ? round3(Number(priceOverride)) : round3(Number(product.price));
+    const defaultPrice = rateForUnit(Number(product.price) || 0, selectedUnit, product.unit || selectedUnit, product);
+    const nextPrice = hasPrice ? round3(Number(priceOverride)) : round3(defaultPrice);
     setCart(items => {
-         const old = items.find(item => item.productId === product.id);
-         if (old) return items.map(item => item.productId === product.id ? { ...item, qty: round3(Number(item.qty) + addQty), price: hasPrice ? nextPrice : item.price, basePrice: hasPrice ? nextPrice : item.basePrice, customRate: hasPrice ? true : item.customRate } : item);
-         return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: nextPrice, basePrice: nextPrice, productUnit: product.unit, qty: addQty, unit: product.unit, manual: false, customRate: hasPrice, mode: 'qty' }];
+         const old = items.find(item => item.productId === product.id && item.unit === selectedUnit);
+         if (old) return items.map(item => (item.productId === product.id && item.unit === selectedUnit) ? { ...item, qty: round3(Number(item.qty) + addQty), price: hasPrice ? nextPrice : item.price, basePrice: hasPrice ? nextPrice : item.basePrice, customRate: hasPrice ? true : item.customRate } : item);
+         return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: nextPrice, basePrice: nextPrice, productUnit: product.unit || selectedUnit, qty: addQty, unit: selectedUnit, manual: false, customRate: hasPrice, mode: 'qty' }];
     });
-    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(product.unit)} شامل ہوگئیں` : `${addQty} ${unitLabel(product.unit)} of ${product.name} added.`);
+    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(selectedUnit)} شامل ہوگئیں` : `${addQty} ${unitLabel(selectedUnit)} of ${product.name} added.`);
     if (searchRef.current) searchRef.current.focus();
   }
 
@@ -3176,7 +3162,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     function handleKey(e) {
       if (e.key === 'F2') {
         e.preventDefault();
-        if (cart.length && !receipt && !cameraOpen && !draftsModal) chargeRef.current();
+        if (cart.length && !receipt && !cameraOpen) chargeRef.current();
         return;
       }
       if (e.key === 'F3') {
@@ -3202,7 +3188,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     }
     window.addEventListener('keydown', handleKey);
     return () => { window.removeEventListener('keydown', handleKey); if (bufferTimer) clearTimeout(bufferTimer); };
-  }, [cart, receipt, cameraOpen, draftsModal, barcodeMap, client]);
+  }, [cart, receipt, cameraOpen, barcodeMap, client]);
 
   function handleSearchKey(e) {
     if (e.key === 'ArrowDown') {
@@ -3232,8 +3218,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
           || (shown.length === 1 ? shown[0] : null);
         if (pick) {
           e.preventDefault();
-          const useQuick = (quickQty !== '' && quickQty != null) || (quickPrice !== '' && quickPrice != null);
-          addFromSearch(pick, useQuick ? { qty: quickQty || 1, price: quickPrice } : undefined);
+          addFromSearch(pick, { qty: quickQty || 1, price: quickPrice, uom: quickUom });
           return;
         }
       }
@@ -3463,8 +3448,26 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     h('div', { className: 'inv-block inv-reference' }, h('label', null, t('referenceLabel')),
       h('input', { value: reference, onChange: e => setReference(e.target.value), placeholder: '#' })));
 
+  const quickRefs = [searchRef, quickQtyRef, quickUomRef, quickPriceRef, quickAddRef];
+  function handleQuickNav(e, idx) {
+    if (e.key === 'ArrowLeft' && idx > 0) {
+      const el = e.target;
+      const atStart = el.tagName !== 'SELECT' && (el.selectionStart == null || (el.selectionStart === 0 && el.selectionEnd === 0));
+      if (atStart) { e.preventDefault(); const n = quickRefs[idx - 1] && quickRefs[idx - 1].current; if (n && n.focus) { n.focus(); if (n.select) n.select(); } }
+    } else if (e.key === 'ArrowRight' && idx < quickRefs.length - 1) {
+      const el = e.target;
+      const atEnd = el.tagName === 'SELECT' || el.selectionStart == null || (el.selectionStart === String(el.value || '').length && el.selectionEnd === String(el.value || '').length);
+      if (atEnd) { e.preventDefault(); const n = quickRefs[idx + 1] && quickRefs[idx + 1].current; if (n && n.focus) { n.focus(); if (n.select) n.select(); } }
+    }
+  }
+  function addQuickSelected() {
+    if (selectedSearchProduct) addFromSearch(selectedSearchProduct, { qty: quickQty || 1, price: quickPrice, uom: quickUom });
+    else if (searchRef.current) searchRef.current.focus();
+  }
+  const quickUomOptions = selectedSearchProduct ? unitsForBase(selectedSearchProduct.unit || 'pcs') : UNITS;
+
   const searchSection = h('section', { className: 'search-section pos-panel' },
-    h('div', { className: 'search-row' },
+    h('div', { className: 'search-row search-row-5' },
         h('label', { className: 'search' },
           h('input', { ref: searchRef, autoFocus: true, value: query, onChange: e => {
             const typed = e.target.value;
@@ -3490,13 +3493,14 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
             }
           }, onFocus: () => setSearchOpen(true), onKeyDown: e => {
             if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = true;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { handleQuickNav(e, 0); if (e.defaultPrevented) return; }
             handleSearchKey(e);
           }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false })),
-      h('input', { type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addFromSearch(selectedSearchProduct, { qty: quickQty || 1, price: quickPrice }); } } }),
-      h('input', { type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('rateLabel'), placeholder: t('rateLabel'), value: quickPrice, onChange: e => setQuickPrice(e.target.value), onKeyDown: e => { if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addFromSearch(selectedSearchProduct, { qty: quickQty || 1, price: quickPrice }); } } }),
-      h('button', { className: 'secondary icon-btn', title: t('scanCamera'), onClick: () => setCameraOpen(true) }, cameraGlyph),
-      h('button', { className: 'secondary' + (manualOpen ? ' active' : ''), onClick: () => setManualOpen(v => !v) }, t('looseItem')),
-      h('button', { className: 'secondary', onClick: () => setDraftsModal(true) }, `${t('draftsLabel')} (${(data.drafts || []).length})`)),
+      h('input', { ref: quickQtyRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 1); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
+      h('select', { ref: quickUomRef, className: 'search-quick-input search-quick-select', title: t('unitLabelWord'), value: quickUom, onChange: e => { const next = e.target.value; setQuickUom(next); if (selectedSearchProduct) { const base = selectedSearchProduct.unit || next; const basePrice = Number(selectedSearchProduct.price) || 0; setQuickPrice(basePrice > 0 ? String(rateForUnit(basePrice, next, base, selectedSearchProduct)) : quickPrice); } }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 2); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } },
+        quickUomOptions.map(unit => h('option', { key: unit.value, value: unit.value }, unitLabel(unit.value)))),
+      h('input', { ref: quickPriceRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('rateLabel'), placeholder: t('rateLabel'), value: quickPrice, onChange: e => setQuickPrice(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 3); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
+      h('button', { ref: quickAddRef, className: 'secondary search-quick-add', onClick: () => { if (selectedSearchProduct) addQuickSelected(); else setManualOpen(v => !v); }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 4); if (e.key === 'Enter' && !selectedSearchProduct) { e.preventDefault(); setManualOpen(v => !v); } } }, selectedSearchProduct ? t('add') : t('looseItem'))),
     searchOpen && shown.length ? h('div', { className: 'search-dropdown', onMouseLeave: () => setSearchHover(-1) },
       shown.map((product, index) => h('div', { key: product.id, className: 'search-item' + (index === searchIndex ? ' active' : '') + (index === searchHover ? ' hover' : ''), onMouseEnter: () => setSearchHover(index), onClick: () => addFromSearch(product) },
         h('div', { className: 'search-item-top' },
@@ -3588,7 +3592,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const actionsSection = h('section', { className: 'actions-section' },
     h('div', { className: 'actions-left' },
       h('button', { className: 'primary', onClick: confirmNewSale }, t('newSale')),
-      h('button', { className: 'secondary', onClick: () => saveDraft() }, t('saveDraft')),
       billForShare && h('button', { className: 'secondary wa-btn pos-wa-btn', onClick: () => shareBillAsImage(billForShare, data.settings, selectedCustomer, setMessage) }, t('whatsappBill')),
       h('button', { className: 'secondary danger-btn', onClick: confirmCancelSale }, t('cancelSale')),
       go && h('button', { className: 'secondary', onClick: () => go('returns') }, t('revertBill'))),
@@ -3637,7 +3640,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       onClose: () => setNewCustomerOpen(false)
     }),
     khataOpen && selectedCustomer && h(KhataModal, { customer: profile && profile.customer && profile.customer.id === selectedCustomer.id && Object.keys(profile.customer).length > 1 ? { ...selectedCustomer, ...profile.customer } : selectedCustomer, initialLedger: profile && profileFor.current === selectedCustomer.id ? profile : null, client, settings: data.settings, user: data.user, refresh, onClose: () => setKhataOpen(false) }),
-    draftsModal && h(DraftsModal, { drafts: data.drafts || [], customers: data.customers, onLoad: loadDraft, onDelete: deleteDraft, onClose: () => setDraftsModal(false) }));
+  );
 }
 
 function ReceiptModal({ sale, customers, settings, onClose }) {

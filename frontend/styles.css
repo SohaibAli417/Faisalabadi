@@ -2247,3 +2247,8 @@ img, table, .receipt, .modal-content { max-width: 100%; }
   .pos-page button { font-size: 14px !important; min-height: 40px !important; }
   .actions-left, .actions-right { grid-template-columns: 1fr !important; }
 }
+.search-row-5 { gap: 8px; }
+.search-row-5 .search { flex: 1 1 420px; min-width: 260px; }
+.search-row-5 .search-quick-input { width: 110px; min-width: 90px; }
+.search-row-5 .search-quick-select { width: 130px; }
+.search-row-5 .search-quick-add { min-width: 120px; white-space: nowrap; }
