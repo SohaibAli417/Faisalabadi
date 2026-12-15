@@ -1683,6 +1683,7 @@ function drawKhataStatementImage(customer, entries, balance, settings, options) 
     colAmount: ur ? 'رقم' : 'Amount',
     oldUdhar: ur ? 'پرانا اُدھار' : 'OLD UDHAR',
     newUdhar: ur ? 'نیا اُدھار' : 'NEW UDHAR',
+    totalUdhar: ur ? 'کل اُدھار' : 'TOTAL UDHAR',
     totalPaid: ur ? 'کل وصول شدہ' : 'TOTAL PAID',
     total: ur ? 'کل باقی اُدھار' : 'TOTAL',
     none: ur ? 'کوئی باقی اُدھار نہیں' : 'No udhar pending',
@@ -1872,6 +1873,7 @@ function drawKhataStatementImage(customer, entries, balance, settings, options) 
 
     pair(L.oldUdhar, money(oldUdhar), 18, '600', '#333');
     pair(L.newUdhar, money(newUdhar), 18, '600', '#267152');
+    pair(L.totalUdhar, money(round3(oldUdhar + newUdhar)), 18, '700', '#111');
     pair(L.totalPaid, money(totalPaid), 18, '600', '#c0392b');
     pair(L.total, money(remaining), 21, '700', '#111');
     y += stepOf(6);
