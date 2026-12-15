@@ -2459,6 +2459,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const stockLimits = React.useRef({});
   const searchRef = React.useRef(null);
   const quickQtyRef = React.useRef(null);
+  const quickScanRef = React.useRef(null);
   const quickUomRef = React.useRef(null);
   const quickPriceRef = React.useRef(null);
   const quickAddRef = React.useRef(null);
@@ -3386,7 +3387,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     h('div', { className: 'inv-block inv-reference' }, h('label', null, t('referenceLabel')),
       h('input', { value: reference, onChange: e => setReference(e.target.value), placeholder: '#' })));
 
-  const quickRefs = [searchRef, quickQtyRef, quickUomRef, quickPriceRef, quickAddRef];
+  const quickRefs = [searchRef, quickQtyRef, quickScanRef, quickUomRef, quickPriceRef, quickAddRef];
   function handleQuickNav(e, idx) {
     if (e.key === 'ArrowLeft' && idx > 0) {
       e.preventDefault();
@@ -3405,7 +3406,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const quickUomOptions = selectedSearchProduct ? unitsForBase(selectedSearchProduct.unit || 'pcs') : UNITS;
 
   const searchSection = h('section', { className: 'search-section pos-panel' },
-    h('div', { className: 'search-row search-row-5' },
+    h('div', { className: 'search-row search-row-6' },
         h('div', { className: 'search' },
           h('input', { ref: searchRef, autoFocus: true, value: query, onChange: e => {
             const typed = e.target.value;
@@ -3433,13 +3434,13 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
             if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = true;
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { handleQuickNav(e, 0); if (e.defaultPrevented) return; }
             handleSearchKey(e);
-          }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false }),
-          h('button', { className: 'secondary icon-btn search-scan-btn', title: t('scanCamera'), onClick: () => setCameraOpen(true) }, cameraGlyph)),
-      h('input', { ref: quickQtyRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 1); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
-      h('select', { ref: quickUomRef, className: 'search-quick-input search-quick-select', title: t('unitLabelWord'), value: quickUom, onChange: e => { const next = e.target.value; setQuickUom(next); if (selectedSearchProduct) { const base = selectedSearchProduct.unit || next; const basePrice = Number(selectedSearchProduct.price) || 0; setQuickPrice(basePrice > 0 ? String(rateForUnit(basePrice, next, base, selectedSearchProduct)) : quickPrice); } }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 2); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } },
+          }, onKeyUp: e => { if (e.key === 'Backspace' || e.key === 'Delete') skipCompletionRef.current = false; }, placeholder: t('searchPlaceholder'), autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false })),
+      h('input', { ref: quickQtyRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input search-quick-qty', title: t('qtyShort'), placeholder: t('qtyShort'), value: quickQty, onChange: e => setQuickQty(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 1); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
+      h('button', { ref: quickScanRef, className: 'secondary icon-btn search-quick-scan', title: t('scanCamera'), onClick: () => setCameraOpen(true), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 2); } }, cameraGlyph),
+      h('select', { ref: quickUomRef, className: 'search-quick-input search-quick-select', title: t('unitLabelWord'), value: quickUom, onChange: e => { const next = e.target.value; setQuickUom(next); if (selectedSearchProduct) { const base = selectedSearchProduct.unit || next; const basePrice = Number(selectedSearchProduct.price) || 0; setQuickPrice(basePrice > 0 ? String(rateForUnit(basePrice, next, base, selectedSearchProduct)) : quickPrice); } }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 3); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } },
         quickUomOptions.map(unit => h('option', { key: unit.value, value: unit.value }, unitLabel(unit.value)))),
-      h('input', { ref: quickPriceRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('rateLabel'), placeholder: t('rateLabel'), value: quickPrice, onChange: e => setQuickPrice(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 3); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
-      h('button', { ref: quickAddRef, className: 'secondary search-quick-add', onClick: () => { if (selectedSearchProduct) addQuickSelected(); else setManualOpen(v => !v); }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 4); if (e.key === 'Enter' && !selectedSearchProduct) { e.preventDefault(); setManualOpen(v => !v); } } }, selectedSearchProduct ? t('add') : t('looseItem'))),
+      h('input', { ref: quickPriceRef, type: 'number', min: '0', step: 'any', className: 'search-quick-input', title: t('rateLabel'), placeholder: t('rateLabel'), value: quickPrice, onChange: e => setQuickPrice(e.target.value), onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 4); if (e.key === 'Enter' && selectedSearchProduct) { e.preventDefault(); addQuickSelected(); } } }),
+      h('button', { ref: quickAddRef, className: 'secondary search-quick-add', onClick: () => { if (selectedSearchProduct) addQuickSelected(); else setManualOpen(v => !v); }, onKeyDown: e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') handleQuickNav(e, 5); if (e.key === 'Enter' && !selectedSearchProduct) { e.preventDefault(); setManualOpen(v => !v); } } }, selectedSearchProduct ? t('add') : t('looseItem'))),
     searchOpen && shown.length ? h('div', { className: 'search-dropdown', onMouseLeave: () => setSearchHover(-1) },
       shown.map((product, index) => h('div', { key: product.id, className: 'search-item' + (index === searchIndex ? ' active' : '') + (index === searchHover ? ' hover' : ''), onMouseEnter: () => setSearchHover(index), onClick: () => addFromSearch(product) },
         h('div', { className: 'search-item-top' },
