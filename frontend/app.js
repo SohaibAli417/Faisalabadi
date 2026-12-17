@@ -1,4 +1,4 @@
-/* global React, ReactDOM */
+﻿/* global React, ReactDOM */
 const APP_VERSION = 'v77';
 const APP_CHECKSUM = 'cart-persist-scan-history-bill-v43';
 (function() {
@@ -79,15 +79,15 @@ const money = value => `Rs ${Math.round(Number(value || 0)).toLocaleString('en-P
 // Rs 0.10/g), so bill and receipt lines show up to two decimals instead of rounding to whole rupees.
 const moneyRate = value => `Rs ${(Math.round(Number(value || 0) * 100) / 100).toLocaleString('en-PK', { maximumFractionDigits: 2 })}`;
 const UNITS = [
-  { value: 'kg', urdu: 'کلو', en: 'KG' },
-  { value: 'gram', urdu: 'گرام', en: 'Gram' },
-  { value: 'litre', urdu: 'لیٹر', en: 'Litre' },
-  { value: 'pcs', urdu: 'عدد', en: 'Adad' },
-  { value: 'pack', urdu: 'پیک', en: 'Pack' },
-  { value: 'box', urdu: 'باکس', en: 'Box' },
-  { value: 'dozen', urdu: 'درجن', en: 'Dozen' },
-  { value: 'meter', urdu: 'میٹر', en: 'Meter' },
-  { value: 'boree', urdu: 'بوری', en: 'Boree' }
+  { value: 'kg', urdu: 'Ú©Ù„Ùˆ', en: 'KG' },
+  { value: 'gram', urdu: 'Ú¯Ø±Ø§Ù…', en: 'Gram' },
+  { value: 'litre', urdu: 'Ù„ÛŒÙ¹Ø±', en: 'Litre' },
+  { value: 'pcs', urdu: 'Ø¹Ø¯Ø¯', en: 'Adad' },
+  { value: 'pack', urdu: 'Ù¾ÛŒÚ©', en: 'Pack' },
+  { value: 'box', urdu: 'Ø¨Ø§Ú©Ø³', en: 'Box' },
+  { value: 'dozen', urdu: 'Ø¯Ø±Ø¬Ù†', en: 'Dozen' },
+  { value: 'meter', urdu: 'Ù…ÛŒÙ¹Ø±', en: 'Meter' },
+  { value: 'boree', urdu: 'Ø¨ÙˆØ±ÛŒ', en: 'Boree' }
 ];
 const unitLabel = unit => (UNITS.find(item => item.value === unit) || {}).urdu || unit || '';
 const unitName = unit => (UNITS.find(item => item.value === unit) || {}).en || unit || '';
@@ -209,7 +209,7 @@ const productQtyLabel = product => {
   const qty = Number((product && product.qty) || 1);
   const unit = product && typeof product.unit === 'string' ? product.unit.trim() : '';
   if (qty === 1 && !unit) return '';
-  return ` ×${qty}${unit ? ' ' + unitLabel(unit) : ''}`;
+  return ` Ã—${qty}${unit ? ' ' + unitLabel(unit) : ''}`;
 };
 const toDateInputValue = iso => {
   if (!iso) return '';
@@ -297,7 +297,7 @@ const STRINGS = {
     scanMode: 'Scanner mode', scanModeNote: 'Barcode scanner connects as keyboard - scan into the POS search box', scanModeAlways: 'Scanner is always ready', scanModeManual: 'Press F3 to focus scanner input',
     cloudSynced: 'Cloud synced', cloudPending: 'Cloud pending', cloudConnecting: 'Cloud connecting', waitingFirstSync: 'Waiting for first cloud sync',
     cloudSyncedAt: 'Cloud synced', loadingData: 'Loading POS data...', offlineCached: 'Offline mode - showing cached data',
-    offlineNoCache: 'Offline and no cached data. Connect to the internet first.', langSwitch: 'اردو',
+    offlineNoCache: 'Offline and no cached data. Connect to the internet first.', langSwitch: 'Ø§Ø±Ø¯Ùˆ',
     whEyebrow: 'WAREHOUSE MANAGEMENT', whAddItem: 'Add warehouse item', whTransfer: 'Transfer Stock', whTransferToProduct: 'To Product', whTransferToWarehouse: 'To Warehouse',
     whLocation: 'Location', whSupplier: 'Supplier', phWhName: 'Item name', phWhLocation: 'Bin / Location', phWhSupplier: 'Supplier (optional)',
     phTransferQty: 'Quantity', transferDone: 'Stock transferred successfully.', linkedProduct: 'Linked Product', linkProduct: 'Link product', unlinkProduct: 'Unlink',
@@ -365,141 +365,141 @@ const STRINGS = {
     allBills: 'All bills', recentBillsOnly: 'Recent', searchBills: 'Search invoice or customer...'
   },
   ur: {
-    nav_dashboard: 'ڈیش بورڈ', nav_pos: 'نئی فروخت', nav_products: 'پروڈکٹس', nav_warehouse: 'گودام', nav_inventory: 'اسٹاک',
-    nav_purchases: 'خریداری', nav_customers: 'گاہک اور اُدھار', nav_returns: 'پروڈکٹ واپسی',
-    nav_reports: 'رپورٹس', nav_users: 'یوزرز اور آڈٹ', nav_settings: 'سیٹنگز اور بیک اپ',
-    secureLogin: 'محفوظ لاگ ان', signInToPos: 'پی او ایس میں سائن کریں', emailOrPhone: 'ای میل یا موبائل نمبر', password: 'پاس ورڈ',
-    signIn: 'سائن ان', offlineModeNotice: 'آف لائن موڈ - محفوظ شدہ پرانا ڈیٹا',
-    loginNoServer: 'اس ڈیوائس سے پی او ایس سرور تک رسائی نہیں مل رہی۔ چیک کریں کہ آپ دکان کے کمپیوٹر والے وائی فائی پر ہیں (یا ویب سائٹ کا پتہ استعمال کریں) پھر دوبارہ کوشش کریں۔ پہلی بار لاگ ان کے لیے انٹرنیٹ ضروری ہے۔',
-    liveStoreOverview: 'لائیو اسٹور', dashSubtitle: 'فروخت، اسٹاک، اُدھار اور کم اسٹاک کی اطلاعات۔', newSale: 'نئی سیل',
-    netSalesToday: 'آج کی کل فروخت', invoicesCount: 'بل', grossProfit: 'کل منافع', grossProfitNote: 'لاگت اور رعایت کے بعد',
-    creditSales: 'اُدھار فروخت', creditSalesNote: 'گاہکوں کے اُدھار میں شامل', lowStockItems: 'کم اسٹاک اشیاء', lowStockNote: 'دوبارہ آرڈر کی سطح پر یا اس سے کم',
-    recentInvoices: 'حالیہ بل', latestSales: 'تازہ ترین فروخت', lowStockAlert: 'کم اسٹاک الرٹ', needsRestock: 'جو اشیاء دوبارہ منگوانی ہیں',
-    remainingReorder: 'باقی، دوبارہ آرڈر پر', noLowStock: 'کوئی کم اسٹاک چیز نہیں۔',
-    thInvoice: 'بل نمبر', thCustomer: 'گاہک', thPayment: 'ادائیگی', thDate: 'تاریخ', thTotal: 'کل', thStatus: 'حالت',
-    walkIn: 'عمومی گاہک', voided: 'منسوخ', posted: 'درج', noSalesYet: 'ابھی کوئی فروخت نہیں ہوئی۔',
-    counterOnline: 'کاؤنٹر آن لائن', counterOffline: 'کاؤنٹر آف لائن', synced: 'سنک', queued: 'زیرِ انتظار', revertBill: 'بل واپسی / ریٹرن',
-    searchPlaceholder: 'بارکوڈ اسکین کریں یا پروڈکٹ کا نام لکھیں', looseItem: 'Loose item', productName: 'پروڈکٹ کا نام',
-    ratePer: 'ریٹ فی', weightQty: 'وزن/تعداد', add: 'شامل کریں', qtyAdd: 'تعداد', available: 'موجود', currentInvoice: 'موجودہ بل', cart: 'کارٹ',
-    cash: 'نقد', card: 'کارڈ', credit: 'اُدھار', cartEmpty: 'کارٹ خالی ہے', scanOrSelect: 'پروڈکٹ اسکین کریں یا منتخب کریں۔',
-    discount: 'رعایت', taxWord: 'ٹیکس', subtotal: 'ذیلی کل', customerPaysNow: 'گاہک اب دے رہا ہے', udharRemaining: 'اُدھار (باقی)',
-    fullyPaid: 'مکمل ادائیگی', total: 'ٹوٹل', paidNowFull: 'ابھی ادائیگی', full: 'پورا', none: 'کچھ نہیں',
-    selectCustomerForUdhar: 'اُدھار کے لیے گاہک منتخب کریں', chargePayment: 'ادائیگی وصول کریں', saveSaleUdhar: 'سیل محفوظ کریں - اُدھار',
-    offlineQueuedBadge: 'زیرِ انتظار', management: 'انتظامیہ',
-    hName: 'نام', hPhone: 'موبائل', hCnic: 'شناختی نمبر', hCustomerCode: 'مستقل آئی ڈی', hTotalCredit: 'کل اُدھار', hTotalPaid: 'کل ادائیگی', hBalance: 'بقیہ', creditLimitLabel: 'ادھار کی حد',
-    hActions: 'ایکشن', hProduct: 'پروڈکٹ', hSku: 'کوڈ', hCategory: 'قسم', hStock: 'اسٹاک', hCost: 'لاگت', hProfit: 'منافع', hPrice: 'قیمت',
-    hPaymentDate: 'ادائیگی کی تاریخ', hPaymentTime: 'ادائیگی کا وقت', editLabel: 'ترمیم', saveLabel: 'محفوظ', cancelLabel: 'منسوخ',
-    khata: 'کھاتہ', payUdhar: 'اُدھار وصول', clearShort: 'کلیر', udharBadge: 'اُدھار', clearBadge: 'صاف', activeBadge: 'فعال', inactiveBadge: 'بند', lowBadge: 'کم',
-    delete: 'ڈیلیٹ', saved: 'محفوظ ہو گیا۔', addCustomer: 'گاہک شامل کریں', addProduct: 'پروڈکٹ شامل کریں', addSupplier: 'سپلائر شامل کریں',
-    phName: 'نام', phPhone: 'موبائل', phCnicOptional: 'شناختی نمبر (اختیاری)', phAddressOptional: 'پتہ (اختیاری)', phCustomerCode: 'مستقل شناختی کارڈ (اختیاری)',
-    phProductName: 'پروڈکٹ کا نام', phCategory: 'قسم', phCost: 'خرید قیمت (لاگت)', profitRs: 'منافع روپے', profitPercent: 'منافع فیصد',
-    phOwnerProfit: 'مالکانہ منافع', phSalePriceAuto: 'فروخت قیمت (خود بخود)', phLowAlertAt: 'کم اسٹاک الرٹ پر', barcodeLabel: 'بارکوڈ:',
-    udharKhataEyebrow: 'اُدھار کھاتہ', cnicLabel: 'شناختی کارڈ:', totalCreditPurchases: 'کل اُدھار خریداری (اب تک)', totalPaidLabel: 'کل ادا شدہ (اب تک)', currentOutstandingLabel: 'موجودہ بقایا اُدھار', lifetimeTotalsNote: 'کل (اب تک) کے اعداد تصفیے کے بعد بھی رہتے ہیں؛ موجودہ بقایا آج واجب الادا رقم ہے۔',
-    remaining: 'باقی', payUdharMax: 'اُدھار وصول کریں - زیادہ سے زیادہ', clearUdharBtn: 'پورا اُدھار کلیر کریں', loading: 'لوڈ ہو رہا ہے...', noUdharHistory: 'ابھی اُدھار کی تاریخ نہیں۔',
-    payFullAmount: 'پوری رقم دیں', udharNeedsManager: 'اُدھار وصول یا کلیر صرف ایڈمن یا منیجر کر سکتا ہے۔ ان سے کہیں کہ ادائیگی درج کریں۔',
-    addLabel: 'شامل کریں', addNewUdhaar: 'نیا اُدھار درج کریں', udhaarAmount: 'رقم', udhaarNote: 'تفصیل / نوٹ',
-    udhaarReference: 'حوالہ (اختیاری)', udhaarSaved: 'نیا اُدھار کھاتے میں شامل ہو گیا۔', previousBalance: 'پچھلا بیلنس', newPurchaseLabel: 'نئی خریداری', finalOutstandingLabel: 'آخری بقایا',
-    newBalance: 'نیا بیلنس', oldBalance: 'پرانا بیلنس', remainingUdhar: 'بقایا اُدھار', newUdharAmount: 'نیا اُدھار', udhaarEntry: 'اُدھار', prevBillLabel: 'پچھلا بل', dateTimeLabel: 'تاریخ / وقت', clearStatus: 'کلیر',
-    creditSaleEntry: 'اُدھار سیل', paymentReceived: 'ادائیگی موصول', close: 'بند کریں',
-    addNewUdhar: 'نیا اُدھار درج کریں', closeAddUdhar: 'بند کریں', saveUdharBtn: 'اُدھار محفوظ کریں',
-    udharAmountPh: 'اُدھار کی رقم (روپے)', udharNotePh: 'کیا لیا / تفصیل',
-    udharReferencePh: 'حوالہ (اختیاری)', udharDateTitle: 'تاریخ', udharTimeTitle: 'وقت',
-    udharEntryLabel: 'نیا اُدھار', refPrefix: 'حوالہ',
-    allMonths: 'تمام مہینے', reverseBill: 'بل واپس لوٹائیں', reversePayment: 'ادائیگی واپس', balanceForCustomer: 'بقیہ:',
-    fromDateLabel: 'تاریخ سے', toDateLabel: 'تاریخ تک', fromTimeLabel: 'وقت سے', toTimeLabel: 'وقت تک',
-    clearFiltersBtn: 'فلٹر صاف کریں', noEntriesMatch: 'ان فلٹرز سے کوئی اندراج نہیں ملا۔',
-    saleReturnsEyebrow: 'فروخت واپسی', returnsSubtitle: 'بل نمبر سے بل تلاش کریں، پھر منتخب اشیاء یا پورا بل واپس کریں۔ اسٹاک اور اُدھار خود بخود اپڈیٹ ہو جائیں گے۔',
-    enterBillId: 'بل آئی ڈی / انوائس نمبر لکھیں (مثلاً FS-1049)', findInvoice: 'بل تلاش کریں', noInvoiceLoaded: 'ابھی کوئی بل کھولا نہیں گیا۔',
-    voidedBlocked: 'یہ بل منسوخ ہو چکا ہے - واپسی ممکن نہیں۔', invoiceWord: 'بل', cashierLabel: 'کیشئر:',
-    customerLabel: 'گاہک:', paymentLabel: 'ادائیگی:', paidLabel: 'ادا شدہ', udharDueLabel: 'اُدھار باقی', returnStatusLabel: 'واپسی کی حالت:',
-    hPurchased: 'خریدا', hAlreadyReturned: 'پہلے واپس', hCanStillReturn: 'ابھی واپس ہو سکتا', hReturnNow: 'ابھی واپس',
-    fullyReturned: 'مکمل واپس', reasonOptional: 'وجہ (اختیاری)', returnSelected: 'منتخب اشیاء واپس کریں', returnComplete: 'پورا بل واپس کریں',
-    voidBill: 'بل منسوخ / واپس کریں', voidBillConfirm: 'یہ پورا بل منسوخ کریں؟', voidBillDetail: 'اس سے بل منسوخ ہو جائے گا، تمام اسٹاک واپس آئے گا اور بل منسوخ نشان لگ جائے گا۔ یہ واپس نہیں ہو سکتا۔',
-    voidBillSuccess: 'بل منسوخ اور اسٹاک واپس ہو گیا۔', alreadyVoided: 'یہ بل پہلے منسوخ ہو چکا ہے۔',
-    previousReturns: 'اس بل کی پچھلی واپسیاں', administration: 'انتظام', usersRolesAudit: 'یوزرز، رولز اور آڈٹ',
-    onlyAdminManages: 'صرف ایڈمن یوزر اکاؤنٹس سنبھال سکتا ہے۔', userAccounts: 'یوزر اکاؤنٹس', hRole: 'عہدہ', hEmail: 'ای میل', hTime: 'وقت',
-    hUser: 'یوزر', hAction: 'عمل', hEntity: 'چیز', hDetails: 'تفصیل', changeSuffix: '/ تبدیل', disable: 'بند کریں', enable: 'چالو کریں',
-    resetPassword: 'پاس ورڈ بدلیں', addUser: 'یوزر شامل کریں', phFullName: 'پورا نام', phEmailLogin: 'ای میل (لاگ ان)', phPhoneLogin: 'موبائل (لاگ ان)',
-    phPasswordMin8: 'پاس ورڈ (کم از کم 8، حروف+اعداد)', suppliersEyebrow: 'سپلائرز', receiveStock: 'اسٹاک وصول کریں', phCostPerUnit: 'فی یونٹ لاگت',
-    purchaseDone: 'خریداری موصول اور اسٹاک اپڈیٹ ہو گیا۔', pnlEyebrow: 'نقصان اور منافع', reportDefinitions: 'رپورٹ کی تعریفات',
-    reportDefinitionsNote: 'آمدنی، رعایات، ٹیکس، واپسیاں، اُدھار فروخت اور کل منافع محفوظ شدہ بلز اور واپسیوں سے حساب کیا جاتا ہے۔',
-    profitNote: 'منافع', refundsNote: 'واپسیاں',     securityEyebrow: 'سیکیورٹی', storeSettings: 'اسٹور سیٹنگز',
-    createBackup: 'بیک اپ بنائیں', changePasswordHeading: 'پاس ورڈ تبدیل کریں', currentPassword: 'موجودہ پاس ورڈ', newPassword: 'نیا پاس ورڈ',
-    confirmNewPassword: 'نیا پاس ورڈ دوبارہ', updatePassword: 'پاس ورڈ اپڈیٹ کریں', backupsHeading: 'بیک اپس',
-    backupsNote: 'بیک اپس صرف بنائے جا سکتے ہیں، ڈیلیٹ نہیں۔ بحالی سے پہلے حفاظتی بیک اپ بن جاتا ہے۔', restore: 'بحال کریں',
-    startFresh: 'نیا آغاز (ری سیٹ)', startFreshNote: 'تمام سیلز، اُدھار کھاتہ، ادائیگیاں اور گاہک ریکارڈ ڈیلیٹ ہوں گے۔ پروڈکٹس، یوزرز اور سیٹنگز رہیں گی جب تک آپ پروڈکٹس بھی ڈیلیٹ نہ کریں۔ پہلے بیک اپ بنائیں!',
-    resetShopData: 'دکان کا ڈیٹا ری سیٹ کریں', online: 'آن لائن', offline: 'آف لائن', refresh: 'ریفریش', logout: 'لاگ آؤٹ',
-    printerSettings: 'پرنٹر اور اسکینر', autoPrint: 'فروخت کے بعد خود بخود پرنٹ', autoPrintNote: 'ہر فروخت کے بعد رسید خود بخود پرنٹ ہو',
-    paperSize: 'کاغذ کا سائز', paper58: '58mm (چھوٹا)', paper80: '80mm (معمول)', paperA4: 'A4 / لیٹر',
-    scanMode: 'اسکینر موڈ', scanModeNote: 'بارکوڈ اسکینر کی بورڈ کی طرح کام کرتا ہے - پی او ایس سرچ باکس میں اسکین کریں', scanModeAlways: 'اسکینر ہمیشہ تیار ہے', scanModeManual: 'اسکینر انپٹ پر فوکس کے لیے F3 دبائیں',
-    cloudSynced: 'کلاؤڈ سنک', cloudPending: 'کلاؤڈ زیرِ انتظار', cloudConnecting: 'کلاؤڈ جوڑ رہے ہیں', waitingFirstSync: 'پہلی کلاؤڈ سنک کا انتظار',
-    cloudSyncedAt: 'کلاؤڈ سنک ہوا', loadingData: 'ڈیٹا لوڈ ہو رہا ہے...', offlineCached: 'آف لائن موڈ - پرانا ڈیٹا دکھایا جا رہا ہے',
-    offlineNoCache: 'آف لائن ہیں اور کوئی محفوظ ڈیٹا نہیں۔ پہلے انٹرنیٹ سے جوڑیں۔', langSwitch: 'English',
-    whEyebrow: 'گودام انتظام', whAddItem: 'گودام میں شامل کریں', whTransfer: 'اسٹاک منتقل کریں', whTransferToProduct: 'پروڈکٹ کو', whTransferToWarehouse: 'گودام کو',
-    whLocation: 'لوکیشن', whSupplier: 'سپلائر', phWhName: 'چیز کا نام', phWhLocation: 'بن / لوکیشن', phWhSupplier: 'سپلائر (اختیاری)',
-    phTransferQty: 'تعداد', transferDone: 'اسٹاک منتقل ہو گیا۔', linkedProduct: 'لنکڈ پروڈکٹ', linkProduct: 'لنک کریں', unlinkProduct: 'لنک ہٹائیں',
-    searchProductsToLink: 'پروڈکٹ نام، SKU یا کیٹیگری سے تلاش کریں...', noProductFound: 'کوئی پروڈکٹ نہیں ملی۔',
-    productLabel: 'پروڈکٹ', addProductManually: '+ پروڈکٹ خود لکھیں', searchProducts: 'پروڈکٹ تلاش کریں...',
-    noMatchingProducts: 'کوئی پروڈکٹ نہیں ملی۔', clearProduct: 'پروڈکٹ ہٹائیں',
-    productPickHint: 'صرف اس گاہک پر محفوظ ہوتا ہے - پروڈکٹس ٹیب میں کوئی نئی پروڈکٹ نہیں بنتی۔',
-    voucherNo: 'واؤچر نمبر', pendingInvoice: 'زیرِ التوا - سیل محفوظ ہونے پر ملے گا', dateLabel: 'تاریخ', paymentTerms: 'ادائیگی کی شرائط',
-    referenceLabel: 'حوالہ', customerLabelShort: 'گاہک', selectCustomerPh: 'گاہک کا نام یا موبائل تلاش کریں...',
-    addNewCustomer: 'نیا گاہک شامل کریں', addCustomerHelp: 'دبانے کے لیے چھوئیں',
-    customerNamePh: 'گاہک کا نام', phoneLabel: 'موبائل', optionalWord: 'اختیاری',
-    walkInNameLabel: 'اس بل پر نام (اختیاری)', walkInNamePh: 'مثلاً احمد خان',
-    quickAddNote: 'صرف نام اور موبائل۔ شناختی کارڈ، پتہ اور حد اس سے بعد میں گاہک صفحے سے بڑھایا جا سکتا ہے۔',
-    saveAndUse: 'محفوظ اور استعمال', savingWord: 'محفوظ ہو رہا ہے...',
-    scanCamera: 'کیمرے سے اسکین', amountReceived: 'موصول شدہ رقم', changeLabel: 'باقی رقم',
-    balanceChangeLabel: 'باقی رقم / تبدیلی', additionalDiscount: 'اضافی رعایت', totalQtyLabel: 'کل تعداد',
-    totalPacksLabel: 'کل پیک', grandTotalLabel: 'کل رقم', saveDraft: 'ڈرافٹ محفوظ کریں', draftsLabel: 'ڈرافٹس',
-    printInvoice: 'بل پرنٹ کریں', completeSale: 'سیل مکمل کریں', completeAndPrint: 'مکمل کریں اور پرنٹ',
-    cancelSale: 'منسوخ', cameraScanTitle: 'کیمرے سے بارکوڈ اسکین کریں', cameraUnsupported: 'اس براؤزر میں کیمرے سے بارکوڈ اسکیننگ دستیاب نہیں۔',
-    cameraDenied: 'کیمرے تک رسائی سے انکار ہوا۔ کیمرے کی اجازت دیں اور دوبارہ کوشش کریں، یا نیچے بارکوڈ لکھیں۔',
-    noCamera: 'اس ڈیوائس پر کوئی کیمرہ نہیں ملا۔',
-    typeBarcodeLabel: 'بارکوڈ لکھیں یا اسکین کریں', closeScan: 'بند کریں', startScanning: 'کیمرہ شروع کریں', stopScanning: 'کیمرہ بند کریں',
-    partialPayment: 'جزوی ادائیگی', udhaarPayment: 'اُدھار', deliveryInfo: 'اضافی / ڈیلیوری معلومات',
-    deliveryInfoNote: 'اختیاری - پرنٹ شدہ بل پر دکھائی جائے گی', deliverTo: 'ڈیلیور کس کو', deliverAddress: 'ڈیلیوری کا پتہ',
-    clearDelivery: 'ڈیلیوری صاف کریں',
-    extraCharge: 'اضافی چارج', extraChargeNote: 'اختیاری - یہ چارج ٹوٹل، بل اور کھاتے میں شامل ہو جائے گا',
-    chargeItemPh: 'چیز کا نام', chargeTotalLabel: 'چارج کل', clearCharge: 'چارج صاف کریں',
-    transport: 'ٹرانسپورٹ', trNo: 'ٹی آر نمبر', noCases: 'کیسز کی تعداد', freightCharges: 'فریٹ چارجز',
-    deliveryDate: 'ڈیلیوری کی تاریخ', orderTaker: 'آرڈر لینے والا', salesPerson: 'سیلز پرسن', packedBy: 'پیک کرنے والا',
-    preparedBy: 'تیار کرنے والا', checkedBy: 'چیک کرنے والا', locationLabel: 'لوکیشن', removeLabel: 'ہٹائیں',
-    amountWord: 'رقم', quantityWord: 'تعداد', qtyShort: 'تعداد', unitLabelWord: 'اکائی', rateLabel: 'ریٹ',
-    totalWord: 'کل', draftSavedMsg: 'ڈرافٹ محفوظ ہو گیا۔', draftDeletedMsg: 'ڈرافٹ ڈیلیٹ ہو گیا۔', draftLoadedMsg: 'ڈرافٹ لوڈ ہو گیا۔',
-    billWord: 'بل', whatsappBill: 'واٹس ایپ بل', noWhatsapp: 'واٹس ایپ نمبر نہیں',
-    unavailable: 'دستیاب نہیں', notSavedPreview: 'پری ویو - محفوظ نہیں', loadingDrafts: 'کھولیں', openDrafts: 'ڈرافٹ کھولیں',
-    saveDraftFirst: 'پہلے ڈرافٹ محفوظ کریں', noDrafts: 'ابھی کوئی ڈرافٹ محفوظ نہیں۔', createdBy2: 'بذریعہ', itemsShort: 'آئٹمز',
-    newSaleConfirm: 'نئی سیل شروع کریں؟ موجودہ بل صاف ہو جائے گا۔', cancelSaleConfirm: 'موجودہ بل منسوخ کریں؟ آئٹمز صاف ہو جائیں گے۔',
-    printPreviewNote: 'نیچے بل ایک پری ویو ہے۔ انوائس نمبر کے لیے سیل مکمل کریں۔',
-    refreshHint: 'F2 مکمل، F3 اسکین، F4 پرنٹ',
-    cameraNote: 'بارکوڈ کو فریم کے اندر رکھیں', deleteDraftConfirm: 'یہ ڈرافٹ ڈیلیٹ کریں؟',
-    balanceForCustomer: 'اُدھار بیلنس', discountOn: 'رعایت', walkInCustomer: 'عمومی گاہک',
-    completeSaleBlockedCart: 'سیل مکمل کرنے سے پہلے کم از کم ایک آئٹم شامل کریں۔',
-    cashNeedsFull: 'موصول شدہ رقم کل رقم سے کم ہے۔ پوری رقم درج کریں یا جزوی/اُدھار منتخب کریں۔',
-    partialNeedsCustomer: 'اُدھار چھوڑنے سے پہلے رجسٹرڈ گاہک منتخب کریں۔',
-    quantityTooHigh: 'صرف {stock} {unit} {name} اسٹاک میں موجود ہیں',
-    todayLabel: 'آج', saleCompleteMessage: 'سیل کامیابی سے مکمل ہوئی۔',
-    reverseBillTitle: 'بل واپس لوٹائیں', reverseBillHelp: 'پورا بل واپس کریں، یا صرف کچھ اشیاء واپس کریں۔ اسٹاک اور اُدھار خود بخود اپڈیٹ ہو جائیں گے۔',
-    reverseWholeBill: 'پورا بل واپس کریں', reverseSelectedItems: 'منتخب اشیاء واپس کریں', reverseItems: 'اشیاء واپس',
-    canStillReturn: 'ابھی واپس ہو سکتا', alreadyReversed: 'پہلے واپس شدہ', reverseNoItems: 'کم از کم ایک آئٹمن واپس کرنے کے لیے منتخب کریں۔',
-    reverseDone: 'بل واپس ہو گیا اور اسٹاک اپڈیٹ ہو گیا۔', openKhata: 'کھاتہ کھولیں', openKhataHelp: 'اس گاہک کی تاریخ، وقت، رقم اور اشیاء', whatsappSendHelp: 'یہ بل واٹس ایپ پر بھیجیں',
-    printBill: 'بل پرنٹ کریں', printBillHelp: 'ڈیزائن شدہ بل پرنٹ کریں', billReversedBadge: 'واپس شدہ',
-    searchLowStock: 'کم اسٹاک اشیاء تلاش کریں...', loadMore: 'مزید دکھائیں', showingCount: 'دکھایا جا رہا ہے',
-    addStock: 'اسٹاک شامل کریں', addStockTitle: 'اسٹاک شامل کریں', addStockQty: 'شامل کرنے کی تعداد', addStockDone: 'اسٹاک شامل ہو گیا اور انوینٹری اپڈیٹ ہو گئی۔',
-    setStockExact: 'اسٹاک مکمل طے کریں', stockNow: 'موجودہ اسٹاک', stockAfter: 'اس کے بعد', inBoree: 'بوریوں میں', inCarton: 'کارٹنوں میں',
-    totalProductsLabel: 'کل پروڈکٹس', totalUdharLabel: 'کل اُدھار', udharCustomersLabel: 'اُدھار گاہک', todayBillsLabel: 'آج کے بل',
-    todayCreditNote: 'آج کا بل، ابھی وصول ہونا باقی ہے', netSalesNote: 'صرف نقد اور کارڈ', cashCollectedLabel: 'نقد/کارڈ وصول شدہ',
-    whKgPerBoree: 'فی بوری کلو', whPcsPerCarton: 'فی کارٹن عدد', whBores: 'بوریاں', whAddToProduct: 'پروڈکٹ میں شامل کریں',
-    whConvertNote: 'گودام سے بوریاں شامل کریں - گودام سے کم ہوں گی اور پروڈکٹ اور اسٹاک میں شامل ہوں گی۔',
-    whNoLink: 'پہلے پروڈکٹ لنک کریں', kgPerBoreePh: 'ایک بوری میں کلو', pcsPerCartonPh: 'ایک کارٹن میں عدد',
-    kgPerBoreeLabel: 'فی بوری کلو', pcsPerCartonLabel: 'فی کارٹن عدد', packSpec: 'پیک سائز',
-    uomTitle: 'دوسری یونٹ میں بیچیں', uomUnit: 'یونٹ', uomQty: 'ایک میں کتنے', uomQtyPh: 'مثلاً 6',
-    uomPrice: 'اس یونٹ کی قیمت', uomPricePh: 'خالی = خودکار', uomAdd: '+ یونٹ شامل کریں',
-    uomNote: 'قیمت خالی چھوڑیں تو بنیادی قیمت سے خود نکل آئے گی۔ نمبر بتاتا ہے کہ چھوٹی یونٹ کی کتنی اکائیاں بڑی یونٹ میں آتی ہیں، مثلاً 1 باکس = 6 پیک یا 1 پیک = 6 عدد۔',
-    stockAddedMsg: 'اسٹاک پروڈکٹ اور انوینٹری میں شامل ہو گیا۔', noUdharYet: 'ابھی کوئی اُدھار نہیں۔',
-    showUdharFirst: 'اُدھار والے گاہک', selectCustomerToBill: 'بل بنانے کے لیے گاہک منتخب کریں',
-    allBills: 'تمام بل', recentBillsOnly: 'حالیہ', searchBills: 'انوائس یا گاہک تلاش کریں...'
+    nav_dashboard: 'ÚˆÛŒØ´ Ø¨ÙˆØ±Úˆ', nav_pos: 'Ù†Ø¦ÛŒ ÙØ±ÙˆØ®Øª', nav_products: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³', nav_warehouse: 'Ú¯ÙˆØ¯Ø§Ù…', nav_inventory: 'Ø§Ø³Ù¹Ø§Ú©',
+    nav_purchases: 'Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ', nav_customers: 'Ú¯Ø§ÛÚ© Ø§ÙˆØ± Ø§ÙØ¯Ú¾Ø§Ø±', nav_returns: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ ÙˆØ§Ù¾Ø³ÛŒ',
+    nav_reports: 'Ø±Ù¾ÙˆØ±Ù¹Ø³', nav_users: 'ÛŒÙˆØ²Ø±Ø² Ø§ÙˆØ± Ø¢ÚˆÙ¹', nav_settings: 'Ø³ÛŒÙ¹Ù†Ú¯Ø² Ø§ÙˆØ± Ø¨ÛŒÚ© Ø§Ù¾',
+    secureLogin: 'Ù…Ø­ÙÙˆØ¸ Ù„Ø§Ú¯ Ø§Ù†', signInToPos: 'Ù¾ÛŒ Ø§Ùˆ Ø§ÛŒØ³ Ù…ÛŒÚº Ø³Ø§Ø¦Ù† Ú©Ø±ÛŒÚº', emailOrPhone: 'Ø§ÛŒ Ù…ÛŒÙ„ ÛŒØ§ Ù…ÙˆØ¨Ø§Ø¦Ù„ Ù†Ù…Ø¨Ø±', password: 'Ù¾Ø§Ø³ ÙˆØ±Úˆ',
+    signIn: 'Ø³Ø§Ø¦Ù† Ø§Ù†', offlineModeNotice: 'Ø¢Ù Ù„Ø§Ø¦Ù† Ù…ÙˆÚˆ - Ù…Ø­ÙÙˆØ¸ Ø´Ø¯Û Ù¾Ø±Ø§Ù†Ø§ ÚˆÛŒÙ¹Ø§',
+    loginNoServer: 'Ø§Ø³ ÚˆÛŒÙˆØ§Ø¦Ø³ Ø³Û’ Ù¾ÛŒ Ø§Ùˆ Ø§ÛŒØ³ Ø³Ø±ÙˆØ± ØªÚ© Ø±Ø³Ø§Ø¦ÛŒ Ù†ÛÛŒÚº Ù…Ù„ Ø±ÛÛŒÛ” Ú†ÛŒÚ© Ú©Ø±ÛŒÚº Ú©Û Ø¢Ù¾ Ø¯Ú©Ø§Ù† Ú©Û’ Ú©Ù…Ù¾ÛŒÙˆÙ¹Ø± ÙˆØ§Ù„Û’ ÙˆØ§Ø¦ÛŒ ÙØ§Ø¦ÛŒ Ù¾Ø± ÛÛŒÚº (ÛŒØ§ ÙˆÛŒØ¨ Ø³Ø§Ø¦Ù¹ Ú©Ø§ Ù¾ØªÛ Ø§Ø³ØªØ¹Ù…Ø§Ù„ Ú©Ø±ÛŒÚº) Ù¾Ú¾Ø± Ø¯ÙˆØ¨Ø§Ø±Û Ú©ÙˆØ´Ø´ Ú©Ø±ÛŒÚºÛ” Ù¾ÛÙ„ÛŒ Ø¨Ø§Ø± Ù„Ø§Ú¯ Ø§Ù† Ú©Û’ Ù„ÛŒÛ’ Ø§Ù†Ù¹Ø±Ù†ÛŒÙ¹ Ø¶Ø±ÙˆØ±ÛŒ ÛÛ’Û”',
+    liveStoreOverview: 'Ù„Ø§Ø¦ÛŒÙˆ Ø§Ø³Ù¹ÙˆØ±', dashSubtitle: 'ÙØ±ÙˆØ®ØªØŒ Ø§Ø³Ù¹Ø§Ú©ØŒ Ø§ÙØ¯Ú¾Ø§Ø± Ø§ÙˆØ± Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ú©ÛŒ Ø§Ø·Ù„Ø§Ø¹Ø§ØªÛ”', newSale: 'Ù†Ø¦ÛŒ Ø³ÛŒÙ„',
+    netSalesToday: 'Ø¢Ø¬ Ú©ÛŒ Ú©Ù„ ÙØ±ÙˆØ®Øª', invoicesCount: 'Ø¨Ù„', grossProfit: 'Ú©Ù„ Ù…Ù†Ø§ÙØ¹', grossProfitNote: 'Ù„Ø§Ú¯Øª Ø§ÙˆØ± Ø±Ø¹Ø§ÛŒØª Ú©Û’ Ø¨Ø¹Ø¯',
+    creditSales: 'Ø§ÙØ¯Ú¾Ø§Ø± ÙØ±ÙˆØ®Øª', creditSalesNote: 'Ú¯Ø§ÛÚ©ÙˆÚº Ú©Û’ Ø§ÙØ¯Ú¾Ø§Ø± Ù…ÛŒÚº Ø´Ø§Ù…Ù„', lowStockItems: 'Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ø§Ø´ÛŒØ§Ø¡', lowStockNote: 'Ø¯ÙˆØ¨Ø§Ø±Û Ø¢Ø±ÚˆØ± Ú©ÛŒ Ø³Ø·Ø­ Ù¾Ø± ÛŒØ§ Ø§Ø³ Ø³Û’ Ú©Ù…',
+    recentInvoices: 'Ø­Ø§Ù„ÛŒÛ Ø¨Ù„', latestSales: 'ØªØ§Ø²Û ØªØ±ÛŒÙ† ÙØ±ÙˆØ®Øª', lowStockAlert: 'Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ø§Ù„Ø±Ù¹', needsRestock: 'Ø¬Ùˆ Ø§Ø´ÛŒØ§Ø¡ Ø¯ÙˆØ¨Ø§Ø±Û Ù…Ù†Ú¯ÙˆØ§Ù†ÛŒ ÛÛŒÚº',
+    remainingReorder: 'Ø¨Ø§Ù‚ÛŒØŒ Ø¯ÙˆØ¨Ø§Ø±Û Ø¢Ø±ÚˆØ± Ù¾Ø±', noLowStock: 'Ú©ÙˆØ¦ÛŒ Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ú†ÛŒØ² Ù†ÛÛŒÚºÛ”',
+    thInvoice: 'Ø¨Ù„ Ù†Ù…Ø¨Ø±', thCustomer: 'Ú¯Ø§ÛÚ©', thPayment: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ', thDate: 'ØªØ§Ø±ÛŒØ®', thTotal: 'Ú©Ù„', thStatus: 'Ø­Ø§Ù„Øª',
+    walkIn: 'Ø¹Ù…ÙˆÙ…ÛŒ Ú¯Ø§ÛÚ©', voided: 'Ù…Ù†Ø³ÙˆØ®', posted: 'Ø¯Ø±Ø¬', noSalesYet: 'Ø§Ø¨Ú¾ÛŒ Ú©ÙˆØ¦ÛŒ ÙØ±ÙˆØ®Øª Ù†ÛÛŒÚº ÛÙˆØ¦ÛŒÛ”',
+    counterOnline: 'Ú©Ø§Ø¤Ù†Ù¹Ø± Ø¢Ù† Ù„Ø§Ø¦Ù†', counterOffline: 'Ú©Ø§Ø¤Ù†Ù¹Ø± Ø¢Ù Ù„Ø§Ø¦Ù†', synced: 'Ø³Ù†Ú©', queued: 'Ø²ÛŒØ±Ù Ø§Ù†ØªØ¸Ø§Ø±', revertBill: 'Ø¨Ù„ ÙˆØ§Ù¾Ø³ÛŒ / Ø±ÛŒÙ¹Ø±Ù†',
+    searchPlaceholder: 'Ø¨Ø§Ø±Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº ÛŒØ§ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ø§ Ù†Ø§Ù… Ù„Ú©Ú¾ÛŒÚº', looseItem: 'Loose item', productName: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ø§ Ù†Ø§Ù…',
+    ratePer: 'Ø±ÛŒÙ¹ ÙÛŒ', weightQty: 'ÙˆØ²Ù†/ØªØ¹Ø¯Ø§Ø¯', add: 'Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', qtyAdd: 'ØªØ¹Ø¯Ø§Ø¯', available: 'Ù…ÙˆØ¬ÙˆØ¯', currentInvoice: 'Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„', cart: 'Ú©Ø§Ø±Ù¹',
+    cash: 'Ù†Ù‚Ø¯', card: 'Ú©Ø§Ø±Úˆ', credit: 'Ø§ÙØ¯Ú¾Ø§Ø±', cartEmpty: 'Ú©Ø§Ø±Ù¹ Ø®Ø§Ù„ÛŒ ÛÛ’', scanOrSelect: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº ÛŒØ§ Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”',
+    discount: 'Ø±Ø¹Ø§ÛŒØª', taxWord: 'Ù¹ÛŒÚ©Ø³', subtotal: 'Ø°ÛŒÙ„ÛŒ Ú©Ù„', customerPaysNow: 'Ú¯Ø§ÛÚ© Ø§Ø¨ Ø¯Û’ Ø±ÛØ§ ÛÛ’', udharRemaining: 'Ø§ÙØ¯Ú¾Ø§Ø± (Ø¨Ø§Ù‚ÛŒ)',
+    fullyPaid: 'Ù…Ú©Ù…Ù„ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ', total: 'Ù¹ÙˆÙ¹Ù„', paidNowFull: 'Ø§Ø¨Ú¾ÛŒ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ', full: 'Ù¾ÙˆØ±Ø§', none: 'Ú©Ú†Ú¾ Ù†ÛÛŒÚº',
+    selectCustomerForUdhar: 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©Û’ Ù„ÛŒÛ’ Ú¯Ø§ÛÚ© Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº', chargePayment: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ ÙˆØµÙˆÙ„ Ú©Ø±ÛŒÚº', saveSaleUdhar: 'Ø³ÛŒÙ„ Ù…Ø­ÙÙˆØ¸ Ú©Ø±ÛŒÚº - Ø§ÙØ¯Ú¾Ø§Ø±',
+    offlineQueuedBadge: 'Ø²ÛŒØ±Ù Ø§Ù†ØªØ¸Ø§Ø±', management: 'Ø§Ù†ØªØ¸Ø§Ù…ÛŒÛ',
+    hName: 'Ù†Ø§Ù…', hPhone: 'Ù…ÙˆØ¨Ø§Ø¦Ù„', hCnic: 'Ø´Ù†Ø§Ø®ØªÛŒ Ù†Ù…Ø¨Ø±', hCustomerCode: 'Ù…Ø³ØªÙ‚Ù„ Ø¢Ø¦ÛŒ ÚˆÛŒ', hTotalCredit: 'Ú©Ù„ Ø§ÙØ¯Ú¾Ø§Ø±', hTotalPaid: 'Ú©Ù„ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ', hBalance: 'Ø¨Ù‚ÛŒÛ', creditLimitLabel: 'Ø§Ø¯Ú¾Ø§Ø± Ú©ÛŒ Ø­Ø¯',
+    hActions: 'Ø§ÛŒÚ©Ø´Ù†', hProduct: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹', hSku: 'Ú©ÙˆÚˆ', hCategory: 'Ù‚Ø³Ù…', hStock: 'Ø§Ø³Ù¹Ø§Ú©', hCost: 'Ù„Ø§Ú¯Øª', hProfit: 'Ù…Ù†Ø§ÙØ¹', hPrice: 'Ù‚ÛŒÙ…Øª',
+    hPaymentDate: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ú©ÛŒ ØªØ§Ø±ÛŒØ®', hPaymentTime: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ú©Ø§ ÙˆÙ‚Øª', editLabel: 'ØªØ±Ù…ÛŒÙ…', saveLabel: 'Ù…Ø­ÙÙˆØ¸', cancelLabel: 'Ù…Ù†Ø³ÙˆØ®',
+    khata: 'Ú©Ú¾Ø§ØªÛ', payUdhar: 'Ø§ÙØ¯Ú¾Ø§Ø± ÙˆØµÙˆÙ„', clearShort: 'Ú©Ù„ÛŒØ±', udharBadge: 'Ø§ÙØ¯Ú¾Ø§Ø±', clearBadge: 'ØµØ§Ù', activeBadge: 'ÙØ¹Ø§Ù„', inactiveBadge: 'Ø¨Ù†Ø¯', lowBadge: 'Ú©Ù…',
+    delete: 'ÚˆÛŒÙ„ÛŒÙ¹', saved: 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”', addCustomer: 'Ú¯Ø§ÛÚ© Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addProduct: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addSupplier: 'Ø³Ù¾Ù„Ø§Ø¦Ø± Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº',
+    phName: 'Ù†Ø§Ù…', phPhone: 'Ù…ÙˆØ¨Ø§Ø¦Ù„', phCnicOptional: 'Ø´Ù†Ø§Ø®ØªÛŒ Ù†Ù…Ø¨Ø± (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', phAddressOptional: 'Ù¾ØªÛ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', phCustomerCode: 'Ù…Ø³ØªÙ‚Ù„ Ø´Ù†Ø§Ø®ØªÛŒ Ú©Ø§Ø±Úˆ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)',
+    phProductName: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ø§ Ù†Ø§Ù…', phCategory: 'Ù‚Ø³Ù…', phCost: 'Ø®Ø±ÛŒØ¯ Ù‚ÛŒÙ…Øª (Ù„Ø§Ú¯Øª)', profitRs: 'Ù…Ù†Ø§ÙØ¹ Ø±ÙˆÙ¾Û’', profitPercent: 'Ù…Ù†Ø§ÙØ¹ ÙÛŒØµØ¯',
+    phOwnerProfit: 'Ù…Ø§Ù„Ú©Ø§Ù†Û Ù…Ù†Ø§ÙØ¹', phSalePriceAuto: 'ÙØ±ÙˆØ®Øª Ù‚ÛŒÙ…Øª (Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯)', phLowAlertAt: 'Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ø§Ù„Ø±Ù¹ Ù¾Ø±', barcodeLabel: 'Ø¨Ø§Ø±Ú©ÙˆÚˆ:',
+    udharKhataEyebrow: 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛ', cnicLabel: 'Ø´Ù†Ø§Ø®ØªÛŒ Ú©Ø§Ø±Úˆ:', totalCreditPurchases: 'Ú©Ù„ Ø§ÙØ¯Ú¾Ø§Ø± Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ (Ø§Ø¨ ØªÚ©)', totalPaidLabel: 'Ú©Ù„ Ø§Ø¯Ø§ Ø´Ø¯Û (Ø§Ø¨ ØªÚ©)', currentOutstandingLabel: 'Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù‚Ø§ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±', lifetimeTotalsNote: 'Ú©Ù„ (Ø§Ø¨ ØªÚ©) Ú©Û’ Ø§Ø¹Ø¯Ø§Ø¯ ØªØµÙÛŒÛ’ Ú©Û’ Ø¨Ø¹Ø¯ Ø¨Ú¾ÛŒ Ø±ÛØªÛ’ ÛÛŒÚºØ› Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù‚Ø§ÛŒØ§ Ø¢Ø¬ ÙˆØ§Ø¬Ø¨ Ø§Ù„Ø§Ø¯Ø§ Ø±Ù‚Ù… ÛÛ’Û”',
+    remaining: 'Ø¨Ø§Ù‚ÛŒ', payUdharMax: 'Ø§ÙØ¯Ú¾Ø§Ø± ÙˆØµÙˆÙ„ Ú©Ø±ÛŒÚº - Ø²ÛŒØ§Ø¯Û Ø³Û’ Ø²ÛŒØ§Ø¯Û', clearUdharBtn: 'Ù¾ÙˆØ±Ø§ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù„ÛŒØ± Ú©Ø±ÛŒÚº', loading: 'Ù„ÙˆÚˆ ÛÙˆ Ø±ÛØ§ ÛÛ’...', noUdharHistory: 'Ø§Ø¨Ú¾ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± Ú©ÛŒ ØªØ§Ø±ÛŒØ® Ù†ÛÛŒÚºÛ”',
+    payFullAmount: 'Ù¾ÙˆØ±ÛŒ Ø±Ù‚Ù… Ø¯ÛŒÚº', udharNeedsManager: 'Ø§ÙØ¯Ú¾Ø§Ø± ÙˆØµÙˆÙ„ ÛŒØ§ Ú©Ù„ÛŒØ± ØµØ±Ù Ø§ÛŒÚˆÙ…Ù† ÛŒØ§ Ù…Ù†ÛŒØ¬Ø± Ú©Ø± Ø³Ú©ØªØ§ ÛÛ’Û” Ø§Ù† Ø³Û’ Ú©ÛÛŒÚº Ú©Û Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚºÛ”',
+    addLabel: 'Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addNewUdhaar: 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚº', udhaarAmount: 'Ø±Ù‚Ù…', udhaarNote: 'ØªÙØµÛŒÙ„ / Ù†ÙˆÙ¹',
+    udhaarReference: 'Ø­ÙˆØ§Ù„Û (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', udhaarSaved: 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛ’ Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆ Ú¯ÛŒØ§Û”', previousBalance: 'Ù¾Ú†Ú¾Ù„Ø§ Ø¨ÛŒÙ„Ù†Ø³', newPurchaseLabel: 'Ù†Ø¦ÛŒ Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ', finalOutstandingLabel: 'Ø¢Ø®Ø±ÛŒ Ø¨Ù‚Ø§ÛŒØ§',
+    newBalance: 'Ù†ÛŒØ§ Ø¨ÛŒÙ„Ù†Ø³', oldBalance: 'Ù¾Ø±Ø§Ù†Ø§ Ø¨ÛŒÙ„Ù†Ø³', remainingUdhar: 'Ø¨Ù‚Ø§ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±', newUdharAmount: 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±', udhaarEntry: 'Ø§ÙØ¯Ú¾Ø§Ø±', prevBillLabel: 'Ù¾Ú†Ú¾Ù„Ø§ Ø¨Ù„', dateTimeLabel: 'ØªØ§Ø±ÛŒØ® / ÙˆÙ‚Øª', clearStatus: 'Ú©Ù„ÛŒØ±',
+    creditSaleEntry: 'Ø§ÙØ¯Ú¾Ø§Ø± Ø³ÛŒÙ„', paymentReceived: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ù…ÙˆØµÙˆÙ„', close: 'Ø¨Ù†Ø¯ Ú©Ø±ÛŒÚº',
+    addNewUdhar: 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚº', closeAddUdhar: 'Ø¨Ù†Ø¯ Ú©Ø±ÛŒÚº', saveUdharBtn: 'Ø§ÙØ¯Ú¾Ø§Ø± Ù…Ø­ÙÙˆØ¸ Ú©Ø±ÛŒÚº',
+    udharAmountPh: 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©ÛŒ Ø±Ù‚Ù… (Ø±ÙˆÙ¾Û’)', udharNotePh: 'Ú©ÛŒØ§ Ù„ÛŒØ§ / ØªÙØµÛŒÙ„',
+    udharReferencePh: 'Ø­ÙˆØ§Ù„Û (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', udharDateTitle: 'ØªØ§Ø±ÛŒØ®', udharTimeTitle: 'ÙˆÙ‚Øª',
+    udharEntryLabel: 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±', refPrefix: 'Ø­ÙˆØ§Ù„Û',
+    allMonths: 'ØªÙ…Ø§Ù… Ù…ÛÛŒÙ†Û’', reverseBill: 'Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ù„ÙˆÙ¹Ø§Ø¦ÛŒÚº', reversePayment: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ ÙˆØ§Ù¾Ø³', balanceForCustomer: 'Ø¨Ù‚ÛŒÛ:',
+    fromDateLabel: 'ØªØ§Ø±ÛŒØ® Ø³Û’', toDateLabel: 'ØªØ§Ø±ÛŒØ® ØªÚ©', fromTimeLabel: 'ÙˆÙ‚Øª Ø³Û’', toTimeLabel: 'ÙˆÙ‚Øª ØªÚ©',
+    clearFiltersBtn: 'ÙÙ„Ù¹Ø± ØµØ§Ù Ú©Ø±ÛŒÚº', noEntriesMatch: 'Ø§Ù† ÙÙ„Ù¹Ø±Ø² Ø³Û’ Ú©ÙˆØ¦ÛŒ Ø§Ù†Ø¯Ø±Ø§Ø¬ Ù†ÛÛŒÚº Ù…Ù„Ø§Û”',
+    saleReturnsEyebrow: 'ÙØ±ÙˆØ®Øª ÙˆØ§Ù¾Ø³ÛŒ', returnsSubtitle: 'Ø¨Ù„ Ù†Ù…Ø¨Ø± Ø³Û’ Ø¨Ù„ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚºØŒ Ù¾Ú¾Ø± Ù…Ù†ØªØ®Ø¨ Ø§Ø´ÛŒØ§Ø¡ ÛŒØ§ Ù¾ÙˆØ±Ø§ Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚºÛ” Ø§Ø³Ù¹Ø§Ú© Ø§ÙˆØ± Ø§ÙØ¯Ú¾Ø§Ø± Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯ Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û”',
+    enterBillId: 'Ø¨Ù„ Ø¢Ø¦ÛŒ ÚˆÛŒ / Ø§Ù†ÙˆØ§Ø¦Ø³ Ù†Ù…Ø¨Ø± Ù„Ú©Ú¾ÛŒÚº (Ù…Ø«Ù„Ø§Ù‹ FS-1049)', findInvoice: 'Ø¨Ù„ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº', noInvoiceLoaded: 'Ø§Ø¨Ú¾ÛŒ Ú©ÙˆØ¦ÛŒ Ø¨Ù„ Ú©Ú¾ÙˆÙ„Ø§ Ù†ÛÛŒÚº Ú¯ÛŒØ§Û”',
+    voidedBlocked: 'ÛŒÛ Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® ÛÙˆ Ú†Ú©Ø§ ÛÛ’ - ÙˆØ§Ù¾Ø³ÛŒ Ù…Ù…Ú©Ù† Ù†ÛÛŒÚºÛ”', invoiceWord: 'Ø¨Ù„', cashierLabel: 'Ú©ÛŒØ´Ø¦Ø±:',
+    customerLabel: 'Ú¯Ø§ÛÚ©:', paymentLabel: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ:', paidLabel: 'Ø§Ø¯Ø§ Ø´Ø¯Û', udharDueLabel: 'Ø§ÙØ¯Ú¾Ø§Ø± Ø¨Ø§Ù‚ÛŒ', returnStatusLabel: 'ÙˆØ§Ù¾Ø³ÛŒ Ú©ÛŒ Ø­Ø§Ù„Øª:',
+    hPurchased: 'Ø®Ø±ÛŒØ¯Ø§', hAlreadyReturned: 'Ù¾ÛÙ„Û’ ÙˆØ§Ù¾Ø³', hCanStillReturn: 'Ø§Ø¨Ú¾ÛŒ ÙˆØ§Ù¾Ø³ ÛÙˆ Ø³Ú©ØªØ§', hReturnNow: 'Ø§Ø¨Ú¾ÛŒ ÙˆØ§Ù¾Ø³',
+    fullyReturned: 'Ù…Ú©Ù…Ù„ ÙˆØ§Ù¾Ø³', reasonOptional: 'ÙˆØ¬Û (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', returnSelected: 'Ù…Ù†ØªØ®Ø¨ Ø§Ø´ÛŒØ§Ø¡ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚº', returnComplete: 'Ù¾ÙˆØ±Ø§ Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚº',
+    voidBill: 'Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® / ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚº', voidBillConfirm: 'ÛŒÛ Ù¾ÙˆØ±Ø§ Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® Ú©Ø±ÛŒÚºØŸ', voidBillDetail: 'Ø§Ø³ Ø³Û’ Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§ØŒ ØªÙ…Ø§Ù… Ø§Ø³Ù¹Ø§Ú© ÙˆØ§Ù¾Ø³ Ø¢Ø¦Û’ Ú¯Ø§ Ø§ÙˆØ± Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® Ù†Ø´Ø§Ù† Ù„Ú¯ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û” ÛŒÛ ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û”',
+    voidBillSuccess: 'Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® Ø§ÙˆØ± Ø§Ø³Ù¹Ø§Ú© ÙˆØ§Ù¾Ø³ ÛÙˆ Ú¯ÛŒØ§Û”', alreadyVoided: 'ÛŒÛ Ø¨Ù„ Ù¾ÛÙ„Û’ Ù…Ù†Ø³ÙˆØ® ÛÙˆ Ú†Ú©Ø§ ÛÛ’Û”',
+    previousReturns: 'Ø§Ø³ Ø¨Ù„ Ú©ÛŒ Ù¾Ú†Ú¾Ù„ÛŒ ÙˆØ§Ù¾Ø³ÛŒØ§Úº', administration: 'Ø§Ù†ØªØ¸Ø§Ù…', usersRolesAudit: 'ÛŒÙˆØ²Ø±Ø²ØŒ Ø±ÙˆÙ„Ø² Ø§ÙˆØ± Ø¢ÚˆÙ¹',
+    onlyAdminManages: 'ØµØ±Ù Ø§ÛŒÚˆÙ…Ù† ÛŒÙˆØ²Ø± Ø§Ú©Ø§Ø¤Ù†Ù¹Ø³ Ø³Ù†Ø¨Ú¾Ø§Ù„ Ø³Ú©ØªØ§ ÛÛ’Û”', userAccounts: 'ÛŒÙˆØ²Ø± Ø§Ú©Ø§Ø¤Ù†Ù¹Ø³', hRole: 'Ø¹ÛØ¯Û', hEmail: 'Ø§ÛŒ Ù…ÛŒÙ„', hTime: 'ÙˆÙ‚Øª',
+    hUser: 'ÛŒÙˆØ²Ø±', hAction: 'Ø¹Ù…Ù„', hEntity: 'Ú†ÛŒØ²', hDetails: 'ØªÙØµÛŒÙ„', changeSuffix: '/ ØªØ¨Ø¯ÛŒÙ„', disable: 'Ø¨Ù†Ø¯ Ú©Ø±ÛŒÚº', enable: 'Ú†Ø§Ù„Ùˆ Ú©Ø±ÛŒÚº',
+    resetPassword: 'Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø¨Ø¯Ù„ÛŒÚº', addUser: 'ÛŒÙˆØ²Ø± Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', phFullName: 'Ù¾ÙˆØ±Ø§ Ù†Ø§Ù…', phEmailLogin: 'Ø§ÛŒ Ù…ÛŒÙ„ (Ù„Ø§Ú¯ Ø§Ù†)', phPhoneLogin: 'Ù…ÙˆØ¨Ø§Ø¦Ù„ (Ù„Ø§Ú¯ Ø§Ù†)',
+    phPasswordMin8: 'Ù¾Ø§Ø³ ÙˆØ±Úˆ (Ú©Ù… Ø§Ø² Ú©Ù… 8ØŒ Ø­Ø±ÙˆÙ+Ø§Ø¹Ø¯Ø§Ø¯)', suppliersEyebrow: 'Ø³Ù¾Ù„Ø§Ø¦Ø±Ø²', receiveStock: 'Ø§Ø³Ù¹Ø§Ú© ÙˆØµÙˆÙ„ Ú©Ø±ÛŒÚº', phCostPerUnit: 'ÙÛŒ ÛŒÙˆÙ†Ù¹ Ù„Ø§Ú¯Øª',
+    purchaseDone: 'Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ Ù…ÙˆØµÙˆÙ„ Ø§ÙˆØ± Ø§Ø³Ù¹Ø§Ú© Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”', pnlEyebrow: 'Ù†Ù‚ØµØ§Ù† Ø§ÙˆØ± Ù…Ù†Ø§ÙØ¹', reportDefinitions: 'Ø±Ù¾ÙˆØ±Ù¹ Ú©ÛŒ ØªØ¹Ø±ÛŒÙØ§Øª',
+    reportDefinitionsNote: 'Ø¢Ù…Ø¯Ù†ÛŒØŒ Ø±Ø¹Ø§ÛŒØ§ØªØŒ Ù¹ÛŒÚ©Ø³ØŒ ÙˆØ§Ù¾Ø³ÛŒØ§ÚºØŒ Ø§ÙØ¯Ú¾Ø§Ø± ÙØ±ÙˆØ®Øª Ø§ÙˆØ± Ú©Ù„ Ù…Ù†Ø§ÙØ¹ Ù…Ø­ÙÙˆØ¸ Ø´Ø¯Û Ø¨Ù„Ø² Ø§ÙˆØ± ÙˆØ§Ù¾Ø³ÛŒÙˆÚº Ø³Û’ Ø­Ø³Ø§Ø¨ Ú©ÛŒØ§ Ø¬Ø§ØªØ§ ÛÛ’Û”',
+    profitNote: 'Ù…Ù†Ø§ÙØ¹', refundsNote: 'ÙˆØ§Ù¾Ø³ÛŒØ§Úº',     securityEyebrow: 'Ø³ÛŒÚ©ÛŒÙˆØ±Ù¹ÛŒ', storeSettings: 'Ø§Ø³Ù¹ÙˆØ± Ø³ÛŒÙ¹Ù†Ú¯Ø²',
+    createBackup: 'Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ù†Ø§Ø¦ÛŒÚº', changePasswordHeading: 'Ù¾Ø§Ø³ ÙˆØ±Úˆ ØªØ¨Ø¯ÛŒÙ„ Ú©Ø±ÛŒÚº', currentPassword: 'Ù…ÙˆØ¬ÙˆØ¯Û Ù¾Ø§Ø³ ÙˆØ±Úˆ', newPassword: 'Ù†ÛŒØ§ Ù¾Ø§Ø³ ÙˆØ±Úˆ',
+    confirmNewPassword: 'Ù†ÛŒØ§ Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø¯ÙˆØ¨Ø§Ø±Û', updatePassword: 'Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø§Ù¾ÚˆÛŒÙ¹ Ú©Ø±ÛŒÚº', backupsHeading: 'Ø¨ÛŒÚ© Ø§Ù¾Ø³',
+    backupsNote: 'Ø¨ÛŒÚ© Ø§Ù¾Ø³ ØµØ±Ù Ø¨Ù†Ø§Ø¦Û’ Ø¬Ø§ Ø³Ú©ØªÛ’ ÛÛŒÚºØŒ ÚˆÛŒÙ„ÛŒÙ¹ Ù†ÛÛŒÚºÛ” Ø¨Ø­Ø§Ù„ÛŒ Ø³Û’ Ù¾ÛÙ„Û’ Ø­ÙØ§Ø¸ØªÛŒ Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ù† Ø¬Ø§ØªØ§ ÛÛ’Û”', restore: 'Ø¨Ø­Ø§Ù„ Ú©Ø±ÛŒÚº',
+    startFresh: 'Ù†ÛŒØ§ Ø¢ØºØ§Ø² (Ø±ÛŒ Ø³ÛŒÙ¹)', startFreshNote: 'ØªÙ…Ø§Ù… Ø³ÛŒÙ„Ø²ØŒ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛØŒ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒØ§Úº Ø§ÙˆØ± Ú¯Ø§ÛÚ© Ø±ÛŒÚ©Ø§Ø±Úˆ ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆÚº Ú¯Û’Û” Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ØŒ ÛŒÙˆØ²Ø±Ø² Ø§ÙˆØ± Ø³ÛŒÙ¹Ù†Ú¯Ø² Ø±ÛÛŒÚº Ú¯ÛŒ Ø¬Ø¨ ØªÚ© Ø¢Ù¾ Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ Ø¨Ú¾ÛŒ ÚˆÛŒÙ„ÛŒÙ¹ Ù†Û Ú©Ø±ÛŒÚºÛ” Ù¾ÛÙ„Û’ Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ù†Ø§Ø¦ÛŒÚº!',
+    resetShopData: 'Ø¯Ú©Ø§Ù† Ú©Ø§ ÚˆÛŒÙ¹Ø§ Ø±ÛŒ Ø³ÛŒÙ¹ Ú©Ø±ÛŒÚº', online: 'Ø¢Ù† Ù„Ø§Ø¦Ù†', offline: 'Ø¢Ù Ù„Ø§Ø¦Ù†', refresh: 'Ø±ÛŒÙØ±ÛŒØ´', logout: 'Ù„Ø§Ú¯ Ø¢Ø¤Ù¹',
+    printerSettings: 'Ù¾Ø±Ù†Ù¹Ø± Ø§ÙˆØ± Ø§Ø³Ú©ÛŒÙ†Ø±', autoPrint: 'ÙØ±ÙˆØ®Øª Ú©Û’ Ø¨Ø¹Ø¯ Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯ Ù¾Ø±Ù†Ù¹', autoPrintNote: 'ÛØ± ÙØ±ÙˆØ®Øª Ú©Û’ Ø¨Ø¹Ø¯ Ø±Ø³ÛŒØ¯ Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯ Ù¾Ø±Ù†Ù¹ ÛÙˆ',
+    paperSize: 'Ú©Ø§ØºØ° Ú©Ø§ Ø³Ø§Ø¦Ø²', paper58: '58mm (Ú†Ú¾ÙˆÙ¹Ø§)', paper80: '80mm (Ù…Ø¹Ù…ÙˆÙ„)', paperA4: 'A4 / Ù„ÛŒÙ¹Ø±',
+    scanMode: 'Ø§Ø³Ú©ÛŒÙ†Ø± Ù…ÙˆÚˆ', scanModeNote: 'Ø¨Ø§Ø±Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ†Ø± Ú©ÛŒ Ø¨ÙˆØ±Úˆ Ú©ÛŒ Ø·Ø±Ø­ Ú©Ø§Ù… Ú©Ø±ØªØ§ ÛÛ’ - Ù¾ÛŒ Ø§Ùˆ Ø§ÛŒØ³ Ø³Ø±Ú† Ø¨Ø§Ú©Ø³ Ù…ÛŒÚº Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº', scanModeAlways: 'Ø§Ø³Ú©ÛŒÙ†Ø± ÛÙ…ÛŒØ´Û ØªÛŒØ§Ø± ÛÛ’', scanModeManual: 'Ø§Ø³Ú©ÛŒÙ†Ø± Ø§Ù†Ù¾Ù¹ Ù¾Ø± ÙÙˆÚ©Ø³ Ú©Û’ Ù„ÛŒÛ’ F3 Ø¯Ø¨Ø§Ø¦ÛŒÚº',
+    cloudSynced: 'Ú©Ù„Ø§Ø¤Úˆ Ø³Ù†Ú©', cloudPending: 'Ú©Ù„Ø§Ø¤Úˆ Ø²ÛŒØ±Ù Ø§Ù†ØªØ¸Ø§Ø±', cloudConnecting: 'Ú©Ù„Ø§Ø¤Úˆ Ø¬ÙˆÚ‘ Ø±ÛÛ’ ÛÛŒÚº', waitingFirstSync: 'Ù¾ÛÙ„ÛŒ Ú©Ù„Ø§Ø¤Úˆ Ø³Ù†Ú© Ú©Ø§ Ø§Ù†ØªØ¸Ø§Ø±',
+    cloudSyncedAt: 'Ú©Ù„Ø§Ø¤Úˆ Ø³Ù†Ú© ÛÙˆØ§', loadingData: 'ÚˆÛŒÙ¹Ø§ Ù„ÙˆÚˆ ÛÙˆ Ø±ÛØ§ ÛÛ’...', offlineCached: 'Ø¢Ù Ù„Ø§Ø¦Ù† Ù…ÙˆÚˆ - Ù¾Ø±Ø§Ù†Ø§ ÚˆÛŒÙ¹Ø§ Ø¯Ú©Ú¾Ø§ÛŒØ§ Ø¬Ø§ Ø±ÛØ§ ÛÛ’',
+    offlineNoCache: 'Ø¢Ù Ù„Ø§Ø¦Ù† ÛÛŒÚº Ø§ÙˆØ± Ú©ÙˆØ¦ÛŒ Ù…Ø­ÙÙˆØ¸ ÚˆÛŒÙ¹Ø§ Ù†ÛÛŒÚºÛ” Ù¾ÛÙ„Û’ Ø§Ù†Ù¹Ø±Ù†ÛŒÙ¹ Ø³Û’ Ø¬ÙˆÚ‘ÛŒÚºÛ”', langSwitch: 'English',
+    whEyebrow: 'Ú¯ÙˆØ¯Ø§Ù… Ø§Ù†ØªØ¸Ø§Ù…', whAddItem: 'Ú¯ÙˆØ¯Ø§Ù… Ù…ÛŒÚº Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', whTransfer: 'Ø§Ø³Ù¹Ø§Ú© Ù…Ù†ØªÙ‚Ù„ Ú©Ø±ÛŒÚº', whTransferToProduct: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ùˆ', whTransferToWarehouse: 'Ú¯ÙˆØ¯Ø§Ù… Ú©Ùˆ',
+    whLocation: 'Ù„ÙˆÚ©ÛŒØ´Ù†', whSupplier: 'Ø³Ù¾Ù„Ø§Ø¦Ø±', phWhName: 'Ú†ÛŒØ² Ú©Ø§ Ù†Ø§Ù…', phWhLocation: 'Ø¨Ù† / Ù„ÙˆÚ©ÛŒØ´Ù†', phWhSupplier: 'Ø³Ù¾Ù„Ø§Ø¦Ø± (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)',
+    phTransferQty: 'ØªØ¹Ø¯Ø§Ø¯', transferDone: 'Ø§Ø³Ù¹Ø§Ú© Ù…Ù†ØªÙ‚Ù„ ÛÙˆ Ú¯ÛŒØ§Û”', linkedProduct: 'Ù„Ù†Ú©Úˆ Ù¾Ø±ÙˆÚˆÚ©Ù¹', linkProduct: 'Ù„Ù†Ú© Ú©Ø±ÛŒÚº', unlinkProduct: 'Ù„Ù†Ú© ÛÙ¹Ø§Ø¦ÛŒÚº',
+    searchProductsToLink: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù†Ø§Ù…ØŒ SKU ÛŒØ§ Ú©ÛŒÙ¹ÛŒÚ¯Ø±ÛŒ Ø³Û’ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...', noProductFound: 'Ú©ÙˆØ¦ÛŒ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù†ÛÛŒÚº Ù…Ù„ÛŒÛ”',
+    productLabel: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹', addProductManually: '+ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ø®ÙˆØ¯ Ù„Ú©Ú¾ÛŒÚº', searchProducts: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...',
+    noMatchingProducts: 'Ú©ÙˆØ¦ÛŒ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù†ÛÛŒÚº Ù…Ù„ÛŒÛ”', clearProduct: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ ÛÙ¹Ø§Ø¦ÛŒÚº',
+    productPickHint: 'ØµØ±Ù Ø§Ø³ Ú¯Ø§ÛÚ© Ù¾Ø± Ù…Ø­ÙÙˆØ¸ ÛÙˆØªØ§ ÛÛ’ - Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ Ù¹ÛŒØ¨ Ù…ÛŒÚº Ú©ÙˆØ¦ÛŒ Ù†Ø¦ÛŒ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù†ÛÛŒÚº Ø¨Ù†ØªÛŒÛ”',
+    voucherNo: 'ÙˆØ§Ø¤Ú†Ø± Ù†Ù…Ø¨Ø±', pendingInvoice: 'Ø²ÛŒØ±Ù Ø§Ù„ØªÙˆØ§ - Ø³ÛŒÙ„ Ù…Ø­ÙÙˆØ¸ ÛÙˆÙ†Û’ Ù¾Ø± Ù…Ù„Û’ Ú¯Ø§', dateLabel: 'ØªØ§Ø±ÛŒØ®', paymentTerms: 'Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ú©ÛŒ Ø´Ø±Ø§Ø¦Ø·',
+    referenceLabel: 'Ø­ÙˆØ§Ù„Û', customerLabelShort: 'Ú¯Ø§ÛÚ©', selectCustomerPh: 'Ú¯Ø§ÛÚ© Ú©Ø§ Ù†Ø§Ù… ÛŒØ§ Ù…ÙˆØ¨Ø§Ø¦Ù„ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...',
+    addNewCustomer: 'Ù†ÛŒØ§ Ú¯Ø§ÛÚ© Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addCustomerHelp: 'Ø¯Ø¨Ø§Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ú†Ú¾ÙˆØ¦ÛŒÚº',
+    customerNamePh: 'Ú¯Ø§ÛÚ© Ú©Ø§ Ù†Ø§Ù…', phoneLabel: 'Ù…ÙˆØ¨Ø§Ø¦Ù„', optionalWord: 'Ø§Ø®ØªÛŒØ§Ø±ÛŒ',
+    walkInNameLabel: 'Ø§Ø³ Ø¨Ù„ Ù¾Ø± Ù†Ø§Ù… (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)', walkInNamePh: 'Ù…Ø«Ù„Ø§Ù‹ Ø§Ø­Ù…Ø¯ Ø®Ø§Ù†',
+    quickAddNote: 'ØµØ±Ù Ù†Ø§Ù… Ø§ÙˆØ± Ù…ÙˆØ¨Ø§Ø¦Ù„Û” Ø´Ù†Ø§Ø®ØªÛŒ Ú©Ø§Ø±ÚˆØŒ Ù¾ØªÛ Ø§ÙˆØ± Ø­Ø¯ Ø§Ø³ Ø³Û’ Ø¨Ø¹Ø¯ Ù…ÛŒÚº Ú¯Ø§ÛÚ© ØµÙØ­Û’ Ø³Û’ Ø¨Ú‘Ú¾Ø§ÛŒØ§ Ø¬Ø§ Ø³Ú©ØªØ§ ÛÛ’Û”',
+    saveAndUse: 'Ù…Ø­ÙÙˆØ¸ Ø§ÙˆØ± Ø§Ø³ØªØ¹Ù…Ø§Ù„', savingWord: 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ø±ÛØ§ ÛÛ’...',
+    scanCamera: 'Ú©ÛŒÙ…Ø±Û’ Ø³Û’ Ø§Ø³Ú©ÛŒÙ†', amountReceived: 'Ù…ÙˆØµÙˆÙ„ Ø´Ø¯Û Ø±Ù‚Ù…', changeLabel: 'Ø¨Ø§Ù‚ÛŒ Ø±Ù‚Ù…',
+    balanceChangeLabel: 'Ø¨Ø§Ù‚ÛŒ Ø±Ù‚Ù… / ØªØ¨Ø¯ÛŒÙ„ÛŒ', additionalDiscount: 'Ø§Ø¶Ø§ÙÛŒ Ø±Ø¹Ø§ÛŒØª', totalQtyLabel: 'Ú©Ù„ ØªØ¹Ø¯Ø§Ø¯',
+    totalPacksLabel: 'Ú©Ù„ Ù¾ÛŒÚ©', grandTotalLabel: 'Ú©Ù„ Ø±Ù‚Ù…', saveDraft: 'ÚˆØ±Ø§ÙÙ¹ Ù…Ø­ÙÙˆØ¸ Ú©Ø±ÛŒÚº', draftsLabel: 'ÚˆØ±Ø§ÙÙ¹Ø³',
+    printInvoice: 'Ø¨Ù„ Ù¾Ø±Ù†Ù¹ Ú©Ø±ÛŒÚº', completeSale: 'Ø³ÛŒÙ„ Ù…Ú©Ù…Ù„ Ú©Ø±ÛŒÚº', completeAndPrint: 'Ù…Ú©Ù…Ù„ Ú©Ø±ÛŒÚº Ø§ÙˆØ± Ù¾Ø±Ù†Ù¹',
+    cancelSale: 'Ù…Ù†Ø³ÙˆØ®', cameraScanTitle: 'Ú©ÛŒÙ…Ø±Û’ Ø³Û’ Ø¨Ø§Ø±Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº', cameraUnsupported: 'Ø§Ø³ Ø¨Ø±Ø§Ø¤Ø²Ø± Ù…ÛŒÚº Ú©ÛŒÙ…Ø±Û’ Ø³Û’ Ø¨Ø§Ø±Ú©ÙˆÚˆ Ø§Ø³Ú©ÛŒÙ†Ù†Ú¯ Ø¯Ø³ØªÛŒØ§Ø¨ Ù†ÛÛŒÚºÛ”',
+    cameraDenied: 'Ú©ÛŒÙ…Ø±Û’ ØªÚ© Ø±Ø³Ø§Ø¦ÛŒ Ø³Û’ Ø§Ù†Ú©Ø§Ø± ÛÙˆØ§Û” Ú©ÛŒÙ…Ø±Û’ Ú©ÛŒ Ø§Ø¬Ø§Ø²Øª Ø¯ÛŒÚº Ø§ÙˆØ± Ø¯ÙˆØ¨Ø§Ø±Û Ú©ÙˆØ´Ø´ Ú©Ø±ÛŒÚºØŒ ÛŒØ§ Ù†ÛŒÚ†Û’ Ø¨Ø§Ø±Ú©ÙˆÚˆ Ù„Ú©Ú¾ÛŒÚºÛ”',
+    noCamera: 'Ø§Ø³ ÚˆÛŒÙˆØ§Ø¦Ø³ Ù¾Ø± Ú©ÙˆØ¦ÛŒ Ú©ÛŒÙ…Ø±Û Ù†ÛÛŒÚº Ù…Ù„Ø§Û”',
+    typeBarcodeLabel: 'Ø¨Ø§Ø±Ú©ÙˆÚˆ Ù„Ú©Ú¾ÛŒÚº ÛŒØ§ Ø§Ø³Ú©ÛŒÙ† Ú©Ø±ÛŒÚº', closeScan: 'Ø¨Ù†Ø¯ Ú©Ø±ÛŒÚº', startScanning: 'Ú©ÛŒÙ…Ø±Û Ø´Ø±ÙˆØ¹ Ú©Ø±ÛŒÚº', stopScanning: 'Ú©ÛŒÙ…Ø±Û Ø¨Ù†Ø¯ Ú©Ø±ÛŒÚº',
+    partialPayment: 'Ø¬Ø²ÙˆÛŒ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ', udhaarPayment: 'Ø§ÙØ¯Ú¾Ø§Ø±', deliveryInfo: 'Ø§Ø¶Ø§ÙÛŒ / ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ Ù…Ø¹Ù„ÙˆÙ…Ø§Øª',
+    deliveryInfoNote: 'Ø§Ø®ØªÛŒØ§Ø±ÛŒ - Ù¾Ø±Ù†Ù¹ Ø´Ø¯Û Ø¨Ù„ Ù¾Ø± Ø¯Ú©Ú¾Ø§Ø¦ÛŒ Ø¬Ø§Ø¦Û’ Ú¯ÛŒ', deliverTo: 'ÚˆÛŒÙ„ÛŒÙˆØ± Ú©Ø³ Ú©Ùˆ', deliverAddress: 'ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ Ú©Ø§ Ù¾ØªÛ',
+    clearDelivery: 'ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ ØµØ§Ù Ú©Ø±ÛŒÚº',
+    extraCharge: 'Ø§Ø¶Ø§ÙÛŒ Ú†Ø§Ø±Ø¬', extraChargeNote: 'Ø§Ø®ØªÛŒØ§Ø±ÛŒ - ÛŒÛ Ú†Ø§Ø±Ø¬ Ù¹ÙˆÙ¹Ù„ØŒ Ø¨Ù„ Ø§ÙˆØ± Ú©Ú¾Ø§ØªÛ’ Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§',
+    chargeItemPh: 'Ú†ÛŒØ² Ú©Ø§ Ù†Ø§Ù…', chargeTotalLabel: 'Ú†Ø§Ø±Ø¬ Ú©Ù„', clearCharge: 'Ú†Ø§Ø±Ø¬ ØµØ§Ù Ú©Ø±ÛŒÚº',
+    transport: 'Ù¹Ø±Ø§Ù†Ø³Ù¾ÙˆØ±Ù¹', trNo: 'Ù¹ÛŒ Ø¢Ø± Ù†Ù…Ø¨Ø±', noCases: 'Ú©ÛŒØ³Ø² Ú©ÛŒ ØªØ¹Ø¯Ø§Ø¯', freightCharges: 'ÙØ±ÛŒÙ¹ Ú†Ø§Ø±Ø¬Ø²',
+    deliveryDate: 'ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ Ú©ÛŒ ØªØ§Ø±ÛŒØ®', orderTaker: 'Ø¢Ø±ÚˆØ± Ù„ÛŒÙ†Û’ ÙˆØ§Ù„Ø§', salesPerson: 'Ø³ÛŒÙ„Ø² Ù¾Ø±Ø³Ù†', packedBy: 'Ù¾ÛŒÚ© Ú©Ø±Ù†Û’ ÙˆØ§Ù„Ø§',
+    preparedBy: 'ØªÛŒØ§Ø± Ú©Ø±Ù†Û’ ÙˆØ§Ù„Ø§', checkedBy: 'Ú†ÛŒÚ© Ú©Ø±Ù†Û’ ÙˆØ§Ù„Ø§', locationLabel: 'Ù„ÙˆÚ©ÛŒØ´Ù†', removeLabel: 'ÛÙ¹Ø§Ø¦ÛŒÚº',
+    amountWord: 'Ø±Ù‚Ù…', quantityWord: 'ØªØ¹Ø¯Ø§Ø¯', qtyShort: 'ØªØ¹Ø¯Ø§Ø¯', unitLabelWord: 'Ø§Ú©Ø§Ø¦ÛŒ', rateLabel: 'Ø±ÛŒÙ¹',
+    totalWord: 'Ú©Ù„', draftSavedMsg: 'ÚˆØ±Ø§ÙÙ¹ Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”', draftDeletedMsg: 'ÚˆØ±Ø§ÙÙ¹ ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”', draftLoadedMsg: 'ÚˆØ±Ø§ÙÙ¹ Ù„ÙˆÚˆ ÛÙˆ Ú¯ÛŒØ§Û”',
+    billWord: 'Ø¨Ù„', whatsappBill: 'ÙˆØ§Ù¹Ø³ Ø§ÛŒÙ¾ Ø¨Ù„', noWhatsapp: 'ÙˆØ§Ù¹Ø³ Ø§ÛŒÙ¾ Ù†Ù…Ø¨Ø± Ù†ÛÛŒÚº',
+    unavailable: 'Ø¯Ø³ØªÛŒØ§Ø¨ Ù†ÛÛŒÚº', notSavedPreview: 'Ù¾Ø±ÛŒ ÙˆÛŒÙˆ - Ù…Ø­ÙÙˆØ¸ Ù†ÛÛŒÚº', loadingDrafts: 'Ú©Ú¾ÙˆÙ„ÛŒÚº', openDrafts: 'ÚˆØ±Ø§ÙÙ¹ Ú©Ú¾ÙˆÙ„ÛŒÚº',
+    saveDraftFirst: 'Ù¾ÛÙ„Û’ ÚˆØ±Ø§ÙÙ¹ Ù…Ø­ÙÙˆØ¸ Ú©Ø±ÛŒÚº', noDrafts: 'Ø§Ø¨Ú¾ÛŒ Ú©ÙˆØ¦ÛŒ ÚˆØ±Ø§ÙÙ¹ Ù…Ø­ÙÙˆØ¸ Ù†ÛÛŒÚºÛ”', createdBy2: 'Ø¨Ø°Ø±ÛŒØ¹Û', itemsShort: 'Ø¢Ø¦Ù¹Ù…Ø²',
+    newSaleConfirm: 'Ù†Ø¦ÛŒ Ø³ÛŒÙ„ Ø´Ø±ÙˆØ¹ Ú©Ø±ÛŒÚºØŸ Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„ ØµØ§Ù ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”', cancelSaleConfirm: 'Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® Ú©Ø±ÛŒÚºØŸ Ø¢Ø¦Ù¹Ù…Ø² ØµØ§Ù ÛÙˆ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û”',
+    printPreviewNote: 'Ù†ÛŒÚ†Û’ Ø¨Ù„ Ø§ÛŒÚ© Ù¾Ø±ÛŒ ÙˆÛŒÙˆ ÛÛ’Û” Ø§Ù†ÙˆØ§Ø¦Ø³ Ù†Ù…Ø¨Ø± Ú©Û’ Ù„ÛŒÛ’ Ø³ÛŒÙ„ Ù…Ú©Ù…Ù„ Ú©Ø±ÛŒÚºÛ”',
+    refreshHint: 'F2 Ù…Ú©Ù…Ù„ØŒ F3 Ø§Ø³Ú©ÛŒÙ†ØŒ F4 Ù¾Ø±Ù†Ù¹',
+    cameraNote: 'Ø¨Ø§Ø±Ú©ÙˆÚˆ Ú©Ùˆ ÙØ±ÛŒÙ… Ú©Û’ Ø§Ù†Ø¯Ø± Ø±Ú©Ú¾ÛŒÚº', deleteDraftConfirm: 'ÛŒÛ ÚˆØ±Ø§ÙÙ¹ ÚˆÛŒÙ„ÛŒÙ¹ Ú©Ø±ÛŒÚºØŸ',
+    balanceForCustomer: 'Ø§ÙØ¯Ú¾Ø§Ø± Ø¨ÛŒÙ„Ù†Ø³', discountOn: 'Ø±Ø¹Ø§ÛŒØª', walkInCustomer: 'Ø¹Ù…ÙˆÙ…ÛŒ Ú¯Ø§ÛÚ©',
+    completeSaleBlockedCart: 'Ø³ÛŒÙ„ Ù…Ú©Ù…Ù„ Ú©Ø±Ù†Û’ Ø³Û’ Ù¾ÛÙ„Û’ Ú©Ù… Ø§Ø² Ú©Ù… Ø§ÛŒÚ© Ø¢Ø¦Ù¹Ù… Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚºÛ”',
+    cashNeedsFull: 'Ù…ÙˆØµÙˆÙ„ Ø´Ø¯Û Ø±Ù‚Ù… Ú©Ù„ Ø±Ù‚Ù… Ø³Û’ Ú©Ù… ÛÛ’Û” Ù¾ÙˆØ±ÛŒ Ø±Ù‚Ù… Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚº ÛŒØ§ Ø¬Ø²ÙˆÛŒ/Ø§ÙØ¯Ú¾Ø§Ø± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”',
+    partialNeedsCustomer: 'Ø§ÙØ¯Ú¾Ø§Ø± Ú†Ú¾ÙˆÚ‘Ù†Û’ Ø³Û’ Ù¾ÛÙ„Û’ Ø±Ø¬Ø³Ù¹Ø±Úˆ Ú¯Ø§ÛÚ© Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”',
+    quantityTooHigh: 'ØµØ±Ù {stock} {unit} {name} Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ù…ÙˆØ¬ÙˆØ¯ ÛÛŒÚº',
+    todayLabel: 'Ø¢Ø¬', saleCompleteMessage: 'Ø³ÛŒÙ„ Ú©Ø§Ù…ÛŒØ§Ø¨ÛŒ Ø³Û’ Ù…Ú©Ù…Ù„ ÛÙˆØ¦ÛŒÛ”',
+    reverseBillTitle: 'Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ù„ÙˆÙ¹Ø§Ø¦ÛŒÚº', reverseBillHelp: 'Ù¾ÙˆØ±Ø§ Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚºØŒ ÛŒØ§ ØµØ±Ù Ú©Ú†Ú¾ Ø§Ø´ÛŒØ§Ø¡ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚºÛ” Ø§Ø³Ù¹Ø§Ú© Ø§ÙˆØ± Ø§ÙØ¯Ú¾Ø§Ø± Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯ Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û”',
+    reverseWholeBill: 'Ù¾ÙˆØ±Ø§ Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚº', reverseSelectedItems: 'Ù…Ù†ØªØ®Ø¨ Ø§Ø´ÛŒØ§Ø¡ ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚº', reverseItems: 'Ø§Ø´ÛŒØ§Ø¡ ÙˆØ§Ù¾Ø³',
+    canStillReturn: 'Ø§Ø¨Ú¾ÛŒ ÙˆØ§Ù¾Ø³ ÛÙˆ Ø³Ú©ØªØ§', alreadyReversed: 'Ù¾ÛÙ„Û’ ÙˆØ§Ù¾Ø³ Ø´Ø¯Û', reverseNoItems: 'Ú©Ù… Ø§Ø² Ú©Ù… Ø§ÛŒÚ© Ø¢Ø¦Ù¹Ù…Ù† ÙˆØ§Ù¾Ø³ Ú©Ø±Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”',
+    reverseDone: 'Ø¨Ù„ ÙˆØ§Ù¾Ø³ ÛÙˆ Ú¯ÛŒØ§ Ø§ÙˆØ± Ø§Ø³Ù¹Ø§Ú© Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”', openKhata: 'Ú©Ú¾Ø§ØªÛ Ú©Ú¾ÙˆÙ„ÛŒÚº', openKhataHelp: 'Ø§Ø³ Ú¯Ø§ÛÚ© Ú©ÛŒ ØªØ§Ø±ÛŒØ®ØŒ ÙˆÙ‚ØªØŒ Ø±Ù‚Ù… Ø§ÙˆØ± Ø§Ø´ÛŒØ§Ø¡', whatsappSendHelp: 'ÛŒÛ Ø¨Ù„ ÙˆØ§Ù¹Ø³ Ø§ÛŒÙ¾ Ù¾Ø± Ø¨Ú¾ÛŒØ¬ÛŒÚº',
+    printBill: 'Ø¨Ù„ Ù¾Ø±Ù†Ù¹ Ú©Ø±ÛŒÚº', printBillHelp: 'ÚˆÛŒØ²Ø§Ø¦Ù† Ø´Ø¯Û Ø¨Ù„ Ù¾Ø±Ù†Ù¹ Ú©Ø±ÛŒÚº', billReversedBadge: 'ÙˆØ§Ù¾Ø³ Ø´Ø¯Û',
+    searchLowStock: 'Ú©Ù… Ø§Ø³Ù¹Ø§Ú© Ø§Ø´ÛŒØ§Ø¡ ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...', loadMore: 'Ù…Ø²ÛŒØ¯ Ø¯Ú©Ú¾Ø§Ø¦ÛŒÚº', showingCount: 'Ø¯Ú©Ú¾Ø§ÛŒØ§ Ø¬Ø§ Ø±ÛØ§ ÛÛ’',
+    addStock: 'Ø§Ø³Ù¹Ø§Ú© Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addStockTitle: 'Ø§Ø³Ù¹Ø§Ú© Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', addStockQty: 'Ø´Ø§Ù…Ù„ Ú©Ø±Ù†Û’ Ú©ÛŒ ØªØ¹Ø¯Ø§Ø¯', addStockDone: 'Ø§Ø³Ù¹Ø§Ú© Ø´Ø§Ù…Ù„ ÛÙˆ Ú¯ÛŒØ§ Ø§ÙˆØ± Ø§Ù†ÙˆÛŒÙ†Ù¹Ø±ÛŒ Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ú¯Ø¦ÛŒÛ”',
+    setStockExact: 'Ø§Ø³Ù¹Ø§Ú© Ù…Ú©Ù…Ù„ Ø·Û’ Ú©Ø±ÛŒÚº', stockNow: 'Ù…ÙˆØ¬ÙˆØ¯Û Ø§Ø³Ù¹Ø§Ú©', stockAfter: 'Ø§Ø³ Ú©Û’ Ø¨Ø¹Ø¯', inBoree: 'Ø¨ÙˆØ±ÛŒÙˆÚº Ù…ÛŒÚº', inCarton: 'Ú©Ø§Ø±Ù¹Ù†ÙˆÚº Ù…ÛŒÚº',
+    totalProductsLabel: 'Ú©Ù„ Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³', totalUdharLabel: 'Ú©Ù„ Ø§ÙØ¯Ú¾Ø§Ø±', udharCustomersLabel: 'Ø§ÙØ¯Ú¾Ø§Ø± Ú¯Ø§ÛÚ©', todayBillsLabel: 'Ø¢Ø¬ Ú©Û’ Ø¨Ù„',
+    todayCreditNote: 'Ø¢Ø¬ Ú©Ø§ Ø¨Ù„ØŒ Ø§Ø¨Ú¾ÛŒ ÙˆØµÙˆÙ„ ÛÙˆÙ†Ø§ Ø¨Ø§Ù‚ÛŒ ÛÛ’', netSalesNote: 'ØµØ±Ù Ù†Ù‚Ø¯ Ø§ÙˆØ± Ú©Ø§Ø±Úˆ', cashCollectedLabel: 'Ù†Ù‚Ø¯/Ú©Ø§Ø±Úˆ ÙˆØµÙˆÙ„ Ø´Ø¯Û',
+    whKgPerBoree: 'ÙÛŒ Ø¨ÙˆØ±ÛŒ Ú©Ù„Ùˆ', whPcsPerCarton: 'ÙÛŒ Ú©Ø§Ø±Ù¹Ù† Ø¹Ø¯Ø¯', whBores: 'Ø¨ÙˆØ±ÛŒØ§Úº', whAddToProduct: 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù…ÛŒÚº Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº',
+    whConvertNote: 'Ú¯ÙˆØ¯Ø§Ù… Ø³Û’ Ø¨ÙˆØ±ÛŒØ§Úº Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº - Ú¯ÙˆØ¯Ø§Ù… Ø³Û’ Ú©Ù… ÛÙˆÚº Ú¯ÛŒ Ø§ÙˆØ± Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ø§ÙˆØ± Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚº Ú¯ÛŒÛ”',
+    whNoLink: 'Ù¾ÛÙ„Û’ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù„Ù†Ú© Ú©Ø±ÛŒÚº', kgPerBoreePh: 'Ø§ÛŒÚ© Ø¨ÙˆØ±ÛŒ Ù…ÛŒÚº Ú©Ù„Ùˆ', pcsPerCartonPh: 'Ø§ÛŒÚ© Ú©Ø§Ø±Ù¹Ù† Ù…ÛŒÚº Ø¹Ø¯Ø¯',
+    kgPerBoreeLabel: 'ÙÛŒ Ø¨ÙˆØ±ÛŒ Ú©Ù„Ùˆ', pcsPerCartonLabel: 'ÙÛŒ Ú©Ø§Ø±Ù¹Ù† Ø¹Ø¯Ø¯', packSpec: 'Ù¾ÛŒÚ© Ø³Ø§Ø¦Ø²',
+    uomTitle: 'Ø¯ÙˆØ³Ø±ÛŒ ÛŒÙˆÙ†Ù¹ Ù…ÛŒÚº Ø¨ÛŒÚ†ÛŒÚº', uomUnit: 'ÛŒÙˆÙ†Ù¹', uomQty: 'Ø§ÛŒÚ© Ù…ÛŒÚº Ú©ØªÙ†Û’', uomQtyPh: 'Ù…Ø«Ù„Ø§Ù‹ 6',
+    uomPrice: 'Ø§Ø³ ÛŒÙˆÙ†Ù¹ Ú©ÛŒ Ù‚ÛŒÙ…Øª', uomPricePh: 'Ø®Ø§Ù„ÛŒ = Ø®ÙˆØ¯Ú©Ø§Ø±', uomAdd: '+ ÛŒÙˆÙ†Ù¹ Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº',
+    uomNote: 'Ù‚ÛŒÙ…Øª Ø®Ø§Ù„ÛŒ Ú†Ú¾ÙˆÚ‘ÛŒÚº ØªÙˆ Ø¨Ù†ÛŒØ§Ø¯ÛŒ Ù‚ÛŒÙ…Øª Ø³Û’ Ø®ÙˆØ¯ Ù†Ú©Ù„ Ø¢Ø¦Û’ Ú¯ÛŒÛ” Ù†Ù…Ø¨Ø± Ø¨ØªØ§ØªØ§ ÛÛ’ Ú©Û Ú†Ú¾ÙˆÙ¹ÛŒ ÛŒÙˆÙ†Ù¹ Ú©ÛŒ Ú©ØªÙ†ÛŒ Ø§Ú©Ø§Ø¦ÛŒØ§Úº Ø¨Ú‘ÛŒ ÛŒÙˆÙ†Ù¹ Ù…ÛŒÚº Ø¢ØªÛŒ ÛÛŒÚºØŒ Ù…Ø«Ù„Ø§Ù‹ 1 Ø¨Ø§Ú©Ø³ = 6 Ù¾ÛŒÚ© ÛŒØ§ 1 Ù¾ÛŒÚ© = 6 Ø¹Ø¯Ø¯Û”',
+    stockAddedMsg: 'Ø§Ø³Ù¹Ø§Ú© Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ø§ÙˆØ± Ø§Ù†ÙˆÛŒÙ†Ù¹Ø±ÛŒ Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆ Ú¯ÛŒØ§Û”', noUdharYet: 'Ø§Ø¨Ú¾ÛŒ Ú©ÙˆØ¦ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± Ù†ÛÛŒÚºÛ”',
+    showUdharFirst: 'Ø§ÙØ¯Ú¾Ø§Ø± ÙˆØ§Ù„Û’ Ú¯Ø§ÛÚ©', selectCustomerToBill: 'Ø¨Ù„ Ø¨Ù†Ø§Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ú¯Ø§ÛÚ© Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº',
+    allBills: 'ØªÙ…Ø§Ù… Ø¨Ù„', recentBillsOnly: 'Ø­Ø§Ù„ÛŒÛ', searchBills: 'Ø§Ù†ÙˆØ§Ø¦Ø³ ÛŒØ§ Ú¯Ø§ÛÚ© ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...'
   }
 };
 const t = key => (STRINGS[LANG] && STRINGS[LANG][key]) || STRINGS.en[key] || key;
@@ -612,25 +612,25 @@ function friendlyErrorQueued(count, errors) {
 // Shown after an action was stored on the device instead of the server, so the cashier knows the
 // entry is safe and will appear on its own.
 function offlineSavedMessage(amount, kind) {
-  const what = kind === 'payment' ? (LANG === 'ur' ? 'وصولی' : 'Payment') : kind === 'return' ? (LANG === 'ur' ? 'واپسی' : 'Return') : (LANG === 'ur' ? 'اُدھار' : 'Udhar');
-  const saved = LANG === 'ur' ? `${what} محفوظ ہو گئی۔ یہ انترنت آنے پر خودکار طور پر سنک ہو گئی۔` : `${what} saved on this device. It will sync automatically when the internet returns.`;
-  return Number(amount) > 0 ? `${money(amount)} — ${saved}` : saved;
+  const what = kind === 'payment' ? (LANG === 'ur' ? 'ÙˆØµÙˆÙ„ÛŒ' : 'Payment') : kind === 'return' ? (LANG === 'ur' ? 'ÙˆØ§Ù¾Ø³ÛŒ' : 'Return') : (LANG === 'ur' ? 'Ø§ÙØ¯Ú¾Ø§Ø±' : 'Udhar');
+  const saved = LANG === 'ur' ? `${what} Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯Ø¦ÛŒÛ” ÛŒÛ Ø§Ù†ØªØ±Ù†Øª Ø¢Ù†Û’ Ù¾Ø± Ø®ÙˆØ¯Ú©Ø§Ø± Ø·ÙˆØ± Ù¾Ø± Ø³Ù†Ú© ÛÙˆ Ú¯Ø¦ÛŒÛ”` : `${what} saved on this device. It will sync automatically when the internet returns.`;
+  return Number(amount) > 0 ? `${money(amount)} â€” ${saved}` : saved;
 }
 const ERROR_UR = [
-  [/billing history\. Mark it Inactive/i, 'اس پروڈکٹ کی بلنگ کی تاریخ ہے۔ ڈیلیٹ کے بجائے اسے "بند (Inactive)" کر دیں تاکہ پرانے بل درست رہیں۔'],
-  [/Permission denied/i, 'آپ کو اجازت نہیں ہے۔'],
+  [/billing history\. Mark it Inactive/i, 'Ø§Ø³ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©ÛŒ Ø¨Ù„Ù†Ú¯ Ú©ÛŒ ØªØ§Ø±ÛŒØ® ÛÛ’Û” ÚˆÛŒÙ„ÛŒÙ¹ Ú©Û’ Ø¨Ø¬Ø§Ø¦Û’ Ø§Ø³Û’ "Ø¨Ù†Ø¯ (Inactive)" Ú©Ø± Ø¯ÛŒÚº ØªØ§Ú©Û Ù¾Ø±Ø§Ù†Û’ Ø¨Ù„ Ø¯Ø±Ø³Øª Ø±ÛÛŒÚºÛ”'],
+  [/Permission denied/i, 'Ø¢Ù¾ Ú©Ùˆ Ø§Ø¬Ø§Ø²Øª Ù†ÛÛŒÚº ÛÛ’Û”'],
   [/Not enough stock for (.+)/i, null],
-  [/Customer name is required/i, 'گاہک کا نام لازمی ہے۔'],
-  [/registered customer/i, 'اُدھار کے لیے رجسٹرڈ گاہک ضروری ہے۔'],
-  [/more than the udhar balance/i, 'رقم اُدھار کے بقایا سے زیادہ ہے۔'],
-  [/already been fully returned/i, 'یہ بل پہلے مکمل واپس ہو چکا ہے۔'],
-  [/Cannot return more than/i, 'اتنی مقدار واپس نہیں ہو سکتی جتنی خریدی گئی تھی۔'],
-  [/temporarily unavailable|weak right now/i, 'اسٹور ڈیٹابیس عارضی طور پر سست ہے۔ چند سیکنڈ بعد دوبارہ کوشش کریں۔']
+  [/Customer name is required/i, 'Ú¯Ø§ÛÚ© Ú©Ø§ Ù†Ø§Ù… Ù„Ø§Ø²Ù…ÛŒ ÛÛ’Û”'],
+  [/registered customer/i, 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©Û’ Ù„ÛŒÛ’ Ø±Ø¬Ø³Ù¹Ø±Úˆ Ú¯Ø§ÛÚ© Ø¶Ø±ÙˆØ±ÛŒ ÛÛ’Û”'],
+  [/more than the udhar balance/i, 'Ø±Ù‚Ù… Ø§ÙØ¯Ú¾Ø§Ø± Ú©Û’ Ø¨Ù‚Ø§ÛŒØ§ Ø³Û’ Ø²ÛŒØ§Ø¯Û ÛÛ’Û”'],
+  [/already been fully returned/i, 'ÛŒÛ Ø¨Ù„ Ù¾ÛÙ„Û’ Ù…Ú©Ù…Ù„ ÙˆØ§Ù¾Ø³ ÛÙˆ Ú†Ú©Ø§ ÛÛ’Û”'],
+  [/Cannot return more than/i, 'Ø§ØªÙ†ÛŒ Ù…Ù‚Ø¯Ø§Ø± ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªÛŒ Ø¬ØªÙ†ÛŒ Ø®Ø±ÛŒØ¯ÛŒ Ú¯Ø¦ÛŒ ØªÚ¾ÛŒÛ”'],
+  [/temporarily unavailable|weak right now/i, 'Ø§Ø³Ù¹ÙˆØ± ÚˆÛŒÙ¹Ø§Ø¨ÛŒØ³ Ø¹Ø§Ø±Ø¶ÛŒ Ø·ÙˆØ± Ù¾Ø± Ø³Ø³Øª ÛÛ’Û” Ú†Ù†Ø¯ Ø³ÛŒÚ©Ù†Úˆ Ø¨Ø¹Ø¯ Ø¯ÙˆØ¨Ø§Ø±Û Ú©ÙˆØ´Ø´ Ú©Ø±ÛŒÚºÛ”']
 ];
 const friendlyError = error => {
   const raw = String((error && error.message) || 'Request failed');
   if (/Failed to fetch/i.test(raw)) {
-    return LANG === 'ur' ? 'آپ آف لائن ہیں۔ کچھ فیچرز محدود ہو سکتے ہیں۔' : 'You are offline. Some features may be limited.';
+    return LANG === 'ur' ? 'Ø¢Ù¾ Ø¢Ù Ù„Ø§Ø¦Ù† ÛÛŒÚºÛ” Ú©Ú†Ú¾ ÙÛŒÚ†Ø±Ø² Ù…Ø­Ø¯ÙˆØ¯ ÛÙˆ Ø³Ú©ØªÛ’ ÛÛŒÚºÛ”' : 'You are offline. Some features may be limited.';
   }
   if (LANG === 'ur') {
     for (const [pattern, replacement] of ERROR_UR) {
@@ -672,10 +672,10 @@ function renderConfirm() {
   var btnRow = document.createElement('div');
   btnRow.style.cssText = 'display:flex;gap:10px;justify-content:center;';
   var cancelBtn = document.createElement('button');
-  cancelBtn.textContent = LANG === 'ur' ? 'منسوخ' : 'Cancel';
+  cancelBtn.textContent = LANG === 'ur' ? 'Ù…Ù†Ø³ÙˆØ®' : 'Cancel';
   cancelBtn.style.cssText = 'padding:10px 24px;border-radius:8px;border:1px solid #ccc;background:#fff;font-size:15px;font-weight:600;cursor:pointer;min-width:80px;';
   var okBtn = document.createElement('button');
-  okBtn.textContent = LANG === 'ur' ? 'ٹھیک ہے' : 'OK';
+  okBtn.textContent = LANG === 'ur' ? 'Ù¹Ú¾ÛŒÚ© ÛÛ’' : 'OK';
   okBtn.style.cssText = 'padding:10px 24px;border-radius:8px;border:none;background:#c0392b;color:#fff;font-size:15px;font-weight:600;cursor:pointer;min-width:80px;';
   cancelBtn.onclick = function() { _confirmState.show = false; renderConfirm(); if (_confirmResolve) _confirmResolve(false); };
   okBtn.onclick = function() { _confirmState.show = false; renderConfirm(); if (_confirmResolve) _confirmResolve(true); };
@@ -803,8 +803,8 @@ function Login({ onLogin, langTick, bumpLang }) {
       error && h('div', { className: 'notice danger' }, error),
       h('button', { className: 'primary', type: 'submit' }, t('signIn')),
       h('div', { className: 'login-hints' },
-        h('p', { className: 'login-hint' }, LANG === 'ur' ? 'ایڈمن: sohaib@faislabadi.pk یا 03074224449' : 'Admin: sohaib@faislabadi.pk or 03074224449'),
-        h('p', { className: 'login-hint' }, LANG === 'ur' ? 'مینیجر: akmal@faislabadi.pk یا 03024503010' : 'Manager: akmal@faislabadi.pk or 03024503010'))));
+        h('p', { className: 'login-hint' }, LANG === 'ur' ? 'Ø§ÛŒÚˆÙ…Ù†: sohaib@faislabadi.pk ÛŒØ§ 03074224449' : 'Admin: sohaib@faislabadi.pk or 03716055841'),
+        h('p', { className: 'login-hint' }, LANG === 'ur' ? 'Ù…ÛŒÙ†ÛŒØ¬Ø±: akmal@faislabadi.pk ÛŒØ§ 03024503010' : 'Manager: akmal@faislabadi.pk or 03024503010'))));
 }
 
 function Metric({ title, value, note, sub, tone }) {
@@ -816,8 +816,8 @@ const BILLS_PAGE = 10;
 
 function stockPackLabel(product) {
   const bits = [];
-  if (Number(product.kgPerBoree) > 0) bits.push(`${product.kgPerBoree} ${LANG === 'ur' ? 'کلو' : 'kg'}/${LANG === 'ur' ? 'بوری' : 'boree'}`);
-  if (Number(product.pcsPerCarton) > 0) bits.push(`${product.pcsPerCarton} ${LANG === 'ur' ? 'عدد' : 'pcs'}/${LANG === 'ur' ? 'کارٹن' : 'carton'}`);
+  if (Number(product.kgPerBoree) > 0) bits.push(`${product.kgPerBoree} ${LANG === 'ur' ? 'Ú©Ù„Ùˆ' : 'kg'}/${LANG === 'ur' ? 'Ø¨ÙˆØ±ÛŒ' : 'boree'}`);
+  if (Number(product.pcsPerCarton) > 0) bits.push(`${product.pcsPerCarton} ${LANG === 'ur' ? 'Ø¹Ø¯Ø¯' : 'pcs'}/${LANG === 'ur' ? 'Ú©Ø§Ø±Ù¹Ù†' : 'carton'}`);
   return bits;
 }
 
@@ -833,8 +833,8 @@ function StockAddModal({ product, client, refresh, onClose }) {
   const willAdd = Math.round(qtyNum * factor * 1000) / 1000;
   const after = mode === 'set' ? willAdd : Math.round((Number(product.stock || 0) + willAdd) * 1000) / 1000;
   async function save() {
-    if (!(qtyNum > 0)) { setMessage(LANG === 'ur' ? 'ٹھیک تعداد لکھیں۔' : 'Enter a quantity greater than 0.'); return; }
-    if (convert !== 'none' && !(factor > 0)) { setMessage(LANG === 'ur' ? 'پہلے پروڈکٹ میں فی بوری کلو / فی کارٹن عدد لکھیں۔' : 'Set kg per boree / pcs per carton on this product first.'); return; }
+    if (!(qtyNum > 0)) { setMessage(LANG === 'ur' ? 'Ù¹Ú¾ÛŒÚ© ØªØ¹Ø¯Ø§Ø¯ Ù„Ú©Ú¾ÛŒÚºÛ”' : 'Enter a quantity greater than 0.'); return; }
+    if (convert !== 'none' && !(factor > 0)) { setMessage(LANG === 'ur' ? 'Ù¾ÛÙ„Û’ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù…ÛŒÚº ÙÛŒ Ø¨ÙˆØ±ÛŒ Ú©Ù„Ùˆ / ÙÛŒ Ú©Ø§Ø±Ù¹Ù† Ø¹Ø¯Ø¯ Ù„Ú©Ú¾ÛŒÚºÛ”' : 'Set kg per boree / pcs per carton on this product first.'); return; }
     setBusy(true);
     setMessage('');
     try {
@@ -860,20 +860,20 @@ function StockAddModal({ product, client, refresh, onClose }) {
             h('label', null, t('addStockQty')),
             h('input', { type: 'number', step: 'any', min: '0', value: qty, onChange: e => setQty(e.target.value), autoFocus: true })),
           h('div', null,
-            h('label', null, LANG === 'ur' ? 'پیک کی قسم' : 'Pack unit'),
+            h('label', null, LANG === 'ur' ? 'Ù¾ÛŒÚ© Ú©ÛŒ Ù‚Ø³Ù…' : 'Pack unit'),
             h('select', { value: convert, onChange: e => setConvert(e.target.value) },
               h('option', { value: 'none' }, unitLabel(product.unit)),
-              Number(product.kgPerBoree) > 0 && h('option', { value: 'boree' }, `${t('inBoree')} (${product.kgPerBoree} ${LANG === 'ur' ? 'کلو' : 'kg'})`),
+              Number(product.kgPerBoree) > 0 && h('option', { value: 'boree' }, `${t('inBoree')} (${product.kgPerBoree} ${LANG === 'ur' ? 'Ú©Ù„Ùˆ' : 'kg'})`),
               Number(product.pcsPerCarton) > 0 && h('option', { value: 'carton' }, `${t('inCarton')} (${product.pcsPerCarton})`))),
           h('div', null,
-            h('label', null, LANG === 'ur' ? 'طریقہ' : 'Mode'),
+            h('label', null, LANG === 'ur' ? 'Ø·Ø±ÛŒÙ‚Û' : 'Mode'),
             h('select', { value: mode, onChange: e => setMode(e.target.value) },
               h('option', { value: 'add' }, t('addStock')),
               h('option', { value: 'set' }, t('setStockExact'))))),
         h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('reasonOptional')), h('input', { value: note, onChange: e => setNote(e.target.value) }))),
         qtyNum > 0 && h('div', { className: 'stock-preview' },
-          h('span', null, `${qtyNum} ${convert === 'boree' ? t('whBores') : convert === 'carton' ? 'carton' : unitLabel(product.unit)} × ${factor} = `),
+          h('span', null, `${qtyNum} ${convert === 'boree' ? t('whBores') : convert === 'carton' ? 'carton' : unitLabel(product.unit)} Ã— ${factor} = `),
           h('strong', null, `${willAdd} ${unitLabel(product.unit)}`),
           h('span', { className: 'stock-preview-after' }, `${t('stockAfter')}: ${after} ${unitLabel(product.unit)}`)),
         h('div', { className: 'form-actions' },
@@ -912,15 +912,15 @@ function ReverseBillModal({ sale, customers, settings, client, refresh, onClose 
     if (!complete && !items.length) { setMessage(t('reverseNoItems')); return; }
     const label = complete ? t('reverseWholeBill') : t('reverseSelectedItems');
     const detail = complete
-      ? (LANG === 'ur' ? 'تمام باقی مقدار دوبارہ اسٹاک میں شامل ہوگی اور اُدھار کم ہو جائے گا۔' : 'All remaining quantities will go back to stock and any udhar on this bill will be reduced.')
-      : `${LANG === 'ur' ? 'اشیاء' : 'Products'}: ${items.map(item => `${item.name} x${item.qty}`).join(', ')}\n${LANG === 'ur' ? 'واپس آیا مال اسٹاک میں شامل ہوگا۔' : 'Returned stock goes back to inventory and udhar.'}`;
-    if (!await askConfirm(label, `${detail}\n\n${LANG === 'ur' ? 'یہ واپس نہیں ہو سکتا۔' : 'This cannot be undone.'}`)) return;
+      ? (LANG === 'ur' ? 'ØªÙ…Ø§Ù… Ø¨Ø§Ù‚ÛŒ Ù…Ù‚Ø¯Ø§Ø± Ø¯ÙˆØ¨Ø§Ø±Û Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚ¯ÛŒ Ø§ÙˆØ± Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù… ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”' : 'All remaining quantities will go back to stock and any udhar on this bill will be reduced.')
+      : `${LANG === 'ur' ? 'Ø§Ø´ÛŒØ§Ø¡' : 'Products'}: ${items.map(item => `${item.name} x${item.qty}`).join(', ')}\n${LANG === 'ur' ? 'ÙˆØ§Ù¾Ø³ Ø¢ÛŒØ§ Ù…Ø§Ù„ Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚ¯Ø§Û”' : 'Returned stock goes back to inventory and udhar.'}`;
+    if (!await askConfirm(label, `${detail}\n\n${LANG === 'ur' ? 'ÛŒÛ ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û”' : 'This cannot be undone.'}`)) return;
     setBusy(true);
     setMessage('');
     try {
       const record = await client.post('/api/returns', { saleId: lookup.sale.id, items: complete ? undefined : items, complete, reason });
       setMessage(LANG === 'ur'
-        ? `${record.invoiceNo} واپس ہو گیا۔ رقم روپے ${Number(record.total || 0).toLocaleString('en-PK')}۔ اسٹاک اپڈیٹ ہو گیا۔`
+        ? `${record.invoiceNo} ÙˆØ§Ù¾Ø³ ÛÙˆ Ú¯ÛŒØ§Û” Ø±Ù‚Ù… Ø±ÙˆÙ¾Û’ ${Number(record.total || 0).toLocaleString('en-PK')}Û” Ø§Ø³Ù¹Ø§Ú© Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”`
         : `${record.invoiceNo} reversed. Refund ${money(record.total)}. Stock and udhar updated.`);
       setQuantities({});
       setLookup(await client.get(`/api/sales/lookup?saleId=${encodeURIComponent(lookup.sale.id)}`));
@@ -981,7 +981,7 @@ function ReverseBillModal({ sale, customers, settings, client, refresh, onClose 
             : h(Badge, { tone: 'neutral' }, t('fullyReturned'))))))),
       lookup && h('div', { className: 'reverse-actions' },
         h('input', { placeholder: t('reasonOptional'), value: reason, onChange: e => setReason(e.target.value), className: 'reverse-reason' }),
-        h('button', { className: 'secondary', disabled: busy, onClick: () => printBillImage(lookupResultToBill(lookup), settings, lookup.customer, setMessage) }, LANG === 'ur' ? 'بل دیکھیں' : 'View bill'),
+        h('button', { className: 'secondary', disabled: busy, onClick: () => printBillImage(lookupResultToBill(lookup), settings, lookup.customer, setMessage) }, LANG === 'ur' ? 'Ø¨Ù„ Ø¯ÛŒÚ©Ú¾ÛŒÚº' : 'View bill'),
         h('button', { className: 'secondary', disabled: busy || !selectedCount, onClick: () => reverse(false) },
           `${t('reverseSelectedItems')} (${selectedCount})`),
         h('button', { className: 'danger-btn', disabled: busy || lookup.items.every(item => item.eligibleQty <= 0), onClick: () => reverse(true) }, t('reverseWholeBill')),
@@ -1034,14 +1034,14 @@ function Dashboard({ data, go, client, refresh }) {
     h('div', { className: 'page-title' }, h('div', null, h('p', { className: 'eyebrow' }, t('liveStoreOverview')), h('h1', null, t('nav_dashboard')), h('p', { className: 'subtitle' }, t('dashSubtitle'))), h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, h('button', { className: 'primary', onClick: () => go('pos') }, t('newSale')), h('button', { className: 'secondary', onClick: () => client.exportCsv('/api/reports/export.csv', 'sales-report.csv') }, 'Export CSV'))),
     h('section', { className: 'metrics' },
       h(Metric, { title: t('netSalesToday'), value: money(report.netSales), note: `${report.salesCount || 0} ${t('invoicesCount')}`, sub: (report.refunds || 0) > 0 ? `${t('refundsNote')} ${money(report.refunds)}` : '' }),
-      h(Metric, { title: t('totalProductsLabel'), value: totalProducts, note: `${stats.lowStockCount !== undefined ? stats.lowStockCount : allLow.length} ${t('lowBadge')} · ${stats.warehouseItems || 0} ${t('nav_warehouse')}` }),
+      h(Metric, { title: t('totalProductsLabel'), value: totalProducts, note: `${stats.lowStockCount !== undefined ? stats.lowStockCount : allLow.length} ${t('lowBadge')} Â· ${stats.warehouseItems || 0} ${t('nav_warehouse')}` }),
       h(Metric, { title: t('totalUdharLabel'), value: money(stats.totalUdhar || 0), note: `${stats.udharCustomers || 0} ${t('udharCustomersLabel')}`, tone: (stats.totalUdhar || 0) > 0 ? 'warn' : '' }),
       h(Metric, { title: t('lowStockItems'), value: allLow.length, note: `${lowStockTotal} ${t('hStock').toLowerCase()} ${t('remainingReorder')}` })),
     h('section', { className: 'metrics metrics-sub' },
       h(Metric, { title: t('grossProfit'), value: money(report.grossProfit), note: t('grossProfitNote') }),
-      h(Metric, { title: t('cashCollectedLabel'), value: money(report.cashSales || 0), note: `${report.cashCount || 0} ${t('billWord')} · ${t('netSalesNote')}` }),
-      h(Metric, { title: t('creditSales'), value: money(report.creditSales), note: `${report.creditCount || 0} ${t('billWord')} · ${t('todayCreditNote')}` }),
-      h(Metric, { title: t('todayBillsLabel'), value: report.salesCount || 0, note: `${t('todayLabel')} · ${t('invoicesCount')}` })),
+      h(Metric, { title: t('cashCollectedLabel'), value: money(report.cashSales || 0), note: `${report.cashCount || 0} ${t('billWord')} Â· ${t('netSalesNote')}` }),
+      h(Metric, { title: t('creditSales'), value: money(report.creditSales), note: `${report.creditCount || 0} ${t('billWord')} Â· ${t('todayCreditNote')}` }),
+      h(Metric, { title: t('todayBillsLabel'), value: report.salesCount || 0, note: `${t('todayLabel')} Â· ${t('invoicesCount')}` })),
     stockMessage && h('div', { className: 'notice' }, stockMessage),
     h('section', { className: 'dashboard-grid' },
       h('article', { className: 'panel dash-invoices' },
@@ -1066,7 +1066,7 @@ function Dashboard({ data, go, client, refresh }) {
                 h('div', { className: 'low-stock-info' },
                   h('strong', null, product.name),
                   h('small', null, `${product.stock} ${unitLabel(product.unit)} ${t('remainingReorder')} ${product.reorderLevel}`),
-                  pack.length ? h('small', { className: 'low-stock-pack' }, pack.join(' · ')) : null),
+                  pack.length ? h('small', { className: 'low-stock-pack' }, pack.join(' Â· ')) : null),
                 h('div', { className: 'low-stock-actions' },
                   h(Badge, { tone: 'danger' }, t('lowBadge')),
                   h('button', { className: 'secondary small low-stock-add', title: t('addStock'), onClick: () => { setStockMessage(''); setStockProduct(product); } }, `+ ${t('addStock')}`)));
@@ -1619,9 +1619,9 @@ function udharRowDescription(entry, ur) {
     const parts = [];
     if (entry.invoiceNo) parts.push(plain(entry.invoiceNo));
     if (entry.products) parts.push(plain(entry.products));
-    return parts.length ? parts.join(' - ') : (ur ? 'اُدھار بل' : 'Credit bill');
+    return parts.length ? parts.join(' - ') : (ur ? 'Ø§ÙØ¯Ú¾Ø§Ø± Ø¨Ù„' : 'Credit bill');
   }
-  const base = plain(entry.note) || (ur ? 'نیا اُدھار' : 'New udhar');
+  const base = plain(entry.note) || (ur ? 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±' : 'New udhar');
   return entry.reference ? `${base} (${plain(entry.reference)})` : base;
 }
 
@@ -1671,23 +1671,23 @@ function drawKhataStatementImage(customer, entries, balance, settings, options) 
   const oldUdhar = isMonthPrint ? carriedIn : round3(Math.max(0, beforePeriod.reduce((sum, entry) => sum + creditDelta(entry) - paidDelta(entry), 0)));
   const newUdhar = isMonthPrint ? monthCredit : round3(inPeriod.reduce((sum, entry) => sum + creditDelta(entry), 0));
     const L = {
-    title: ur ? 'اُدھار کھاتہ' : 'UDHAR KHATA',
-    customer: ur ? 'گاہک' : 'Customer',
-    mobile: ur ? 'موبائل' : 'Mobile',
-    custId: ur ? 'گاہک نمبر' : 'Customer ID',
-    date: ur ? 'تاریخ' : 'Date',
-    section: ur ? 'باقی اُدھار (تفصیل)' : 'OUTSTANDING UDHAR',
-    paidSection: ur ? 'وصول شدہ رقوم' : 'PAYMENTS RECEIVED',
-    colDate: ur ? 'تاریخ' : 'Date',
-    colAmount: ur ? 'رقم' : 'Amount',
-    oldUdhar: ur ? 'پرانا اُدھار' : 'OLD UDHAR',
-    newUdhar: ur ? 'نیا اُدھار' : 'NEW UDHAR',
-    totalUdhar: ur ? 'کل اُدھار' : 'TOTAL UDHAR',
-    totalPaid: ur ? 'کل وصول شدہ' : 'TOTAL PAID',
-    total: ur ? 'کل باقی اُدھار' : 'TOTAL',
-    none: ur ? 'کوئی باقی اُدھار نہیں' : 'No udhar pending',
-    thanks: ur ? 'شکریہ! دوبارہ تشریف لائیں۔' : 'Thank you! Please visit again.',
-    monthLabel: ur ? 'ماہ' : 'MONTH'
+    title: ur ? 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛ' : 'UDHAR KHATA',
+    customer: ur ? 'Ú¯Ø§ÛÚ©' : 'Customer',
+    mobile: ur ? 'Ù…ÙˆØ¨Ø§Ø¦Ù„' : 'Mobile',
+    custId: ur ? 'Ú¯Ø§ÛÚ© Ù†Ù…Ø¨Ø±' : 'Customer ID',
+    date: ur ? 'ØªØ§Ø±ÛŒØ®' : 'Date',
+    section: ur ? 'Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± (ØªÙØµÛŒÙ„)' : 'OUTSTANDING UDHAR',
+    paidSection: ur ? 'ÙˆØµÙˆÙ„ Ø´Ø¯Û Ø±Ù‚ÙˆÙ…' : 'PAYMENTS RECEIVED',
+    colDate: ur ? 'ØªØ§Ø±ÛŒØ®' : 'Date',
+    colAmount: ur ? 'Ø±Ù‚Ù…' : 'Amount',
+    oldUdhar: ur ? 'Ù¾Ø±Ø§Ù†Ø§ Ø§ÙØ¯Ú¾Ø§Ø±' : 'OLD UDHAR',
+    newUdhar: ur ? 'Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±' : 'NEW UDHAR',
+    totalUdhar: ur ? 'Ú©Ù„ Ø§ÙØ¯Ú¾Ø§Ø±' : 'TOTAL UDHAR',
+    totalPaid: ur ? 'Ú©Ù„ ÙˆØµÙˆÙ„ Ø´Ø¯Û' : 'TOTAL PAID',
+    total: ur ? 'Ú©Ù„ Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø±' : 'TOTAL',
+    none: ur ? 'Ú©ÙˆØ¦ÛŒ Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± Ù†ÛÛŒÚº' : 'No udhar pending',
+    thanks: ur ? 'Ø´Ú©Ø±ÛŒÛ! Ø¯ÙˆØ¨Ø§Ø±Û ØªØ´Ø±ÛŒÙ Ù„Ø§Ø¦ÛŒÚºÛ”' : 'Thank you! Please visit again.',
+    monthLabel: ur ? 'Ù…Ø§Û' : 'MONTH'
   };
   const measure = document.createElement('canvas').getContext('2d');
   const canvas = document.createElement('canvas');
@@ -1960,14 +1960,14 @@ function reportShareOutcome(outcome, report) {
   if (!report) return;
   if (outcome === 'opened') {
     report(LANG === 'ur'
-      ? 'گاہک کی WhatsApp چیٹ کھل گئی اور پیغام لکھا ہوا ہے۔ Send دبائیں، اور تصویر چاہیے تو گیلری سے سب سے اوپر والی تصویر لگا دیں۔'
+      ? 'Ú¯Ø§ÛÚ© Ú©ÛŒ WhatsApp Ú†ÛŒÙ¹ Ú©Ú¾Ù„ Ú¯Ø¦ÛŒ Ø§ÙˆØ± Ù¾ÛŒØºØ§Ù… Ù„Ú©Ú¾Ø§ ÛÙˆØ§ ÛÛ’Û” Send Ø¯Ø¨Ø§Ø¦ÛŒÚºØŒ Ø§ÙˆØ± ØªØµÙˆÛŒØ± Ú†Ø§ÛÛŒÛ’ ØªÙˆ Ú¯ÛŒÙ„Ø±ÛŒ Ø³Û’ Ø³Ø¨ Ø³Û’ Ø§ÙˆÙ¾Ø± ÙˆØ§Ù„ÛŒ ØªØµÙˆÛŒØ± Ù„Ú¯Ø§ Ø¯ÛŒÚºÛ”'
       : "This customer's WhatsApp chat is open with the message written out. Press Send, and attach the newest picture from the gallery if you want the image too.");
   } else if (outcome === 'downloaded') {
-    report(LANG === 'ur' ? 'تصویر محفوظ ہو گئی اور WhatsApp کھل گیا ہے۔' : 'Picture saved and WhatsApp opened.');
+    report(LANG === 'ur' ? 'ØªØµÙˆÛŒØ± Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯Ø¦ÛŒ Ø§ÙˆØ± WhatsApp Ú©Ú¾Ù„ Ú¯ÛŒØ§ ÛÛ’Û”' : 'Picture saved and WhatsApp opened.');
   } else if (outcome === 'shared') {
-    report(LANG === 'ur' ? 'تصویر بھیج دی گئی۔' : 'Picture sent.');
+    report(LANG === 'ur' ? 'ØªØµÙˆÛŒØ± Ø¨Ú¾ÛŒØ¬ Ø¯ÛŒ Ú¯Ø¦ÛŒÛ”' : 'Picture sent.');
   } else {
-    report(LANG === 'ur' ? 'تصویر محفوظ ہو گئی۔ اب WhatsApp کھول کر یہ تصویر بھیجیں۔' : 'Picture saved. Open WhatsApp and send this picture.');
+    report(LANG === 'ur' ? 'ØªØµÙˆÛŒØ± Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯Ø¦ÛŒÛ” Ø§Ø¨ WhatsApp Ú©Ú¾ÙˆÙ„ Ú©Ø± ÛŒÛ ØªØµÙˆÛŒØ± Ø¨Ú¾ÛŒØ¬ÛŒÚºÛ”' : 'Picture saved. Open WhatsApp and send this picture.');
   }
 }
 
@@ -2038,7 +2038,7 @@ function printBillImage(sale, settings, customer, report) {
       window.print();
       setTimeout(() => { printRoot.innerHTML = ''; }, 1000);
     }));
-    if (report) report(LANG === 'ur' ? 'بل پرنٹ کے لیے بھیج دیا گیا۔' : 'Bill sent to the printer.');
+    if (report) report(LANG === 'ur' ? 'Ø¨Ù„ Ù¾Ø±Ù†Ù¹ Ú©Û’ Ù„ÛŒÛ’ Ø¨Ú¾ÛŒØ¬ Ø¯ÛŒØ§ Ú¯ÛŒØ§Û”' : 'Bill sent to the printer.');
   } catch (err) {
     if (report) report(friendlyError(err));
   }
@@ -2059,7 +2059,7 @@ function printKhataStatement(customer, entries, balance, settings, report) {
       window.print();
       setTimeout(() => { printRoot.innerHTML = ''; }, 1000);
     }));
-    if (report) report(LANG === 'ur' ? 'کھاتہ پرنٹ کے لیے بھیج دیا گیا۔' : 'Khata sent to the printer.');
+    if (report) report(LANG === 'ur' ? 'Ú©Ú¾Ø§ØªÛ Ù¾Ø±Ù†Ù¹ Ú©Û’ Ù„ÛŒÛ’ Ø¨Ú¾ÛŒØ¬ Ø¯ÛŒØ§ Ú¯ÛŒØ§Û”' : 'Khata sent to the printer.');
   } catch (err) {
     if (report) report(friendlyError(err));
   }
@@ -2207,7 +2207,7 @@ function waFooter(settings) {
   const rows = [waRule('-')];
   if (settings && settings.address) rows.push(waCenter(plain(settings.address)));
   if (settings && settings.phone) rows.push(waCenter('Tel: ' + plain(settings.phone)));
-  rows.push(waCenter(LANG === 'ur' ? 'شکریہ! دوبارہ تشریف لائیں۔' : 'Thank you! Please visit again.'));
+  rows.push(waCenter(LANG === 'ur' ? 'Ø´Ú©Ø±ÛŒÛ! Ø¯ÙˆØ¨Ø§Ø±Û ØªØ´Ø±ÛŒÙ Ù„Ø§Ø¦ÛŒÚºÛ”' : 'Thank you! Please visit again.'));
   return rows;
 }
 // Walks the same blocks the printed receipt shows, in the same order and with the same wording, so
@@ -2291,17 +2291,17 @@ function khataStatementText(customer, entries, balance, settings) {
   const totalPaid = round3(paid.reduce((sum, row) => sum + row.paid, 0));
   rows.push(...waHeader(settings));
   rows.push(waRule('='));
-  rows.push(waCenter('*' + (ur ? 'اُدھار کھاتہ' : 'UDHAR KHATA') + '*'));
-  rows.push(waRow(ur ? 'گاہک' : 'Customer', plain(customer && customer.name)));
-  if (customer && customer.phone) rows.push(waRow(ur ? 'موبائل' : 'Mobile', plain(customer.phone)));
-  if (customer && customer.id) rows.push(waRow(ur ? 'گاہک نمبر' : 'Customer ID', '#' + plain(customer.id)));
-  rows.push(waRow(ur ? 'تاریخ' : 'Date', waDate(new Date().toISOString())));
+  rows.push(waCenter('*' + (ur ? 'Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛ' : 'UDHAR KHATA') + '*'));
+  rows.push(waRow(ur ? 'Ú¯Ø§ÛÚ©' : 'Customer', plain(customer && customer.name)));
+  if (customer && customer.phone) rows.push(waRow(ur ? 'Ù…ÙˆØ¨Ø§Ø¦Ù„' : 'Mobile', plain(customer.phone)));
+  if (customer && customer.id) rows.push(waRow(ur ? 'Ú¯Ø§ÛÚ© Ù†Ù…Ø¨Ø±' : 'Customer ID', '#' + plain(customer.id)));
+  rows.push(waRow(ur ? 'ØªØ§Ø±ÛŒØ®' : 'Date', waDate(new Date().toISOString())));
   rows.push(waRule('-'));
-  rows.push(waCenter('*' + (ur ? 'باقی اُدھار (تفصیل)' : 'OUTSTANDING UDHAR') + '*'));
-  rows.push(waRow(ur ? 'تاریخ' : 'Date', ur ? 'رقم' : 'Amount'));
+  rows.push(waCenter('*' + (ur ? 'Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± (ØªÙØµÛŒÙ„)' : 'OUTSTANDING UDHAR') + '*'));
+  rows.push(waRow(ur ? 'ØªØ§Ø±ÛŒØ®' : 'Date', ur ? 'Ø±Ù‚Ù…' : 'Amount'));
   rows.push(waRule('-'));
   if (!owed.length) {
-    rows.push(waCenter(ur ? 'کوئی باقی اُدھار نہیں' : 'No udhar pending'));
+    rows.push(waCenter(ur ? 'Ú©ÙˆØ¦ÛŒ Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø± Ù†ÛÛŒÚº' : 'No udhar pending'));
   } else {
     // Oldest first, so the customer reads their udhar in the order it happened.
     owed.forEach(row => {
@@ -2311,8 +2311,8 @@ function khataStatementText(customer, entries, balance, settings) {
   }
   rows.push(waRule('-'));
   // Only the total paid is shown to the customer; the date of each payment stays out of the shared bill.
-  if (totalPaid > 0) rows.push(waRow(ur ? 'کل وصول شدہ' : 'TOTAL PAID', money(totalPaid)));
-  rows.push(waRow('*' + (ur ? 'کل باقی اُدھار' : 'TOTAL REMAINING') + '*', '*' + money(balance) + '*'));
+  if (totalPaid > 0) rows.push(waRow(ur ? 'Ú©Ù„ ÙˆØµÙˆÙ„ Ø´Ø¯Û' : 'TOTAL PAID', money(totalPaid)));
+  rows.push(waRow('*' + (ur ? 'Ú©Ù„ Ø¨Ø§Ù‚ÛŒ Ø§ÙØ¯Ú¾Ø§Ø±' : 'TOTAL REMAINING') + '*', '*' + money(balance) + '*'));
   rows.push(...waFooter(settings));
   return '```\n' + rows.join('\n') + '\n```';
 }
@@ -2527,7 +2527,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
          // productUnit/basePrice let a later UOM change on this row convert the qty and the rate.
          return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: Number(product.price), basePrice: Number(product.price), productUnit: product.unit, qty: 1, unit: product.unit, manual: false, customRate: false, mode: 'qty' }];
     });
-    flash(LANG === 'ur' ? `${product.name} شامل ہو گئی۔` : `${product.name} added.`);
+    flash(LANG === 'ur' ? `${product.name} Ø´Ø§Ù…Ù„ ÛÙˆ Ú¯Ø¦ÛŒÛ”` : `${product.name} added.`);
   }
 
   function addFromSearch(product, options) {
@@ -2559,7 +2559,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
          if (old) return items.map(item => (item.productId === product.id && item.unit === selectedUnit) ? { ...item, qty: round3(Number(item.qty) + addQty), price: hasPrice ? nextPrice : item.price, basePrice: hasPrice ? nextPrice : item.basePrice, customRate: hasPrice ? true : item.customRate } : item);
          return [...items, { productId: product.id, name: product.name, sku: product.sku || '', price: nextPrice, basePrice: nextPrice, productUnit: product.unit || selectedUnit, qty: addQty, unit: selectedUnit, manual: false, customRate: hasPrice, mode: 'qty' }];
     });
-    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(selectedUnit)} شامل ہوگئیں` : `${addQty} ${unitLabel(selectedUnit)} of ${product.name} added.`);
+    flash(LANG === 'ur' ? `${product.name} ${addQty} ${unitLabel(selectedUnit)} Ø´Ø§Ù…Ù„ ÛÙˆÚ¯Ø¦ÛŒÚº` : `${addQty} ${unitLabel(selectedUnit)} of ${product.name} added.`);
     if (searchRef.current) searchRef.current.focus();
   }
 
@@ -2567,10 +2567,10 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     event.preventDefault();
     const price = Number(manual.price);
     const qty = Number(manual.qty);
-    if (!manual.name.trim() || price <= 0 || qty <= 0) { flash(LANG === 'ur' ? 'نام، قیمت اور تعداد درست لکھیں۔' : 'Enter a valid name, price and quantity.'); return; }
+    if (!manual.name.trim() || price <= 0 || qty <= 0) { flash(LANG === 'ur' ? 'Ù†Ø§Ù…ØŒ Ù‚ÛŒÙ…Øª Ø§ÙˆØ± ØªØ¹Ø¯Ø§Ø¯ Ø¯Ø±Ø³Øª Ù„Ú©Ú¾ÛŒÚºÛ”' : 'Enter a valid name, price and quantity.'); return; }
     setCart(items => [...items, { productId: null, name: manual.name.trim(), sku: '', price, qty, unit: manual.unit, manual: true, mode: 'qty' }]);
     setManual({ name: '', price: '', qty: '1', unit: 'pcs' });
-    flash(`${manual.name.trim()} ${LANG === 'ur' ? 'شامل ہوئی۔' : 'added.'}`);
+    flash(`${manual.name.trim()} ${LANG === 'ur' ? 'Ø´Ø§Ù…Ù„ ÛÙˆØ¦ÛŒÛ”' : 'added.'}`);
   }
 
   function changeQty(index, delta) {
@@ -2757,7 +2757,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     try {
       await client.post('/api/sync', { sales: queued });
       saveJson(queueKey, []);
-      flash(LANG === 'ur' ? 'آف لائن سیلز سنک ہو گئیں۔' : 'Offline sales synced.');
+      flash(LANG === 'ur' ? 'Ø¢Ù Ù„Ø§Ø¦Ù† Ø³ÛŒÙ„Ø² Ø³Ù†Ú© ÛÙˆ Ú¯Ø¦ÛŒÚºÛ”' : 'Offline sales synced.');
       refresh();
     } catch (_) {
       setOnline(false);
@@ -2894,8 +2894,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       if (keepCustomerId) setKhataAfterReceipt(true);
       resetSale({ keepCustomerId });
       setMessage(warnNoStock
-        ? t('saleCompleteMessage') + ' — ' + (LANG === 'ur'
-          ? 'ان چیزوں کا stock درج نہیں تھا۔ Settings → Stock سے stock لگا لیں۔'
+        ? t('saleCompleteMessage') + ' â€” ' + (LANG === 'ur'
+          ? 'Ø§Ù† Ú†ÛŒØ²ÙˆÚº Ú©Ø§ stock Ø¯Ø±Ø¬ Ù†ÛÛŒÚº ØªÚ¾Ø§Û” Settings â†’ Stock Ø³Û’ stock Ù„Ú¯Ø§ Ù„ÛŒÚºÛ”'
           : 'Stock was not set for some items. Please enter their stock in Settings -> Stock.')
         : t('saleCompleteMessage'));
       // The save response already carries the saved invoice, so the screen is patched from it here
@@ -2940,7 +2940,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
         // printer stayed silent whenever the request could not reach the server.
         if (printAfter || printerCfg.autoPrint) schedulePrint();
         setMessage(LANG === 'ur'
-          ? 'آف لائن محفوظ ہو گیا۔ رسید نیچے پرنٹ کریں - انٹرنیٹ آنے پر سیل خود بخود سنک ہو جائے گی۔'
+          ? 'Ø¢Ù Ù„Ø§Ø¦Ù† Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û” Ø±Ø³ÛŒØ¯ Ù†ÛŒÚ†Û’ Ù¾Ø±Ù†Ù¹ Ú©Ø±ÛŒÚº - Ø§Ù†Ù¹Ø±Ù†ÛŒÙ¹ Ø¢Ù†Û’ Ù¾Ø± Ø³ÛŒÙ„ Ø®ÙˆØ¯ Ø¨Ø®ÙˆØ¯ Ø³Ù†Ú© ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯ÛŒÛ”'
           : 'Saved OFFLINE. Receipt printed below - sale will sync automatically when internet returns.');
       } else {
         // The save was refused, so the instant receipt that went up is now a bill that does not exist.
@@ -3037,7 +3037,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       setQuery(String(code));
       setSearchTerm(String(code));
       setSearchOpen(true);
-      flash(LANG === 'ur' ? `${code} نہیں ملی۔` : `${code} not found.`);
+      flash(LANG === 'ur' ? `${code} Ù†ÛÛŒÚº Ù…Ù„ÛŒÛ”` : `${code} not found.`);
     }
   }
 
@@ -3053,7 +3053,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
 
   function clearCharge() {
     setExtraCharge({ title: '', qty: '1', amount: '' });
-    flash(LANG === 'ur' ? 'اضافی چارج صاف کر دیا گیا۔' : 'Extra charge cleared.');
+    flash(LANG === 'ur' ? 'Ø§Ø¶Ø§ÙÛŒ Ú†Ø§Ø±Ø¬ ØµØ§Ù Ú©Ø± Ø¯ÛŒØ§ Ú¯ÛŒØ§Û”' : 'Extra charge cleared.');
   }
 
   function currentBillPreview() {
@@ -3207,7 +3207,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
         item.sku ? h('small', null, item.sku) : null,
         low && h('span', { className: 'low-badge' }, t('lowBadge'))),
       h('div', { className: 'bill-qty' },
-        h('button', { className: 'step-btn', title: t('removeLabel'), onClick: () => changeQty(index, -step) }, '−'),
+        h('button', { className: 'step-btn', title: t('removeLabel'), onClick: () => changeQty(index, -step) }, 'âˆ’'),
         item.mode === 'qty'
           ? h('input', { type: 'number', min: '0', step: isWeightUnit(item.unit) ? '0.25' : '1', value: item.qty, title: t('quantityWord'), onChange: e => setLineQty(index, e.target.value) })
           : h('input', { type: 'number', min: '0', step: 'any', value: Number(item.amount) || 0, title: t('amountWord'), onChange: e => setLineAmount(index, e.target.value) }),
@@ -3227,7 +3227,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
         // per pack.
         h('small', { className: 'bill-rate-unit' }, `/${rateBasisLabel(item, product)}`)),
       h('span', { className: 'bill-total' }, money(amt)),
-      h('button', { className: 'bill-remove', title: t('removeLabel'), 'aria-label': t('removeLabel'), onClick: () => removeLine(index) }, '×'));
+      h('button', { className: 'bill-remove', title: t('removeLabel'), 'aria-label': t('removeLabel'), onClick: () => removeLine(index) }, 'Ã—'));
   }
 
   function renderCustomerPanel() {
@@ -3288,7 +3288,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
           h('strong', null, sale.invoiceNo),
           h('span', null, new Date(sale.at).toLocaleString('en-PK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))),
         (sale.items || []).map((item, idx) => h('div', { className: 'cust-item-row', key: idx },
-          h('span', { className: 'cust-item-name' }, `${item.name} ×${item.qty}${item.unit ? ' ' + unitLabel(item.unit) : ''}`),
+          h('span', { className: 'cust-item-name' }, `${item.name} Ã—${item.qty}${item.unit ? ' ' + unitLabel(item.unit) : ''}`),
           h('span', { className: 'cust-item-amt' }, money(item.amount || item.price * item.qty)))),
         h('div', { className: 'cust-sale-foot' },
           h('strong', null, `${t('totalWord')}: ${money(sale.amount)}`),
@@ -3314,8 +3314,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
           Number(selectedCustomer.balance) > 0 ? `${t('udharBadge')} ${money(selectedCustomer.balance)}` : t('clearBadge'))),
       monthKeys.length === 0
         ? h('p', { className: 'profile-empty' }, !profile
-          ? (LANG === 'ur' ? 'کھاتا لوڈ ہو رہا ہے…' : 'Loading their khata...')
-          : (LANG === 'ur' ? 'پچھلے 6 ماہ میں اُدھار نہیں۔' : 'No udhaar in the last 6 months.'))
+          ? (LANG === 'ur' ? 'Ú©Ú¾Ø§ØªØ§ Ù„ÙˆÚˆ ÛÙˆ Ø±ÛØ§ ÛÛ’â€¦' : 'Loading their khata...')
+          : (LANG === 'ur' ? 'Ù¾Ú†Ú¾Ù„Û’ 6 Ù…Ø§Û Ù…ÛŒÚº Ø§ÙØ¯Ú¾Ø§Ø± Ù†ÛÛŒÚºÛ”' : 'No udhaar in the last 6 months.'))
         : h('div', { className: 'cust-months' }, monthKeys.map(profileMonth)));
   }
 
@@ -3347,7 +3347,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       h('div', { className: 'checkout-title' }, h('h3', null, t('grandTotalLabel'))),
       h('div', { className: 'summary-rows' },
         h('div', { className: 'summary-row' }, h('span', null, t('totalQtyLabel')), h('strong', null, totalQty)),
-        h('div', { className: 'summary-row' }, h('span', null, t('totalPacksLabel')), h('strong', null, totalPacks ? totalPacks : '—')),
+        h('div', { className: 'summary-row' }, h('span', null, t('totalPacksLabel')), h('strong', null, totalPacks ? totalPacks : 'â€”')),
         h('div', { className: 'summary-row' }, h('span', null, t('subtotal')), h('strong', null, money(subtotal))),
         mainD > 0 && h('div', { className: 'summary-row discount' }, h('span', null, t('discountOn')), h('strong', null, '- ' + money(mainD))),
         extraD > 0 && h('div', { className: 'summary-row discount' }, h('span', null, t('additionalDiscount')), h('strong', null, '- ' + money(extraD))),
@@ -3360,13 +3360,13 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
 
   function confirmNewSale() {
     if (!cart.length) { resetSale(); return; }
-    askConfirm(LANG === 'ur' ? 'نئی سیل شروع کریں؟ موجودہ بل صاف ہو جائے گا۔' : t('newSaleConfirm'))
+    askConfirm(LANG === 'ur' ? 'Ù†Ø¦ÛŒ Ø³ÛŒÙ„ Ø´Ø±ÙˆØ¹ Ú©Ø±ÛŒÚºØŸ Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„ ØµØ§Ù ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”' : t('newSaleConfirm'))
       .then(ok => { if (ok) resetSale(); });
   }
 
   function confirmCancelSale() {
     if (!cart.length) return;
-    askConfirm(LANG === 'ur' ? 'موجودہ بل منسوخ کریں؟ آئٹمز صاف ہو جائیں گے۔' : t('cancelSaleConfirm'))
+    askConfirm(LANG === 'ur' ? 'Ù…ÙˆØ¬ÙˆØ¯Û Ø¨Ù„ Ù…Ù†Ø³ÙˆØ® Ú©Ø±ÛŒÚºØŸ Ø¢Ø¦Ù¹Ù…Ø² ØµØ§Ù ÛÙˆ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û”' : t('cancelSaleConfirm'))
       .then(ok => { if (ok) resetSale(); });
   }
 
@@ -3442,7 +3442,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
       shown.map((product, index) => h('div', { key: product.id, className: 'search-item' + (index === searchIndex ? ' active' : '') + (index === searchHover ? ' hover' : ''), onMouseEnter: () => setSearchHover(index), onClick: () => addFromSearch(product) },
         h('div', { className: 'search-item-top' },
           h('span', { className: 'search-item-name' }, product.name),
-          h('span', { className: 'search-item-meta' }, `${product.sku ? product.sku + ' · ' : ''}${product.stock} ${unitLabel(product.unit)}`),
+          h('span', { className: 'search-item-meta' }, `${product.sku ? product.sku + ' Â· ' : ''}${product.stock} ${unitLabel(product.unit)}`),
           // The rate is always shown with the unit it is for, and with the size of that unit when the product
           // packs more than one base unit into it.
           h('span', { className: 'search-item-price' }, `${money(product.price)}/${rateBasisLabel({ unit: product.unit }, product)}`)),
@@ -3621,7 +3621,7 @@ function ReceiptModal({ sale, customers, settings, onClose }) {
       sale.preview && !sale.saving && h('div', { className: 'receipt-banner no-print' }, t('notSavedPreview')),
       // Shown on the instant receipt so the counter can see the bill is real and only the invoice number
       // is still on its way, instead of assuming the tap did nothing.
-      sale.saving && h('div', { className: 'receipt-banner no-print saving-banner' }, LANG === 'ur' ? 'بل محفوظ ہو رہی ہے…' : 'Saving the bill...'),
+      sale.saving && h('div', { className: 'receipt-banner no-print saving-banner' }, LANG === 'ur' ? 'Ø¨Ù„ Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ø±ÛÛŒ ÛÛ’â€¦' : 'Saving the bill...'),
       h('div', { className: 'receipt-header' },
         h('div', { className: 'receipt-brand' }, h('img', { className: 'receipt-logo', src: 'logo.png?v=27', alt: '' })),
         h('h2', null, storeName),
@@ -3770,21 +3770,21 @@ function DataPage({ page, data, client, refresh }) {
   }
   async function confirmDeleteCustomer(row) {
     const ok = await askConfirm(LANG === 'ur'
-      ? `"${row.name}" کو ڈیلیٹ کریں؟`
+      ? `"${row.name}" Ú©Ùˆ ÚˆÛŒÙ„ÛŒÙ¹ Ú©Ø±ÛŒÚºØŸ`
       : `Delete customer "${row.name}"?`,
       LANG === 'ur'
-      ? `یہ گاہک حذف ہو جائے گا۔ اگر اس کی بِلنگ یا اُدھار تاریخ ہے تو حذف نہیں ہو گا۔`
+      ? `ÛŒÛ Ú¯Ø§ÛÚ© Ø­Ø°Ù ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û” Ø§Ú¯Ø± Ø§Ø³ Ú©ÛŒ Ø¨ÙÙ„Ù†Ú¯ ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± ØªØ§Ø±ÛŒØ® ÛÛ’ ØªÙˆ Ø­Ø°Ù Ù†ÛÛŒÚº ÛÙˆ Ú¯Ø§Û”`
       : `This customer will be deleted. If the customer has billing or udhaar history, deletion is blocked to keep old bills correct.`);
     if (!ok) return;
     try {
       await client.del(`/api/customers/${row.id}`);
-      setMessage(LANG === 'ur' ? `"${row.name}" ڈیلیٹ ہو گیا۔` : `"${row.name}" deleted.`);
+      setMessage(LANG === 'ur' ? `"${row.name}" ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”` : `"${row.name}" deleted.`);
       refresh();
     } catch (err) {
       const msg = String((err && err.error) || (err && err.message) || '');
       if (/CUSTOMER_IN_USE/i.test(msg) || /billing or udhaar history/i.test(msg)) {
         setMessage(LANG === 'ur'
-          ? `"${row.name}" کی بِلنگ/اُدھار تاریخ ہے، اس لیے ڈیلیٹ نہیں ہو سکتا۔ پرانے بل محفوظ رکھنے کے لیے رکھا جاتا ہے۔`
+          ? `"${row.name}" Ú©ÛŒ Ø¨ÙÙ„Ù†Ú¯/Ø§ÙØ¯Ú¾Ø§Ø± ØªØ§Ø±ÛŒØ® ÛÛ’ØŒ Ø§Ø³ Ù„ÛŒÛ’ ÚˆÛŒÙ„ÛŒÙ¹ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û” Ù¾Ø±Ø§Ù†Û’ Ø¨Ù„ Ù…Ø­ÙÙˆØ¸ Ø±Ú©Ú¾Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ø±Ú©Ú¾Ø§ Ø¬Ø§ØªØ§ ÛÛ’Û”`
           : `"${row.name}" has billing/udhaar history and cannot be deleted. It is kept so old bills stay correct.`);
       } else {
         setMessage(friendlyError(err));
@@ -3793,15 +3793,15 @@ function DataPage({ page, data, client, refresh }) {
   }
   async function confirmClearUdhar(row) {
     const ok = await askConfirm(LANG === 'ur'
-      ? `${row.name} کا اُدھار کلیر کریں؟`
+      ? `${row.name} Ú©Ø§ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù„ÛŒØ± Ú©Ø±ÛŒÚºØŸ`
       : `Clear udhar for ${row.name}?`,
       LANG === 'ur'
-      ? `بقیہ: ${money(row.balance)}\n\nیہ اُدھار مکمل ادا شدہ قرار پائے گا اور بیلنس روپے 0 ہو جائے گا۔ مکمل تاریخ محفوظ رہے گی۔`
+      ? `Ø¨Ù‚ÛŒÛ: ${money(row.balance)}\n\nÛŒÛ Ø§ÙØ¯Ú¾Ø§Ø± Ù…Ú©Ù…Ù„ Ø§Ø¯Ø§ Ø´Ø¯Û Ù‚Ø±Ø§Ø± Ù¾Ø§Ø¦Û’ Ú¯Ø§ Ø§ÙˆØ± Ø¨ÛŒÙ„Ù†Ø³ Ø±ÙˆÙ¾Û’ 0 ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û” Ù…Ú©Ù…Ù„ ØªØ§Ø±ÛŒØ® Ù…Ø­ÙÙˆØ¸ Ø±ÛÛ’ Ú¯ÛŒÛ”`
       : `Remaining balance: ${money(row.balance)}\n\nThis marks the udhar as FULLY PAID and sets the balance to Rs 0. Full payment history will be kept permanently.`);
     if (!ok) return;
     try {
       await client.post(`/api/customers/${row.id}/clear-udhar`, {});
-      setMessage(LANG === 'ur' ? `${row.name} کا اُدھار کلیر ہو گیا۔ تاریخ محفوظ ہے۔` : `${row.name}'s udhar cleared. History preserved.`);
+      setMessage(LANG === 'ur' ? `${row.name} Ú©Ø§ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù„ÛŒØ± ÛÙˆ Ú¯ÛŒØ§Û” ØªØ§Ø±ÛŒØ® Ù…Ø­ÙÙˆØ¸ ÛÛ’Û”` : `${row.name}'s udhar cleared. History preserved.`);
       refresh();
     } catch (err) {
       setMessage(friendlyError(err));
@@ -3825,29 +3825,29 @@ function DataPage({ page, data, client, refresh }) {
   }
   async function confirmDeleteProduct(row) {
     const ok = await askConfirm(LANG === 'ur'
-      ? `"${row.name}" ڈیلیٹ کریں؟`
+      ? `"${row.name}" ÚˆÛŒÙ„ÛŒÙ¹ Ú©Ø±ÛŒÚºØŸ`
       : `Delete "${row.name}"?`,
       LANG === 'ur'
-      ? `اگر یہ پروڈکٹ کسی بل میں آ چکی ہے تو ڈیلیٹ کے بجائے "بند (Inactive)" کیا جائے گا۔`
+      ? `Ø§Ú¯Ø± ÛŒÛ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ø³ÛŒ Ø¨Ù„ Ù…ÛŒÚº Ø¢ Ú†Ú©ÛŒ ÛÛ’ ØªÙˆ ÚˆÛŒÙ„ÛŒÙ¹ Ú©Û’ Ø¨Ø¬Ø§Ø¦Û’ "Ø¨Ù†Ø¯ (Inactive)" Ú©ÛŒØ§ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”`
       : `If this product has billing history it will be marked Inactive instead of being deleted.`);
     if (!ok) return;
     try {
       await client.del(`/api/products/${row.id}`);
-      setMessage(LANG === 'ur' ? `"${row.name}" انوینٹری سے ڈیلیٹ ہو گئی۔` : `"${row.name}" deleted from inventory.`);
+      setMessage(LANG === 'ur' ? `"${row.name}" Ø§Ù†ÙˆÛŒÙ†Ù¹Ø±ÛŒ Ø³Û’ ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆ Ú¯Ø¦ÛŒÛ”` : `"${row.name}" deleted from inventory.`);
       refresh();
     } catch (err) {
       const msg = String((err && err.message) || '');
       if (/PRODUCT_IN_USE/i.test(msg) || /billing history/i.test(msg)) {
         const markInactive = await askConfirm(LANG === 'ur'
-          ? `"${row.name}" بند (Inactive) کریں؟`
+          ? `"${row.name}" Ø¨Ù†Ø¯ (Inactive) Ú©Ø±ÛŒÚºØŸ`
           : `Mark "${row.name}" as Inactive?`,
           LANG === 'ur'
-          ? `یہ پروڈکٹ پوس سے چھپ جائے گا لیکن پرانے بل محفوظ رہیں گے۔`
+          ? `ÛŒÛ Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ù¾ÙˆØ³ Ø³Û’ Ú†Ú¾Ù¾ Ø¬Ø§Ø¦Û’ Ú¯Ø§ Ù„ÛŒÚ©Ù† Ù¾Ø±Ø§Ù†Û’ Ø¨Ù„ Ù…Ø­ÙÙˆØ¸ Ø±ÛÛŒÚº Ú¯Û’Û”`
           : `It will hide from POS but old bills stay correct.`);
         if (markInactive) {
           try {
             await client.put(`/api/products/${row.id}`, { active: false, status: 'inactive' });
-            setMessage(LANG === 'ur' ? `"${row.name}" بند (Inactive) کر دیا گیا۔` : `"${row.name}" marked as Inactive.`);
+            setMessage(LANG === 'ur' ? `"${row.name}" Ø¨Ù†Ø¯ (Inactive) Ú©Ø± Ø¯ÛŒØ§ Ú¯ÛŒØ§Û”` : `"${row.name}" marked as Inactive.`);
             await refresh();
           } catch (innerErr) {
             setMessage(friendlyError(innerErr));
@@ -3863,7 +3863,7 @@ function DataPage({ page, data, client, refresh }) {
     : [t('hProduct'), t('hSku'), t('hCategory'), t('hStock'), t('hCost'), t('hProfit'), t('hPrice'), t('thStatus'), t('hActions')];
   const thead = h('thead', null, h('tr', null, headers.map((label, index) => h('th', { key: index }, label))));
   const tbody = h('tbody', null, rows.length ? rows.map(row => (page === 'customers' ? customerRow(row) : productRow(row)))
-    : h('tr', null, h('td', { colSpan: headers.length }, LANG === 'ur' ? 'کچھ نہیں ملا' : 'No matching records found.')));
+    : h('tr', null, h('td', { colSpan: headers.length }, LANG === 'ur' ? 'Ú©Ú†Ú¾ Ù†ÛÛŒÚº Ù…Ù„Ø§' : 'No matching records found.')));
   const customersExport = page === 'customers'
     ? h('button', { className: 'secondary', onClick: () => client.exportCsv('/api/customers/export.csv', 'customers.csv') }, 'Export CSV')
     : h('button', { className: 'secondary', onClick: () => client.exportCsv('/api/reports/export.csv', 'sales-report.csv') }, 'Export CSV');
@@ -3898,8 +3898,8 @@ function DataPage({ page, data, client, refresh }) {
       ]),
     ['products', 'inventory', 'customers'].includes(page) && h('div', { className: 'table-toolbar' },
       h('label', { className: 'search' }, h('input', { type: 'search', value: search, onChange: e => setSearch(e.target.value), placeholder: page === 'customers'
-        ? (LANG === 'ur' ? 'گاہک کا نمبر، نام یا فون تلاش کریں...' : 'Search customers by number, name or phone...')
-        : (LANG === 'ur' ? 'پروڈکٹ کا نام تلاش کریں...' : 'Search products by name...') })),
+        ? (LANG === 'ur' ? 'Ú¯Ø§ÛÚ© Ú©Ø§ Ù†Ù…Ø¨Ø±ØŒ Ù†Ø§Ù… ÛŒØ§ ÙÙˆÙ† ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...' : 'Search customers by number, name or phone...')
+        : (LANG === 'ur' ? 'Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©Ø§ Ù†Ø§Ù… ØªÙ„Ø§Ø´ Ú©Ø±ÛŒÚº...' : 'Search products by name...') })),
       rows.length < allRows.length && h('small', { className: 'muted' }, `${rows.length} / ${allRows.length}`)),
     h('article', { className: 'panel data-panel' }, h('div', { className: 'table-wrap' }, h('table', null, thead, tbody))),
     khata && h(KhataModal, { customer: khata, client, settings: data.settings, user: data.user, onClose: () => setKhata(null), refresh }),
@@ -3936,12 +3936,12 @@ function WarehousePage({ data, client, refresh }) {
   }
 
   async function deleteItem(row) {
-    const ok = await askConfirm(LANG === 'ur' ? `"${row.name}" گودام سے ہٹائیں؟` : `Delete "${row.name}" from warehouse?`,
-      LANG === 'ur' ? `یہ عمل واپس نہیں ہو سکتا۔` : `This cannot be undone.`);
+    const ok = await askConfirm(LANG === 'ur' ? `"${row.name}" Ú¯ÙˆØ¯Ø§Ù… Ø³Û’ ÛÙ¹Ø§Ø¦ÛŒÚºØŸ` : `Delete "${row.name}" from warehouse?`,
+      LANG === 'ur' ? `ÛŒÛ Ø¹Ù…Ù„ ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û”` : `This cannot be undone.`);
     if (!ok) return;
     try {
       await client.del(`/api/warehouses/${row.id}`);
-      setMessage(LANG === 'ur' ? `"${row.name}" گودام سے ہٹایا گیا۔` : `"${row.name}" removed from warehouse.`);
+      setMessage(LANG === 'ur' ? `"${row.name}" Ú¯ÙˆØ¯Ø§Ù… Ø³Û’ ÛÙ¹Ø§ÛŒØ§ Ú¯ÛŒØ§Û”` : `"${row.name}" removed from warehouse.`);
       await refresh();
     } catch (err) { setMessage(friendlyError(err)); }
   }
@@ -3965,7 +3965,7 @@ function WarehousePage({ data, client, refresh }) {
   async function doTransfer(direction) {
     if (!transferModal) return;
     const qty = Number(transferModal.qty);
-    if (!qty || qty <= 0) { setMessage(LANG === 'ur' ? 'درست تعداد لکھیں۔' : 'Enter a valid quantity.'); return; }
+    if (!qty || qty <= 0) { setMessage(LANG === 'ur' ? 'Ø¯Ø±Ø³Øª ØªØ¹Ø¯Ø§Ø¯ Ù„Ú©Ú¾ÛŒÚºÛ”' : 'Enter a valid quantity.'); return; }
     setMessage('');
     // Packs are counted on the warehouse side, so conversion only applies to toProduct.
     const convert = direction === 'toProduct' ? (transferModal.convert || 'none') : 'none';
@@ -3989,7 +3989,7 @@ function WarehousePage({ data, client, refresh }) {
     try {
       await client.put(`/api/warehouses/${whItem.id}`, { linkedProductId: product.id });
       await refresh();
-      setMessage(LANG === 'ur' ? `لنک ہو گیا: ${product.name}` : `Linked: ${product.name}`);
+      setMessage(LANG === 'ur' ? `Ù„Ù†Ú© ÛÙˆ Ú¯ÛŒØ§: ${product.name}` : `Linked: ${product.name}`);
     } catch (err) { setMessage(friendlyError(err)); }
   }
 
@@ -4012,7 +4012,7 @@ function WarehousePage({ data, client, refresh }) {
         h('td', null, item.sku || ''),
         h('td', null, item.category || ''),
         h('td', null, item.stock + ' ' + unitLabel(item.unit), isLow ? h('span', null, ' ', h(Badge, { tone: 'danger' }, t('lowBadge'))) : null,
-          stockPackLabel(item).length ? h('small', { style: { display: 'block', color: '#315f95' } }, stockPackLabel(item).join(' · ')) : null),
+          stockPackLabel(item).length ? h('small', { style: { display: 'block', color: '#315f95' } }, stockPackLabel(item).join(' Â· ')) : null),
         h('td', null, item.location || ''),
         h('td', null, item.supplier || ''),
         h('td', null, linked
@@ -4043,7 +4043,7 @@ function WarehousePage({ data, client, refresh }) {
             }))),
         h('div', { style: { marginBottom: '12px' } },
           h('label', { style: { display: 'block', marginBottom: '4px', fontWeight: 600 } }, t('phTransferQty')),
-          h('input', { type: 'number', min: '1', step: 'any', style: { width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #ddd' }, value: transferModal.qty, onChange: function(e) { setTransferModal(Object.assign({}, transferModal, { qty: e.target.value })); }, placeholder: (LANG === 'ur' ? 'گودام میں موجود' : 'In warehouse') + ': ' + transferModal.item.stock }),
+          h('input', { type: 'number', min: '1', step: 'any', style: { width: '100%', padding: '8px', borderRadius: '8px', border: '1px solid #ddd' }, value: transferModal.qty, onChange: function(e) { setTransferModal(Object.assign({}, transferModal, { qty: e.target.value })); }, placeholder: (LANG === 'ur' ? 'Ú¯ÙˆØ¯Ø§Ù… Ù…ÛŒÚº Ù…ÙˆØ¬ÙˆØ¯' : 'In warehouse') + ': ' + transferModal.item.stock }),
           h('select', { style: { width: '100%', marginTop: '8px', padding: '8px', borderRadius: '8px', border: '1px solid #ddd' }, value: transferModal.convert || 'none', onChange: function(e) { setTransferModal(Object.assign({}, transferModal, { convert: e.target.value })); } },
             h('option', { value: 'none' }, unitLabel(transferModal.item.unit)),
             packOptions(transferModal.item).map(function(opt) { return h('option', { key: opt.value, value: opt.value }, opt.label); })),
@@ -4216,7 +4216,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
       const totals = monthStatementTotals(ledger.history || [], monthKey, ledger.clearedAt || clearedAt, anchor);
       const monthEntries = totals.entries;
       if (monthEntries.length === 0) {
-        setMessage(LANG === 'ur' ? `اس ماہ میں کوئی ریکارڈ نہیں۔` : `No entries for this month.`);
+        setMessage(LANG === 'ur' ? `Ø§Ø³ Ù…Ø§Û Ù…ÛŒÚº Ú©ÙˆØ¦ÛŒ Ø±ÛŒÚ©Ø§Ø±Úˆ Ù†ÛÛŒÚºÛ”` : `No entries for this month.`);
         setBusy(false);
         return;
       }
@@ -4233,7 +4233,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
         window.print();
         setTimeout(() => { printRoot.innerHTML = ''; }, 1000);
       }));
-      setMessage(LANG === 'ur' ? `${monthLabel} کا کھاتہ پرنٹ کے لیے بھیج دیا گیا۔` : `${monthLabel} statement sent to the printer.`);
+      setMessage(LANG === 'ur' ? `${monthLabel} Ú©Ø§ Ú©Ú¾Ø§ØªÛ Ù¾Ø±Ù†Ù¹ Ú©Û’ Ù„ÛŒÛ’ Ø¨Ú¾ÛŒØ¬ Ø¯ÛŒØ§ Ú¯ÛŒØ§Û”` : `${monthLabel} statement sent to the printer.`);
     } catch (err) {
       setMessage(friendlyError(err));
     } finally {
@@ -4252,11 +4252,11 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
     if (event) event.preventDefault();
     setMessage('');
     if (!(Number(amount) > 0)) {
-      setMessage(LANG === 'ur' ? 'پہلے رقم لکھیں، یا "پورا اُدھار" دبائیں۔' : 'Enter an amount first, or tap "Pay full amount".');
+      setMessage(LANG === 'ur' ? 'Ù¾ÛÙ„Û’ Ø±Ù‚Ù… Ù„Ú©Ú¾ÛŒÚºØŒ ÛŒØ§ "Ù¾ÙˆØ±Ø§ Ø§ÙØ¯Ú¾Ø§Ø±" Ø¯Ø¨Ø§Ø¦ÛŒÚºÛ”' : 'Enter an amount first, or tap "Pay full amount".');
       return;
     }
     if (Number(amount) > Number(balance)) {
-      setMessage(LANG === 'ur' ? `رقم اُدھار کے بقایا (${money(balance)}) سے زیادہ ہے۔` : `Amount is more than the udhar balance (${money(balance)}).`);
+      setMessage(LANG === 'ur' ? `Ø±Ù‚Ù… Ø§ÙØ¯Ú¾Ø§Ø± Ú©Û’ Ø¨Ù‚Ø§ÛŒØ§ (${money(balance)}) Ø³Û’ Ø²ÛŒØ§Ø¯Û ÛÛ’Û”` : `Amount is more than the udhar balance (${money(balance)}).`);
       return;
     }
     setBusy(true);
@@ -4273,7 +4273,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
       // The lifetime paid figure is updated here instead of re-downloading every customer, so the
       // receipt of the payment is not stuck waiting on a second, much bigger list request.
       setSummary(current => ({ ...current, totalPaid: Number(current.totalPaid || 0) + Number(result.payment.amount || 0) }));
-      setMessage(LANG === 'ur' ? `${money(result.payment.amount)} وصول ہوئے۔ بقایا اُدھار: ${money(result.balance)}۔` : `Payment of ${money(result.payment.amount)} received. Remaining udhar: ${money(result.balance)}.`);
+      setMessage(LANG === 'ur' ? `${money(result.payment.amount)} ÙˆØµÙˆÙ„ ÛÙˆØ¦Û’Û” Ø¨Ù‚Ø§ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø±: ${money(result.balance)}Û”` : `Payment of ${money(result.payment.amount)} received. Remaining udhar: ${money(result.balance)}.`);
       refresh();
     } catch (err) {
       if (isNetworkFailure(err)) {
@@ -4302,7 +4302,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
     if (event) event.preventDefault();
     setMessage('');
     if (!(Number(udharForm.amount) > 0)) {
-      setMessage(LANG === 'ur' ? 'پہلے رقم درج کریں۔' : 'Enter the udhar amount first.');
+      setMessage(LANG === 'ur' ? 'Ù¾ÛÙ„Û’ Ø±Ù‚Ù… Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚºÛ”' : 'Enter the udhar amount first.');
       return;
     }
     setBusy(true);
@@ -4320,7 +4320,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
       setUdharTime(toTimeInputValue(new Date().toISOString()));
       setUdharOpen(false);
       setMessage(LANG === 'ur'
-        ? `${money(result.entry.amount)} نیا اُدھار درج ہو گیا۔ کل بیلنس: ${money(result.balance)}۔`
+        ? `${money(result.entry.amount)} Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ ÛÙˆ Ú¯ÛŒØ§Û” Ú©Ù„ Ø¨ÛŒÙ„Ù†Ø³: ${money(result.balance)}Û”`
         : `New udhar of ${money(result.entry.amount)} recorded. New balance: ${money(result.balance)}.`);
       refresh();
     } catch (err) {
@@ -4341,10 +4341,10 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
   }
   async function clearUdhar() {
     const ok = await askConfirm(LANG === 'ur'
-      ? `${customer.name} کا پورا اُدھار کلیر کریں؟`
+      ? `${customer.name} Ú©Ø§ Ù¾ÙˆØ±Ø§ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù„ÛŒØ± Ú©Ø±ÛŒÚºØŸ`
       : `Clear ALL udhar for ${customer.name}?`,
       LANG === 'ur'
-      ? `بقیہ: ${money(balance)}\n\nبیلنس روپے 0 ہو جائے گا اور تاریخ میں "اُدھار مکمل کلیر" درج ہوگا۔`
+      ? `Ø¨Ù‚ÛŒÛ: ${money(balance)}\n\nØ¨ÛŒÙ„Ù†Ø³ Ø±ÙˆÙ¾Û’ 0 ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§ Ø§ÙˆØ± ØªØ§Ø±ÛŒØ® Ù…ÛŒÚº "Ø§ÙØ¯Ú¾Ø§Ø± Ù…Ú©Ù…Ù„ Ú©Ù„ÛŒØ±" Ø¯Ø±Ø¬ ÛÙˆÚ¯Ø§Û”`
       : `Remaining: ${money(balance)}\n\nThe balance will become Rs 0 and this will be recorded as "Udhar cleared in full" in the history.`);
     if (!ok) return;
     setBusy(true);
@@ -4354,7 +4354,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
       setBalance(0);
       // Clearing starts a fresh book, so the lifetime totals on this screen restart from zero too.
       setSummary({ creditPurchases: 0, totalPaid: 0 });
-      setMessage(LANG === 'ur' ? `اُدھار کلیر۔ ${money(result.previousBalance)} طے ہوئے۔ تاریخ محفوظ۔` : `Udhar cleared. ${money(result.previousBalance)} was settled. History preserved.`);
+      setMessage(LANG === 'ur' ? `Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù„ÛŒØ±Û” ${money(result.previousBalance)} Ø·Û’ ÛÙˆØ¦Û’Û” ØªØ§Ø±ÛŒØ® Ù…Ø­ÙÙˆØ¸Û”` : `Udhar cleared. ${money(result.previousBalance)} was settled. History preserved.`);
       refresh();
     } catch (err) {
       setMessage(friendlyError(err));
@@ -4363,7 +4363,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
     }
   }
   // The month is read from the shop's local date, never the raw stored UTC string. Entries made in the
-  // small hours (00:00–04:59 Pakistan) sit on the previous UTC day, so slicing the UTC value dropped
+  // small hours (00:00â€“04:59 Pakistan) sit on the previous UTC day, so slicing the UTC value dropped
   // month-start udhar into the month before and the month select showed the wrong history.
   const monthKeyOf = at => toDateInputValue(at).slice(0, 7);
   const monthKeys = list => {
@@ -4383,9 +4383,9 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
     const isSale = entry.type === 'sale';
     const verb = isSale ? t('reverseBill') : t('reversePayment');
     const detail = isSale
-      ? LANG === 'ur' ? 'یہ گاڑی/بل واپس لوٹائی جائے گی، اسٹاک میں شامل ہوگا اور اُدھار بیلنس کم ہو جائے گا۔' : 'This bill will be voided, stock restored and the udhaar balance reduced.'
-      : LANG === 'ur' ? 'یہ وصولی کالعدم ہو گی اور رقم اُدھار بیلنس میں دوبارہ شامل ہو جائے گی۔' : 'This payment will be cancelled and the amount added back to the udhaar balance.';
-    if (!await askConfirm(`${verb}?`, `${detail}\n\n${LANG === 'ur' ? 'یہ واپس نہیں ہو سکتا۔' : 'This cannot be undone.'}`)) return;
+      ? LANG === 'ur' ? 'ÛŒÛ Ú¯Ø§Ú‘ÛŒ/Ø¨Ù„ ÙˆØ§Ù¾Ø³ Ù„ÙˆÙ¹Ø§Ø¦ÛŒ Ø¬Ø§Ø¦Û’ Ú¯ÛŒØŒ Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚ¯Ø§ Ø§ÙˆØ± Ø§ÙØ¯Ú¾Ø§Ø± Ø¨ÛŒÙ„Ù†Ø³ Ú©Ù… ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”' : 'This bill will be voided, stock restored and the udhaar balance reduced.'
+      : LANG === 'ur' ? 'ÛŒÛ ÙˆØµÙˆÙ„ÛŒ Ú©Ø§Ù„Ø¹Ø¯Ù… ÛÙˆ Ú¯ÛŒ Ø§ÙˆØ± Ø±Ù‚Ù… Ø§ÙØ¯Ú¾Ø§Ø± Ø¨ÛŒÙ„Ù†Ø³ Ù…ÛŒÚº Ø¯ÙˆØ¨Ø§Ø±Û Ø´Ø§Ù…Ù„ ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯ÛŒÛ”' : 'This payment will be cancelled and the amount added back to the udhaar balance.';
+    if (!await askConfirm(`${verb}?`, `${detail}\n\n${LANG === 'ur' ? 'ÛŒÛ ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û”' : 'This cannot be undone.'}`)) return;
     setBusy(true);
     setMessage('');
     try {
@@ -4394,7 +4394,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
       } else {
         await client.post(`/api/payments/${entry.id}/reverse`, {});
       }
-      setMessage(LANG === 'ur' ? `${verb} مکمل۔ بیلنس دوبارہ حساب ہو گیا۔` : `${verb} done. Balance recalculated.`);
+      setMessage(LANG === 'ur' ? `${verb} Ù…Ú©Ù…Ù„Û” Ø¨ÛŒÙ„Ù†Ø³ Ø¯ÙˆØ¨Ø§Ø±Û Ø­Ø³Ø§Ø¨ ÛÙˆ Ú¯ÛŒØ§Û”` : `${verb} done. Balance recalculated.`);
       await loadLedger();
       // Reversing is rare; the lifetime totals can catch up in the background without holding the
       // screen after the balance and ledger already show the result.
@@ -4409,7 +4409,7 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
   const when = at => new Date(at).toLocaleString('en-PK', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   // History filters: a month, a date range and a time-of-day range, plus a one-tap clear. Dates and
   // times are compared in the shop's local time (the same values the rows show), so a payment listed
-  // as "5 May, 3:20 pm" is found by 2026-05-05 and 15:00–16:00 regardless of the stored UTC string.
+  // as "5 May, 3:20 pm" is found by 2026-05-05 and 15:00â€“16:00 regardless of the stored UTC string.
   const hasFilters = monthFilter !== 'all' || !!fromDate || !!toDate || !!fromTime || !!toTime;
   // A khata cleared in full starts a fresh book: by default only the entries after that moment are
   // shown, so no already-settled money reappears. Picking a month (or a date/time range) opens the
@@ -4460,10 +4460,10 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
             ? h('button', { className: 'wa-btn', disabled: busy, onClick: () => shareBillAsImage(withPrevBalance(ledgerEntryToBill(latestSale, customer)), settings, customer, setMessage) }, t('whatsappBill'))
             : null,
           customer.phone && Number(balance) > 0
-            ? h('button', { className: 'secondary', disabled: busy, onClick: () => shareKhataStatement(customer, currentBook, balance, settings, setMessage) }, LANG === 'ur' ? 'مکمل کھاتہ' : 'Full statement')
+            ? h('button', { className: 'secondary', disabled: busy, onClick: () => shareKhataStatement(customer, currentBook, balance, settings, setMessage) }, LANG === 'ur' ? 'Ù…Ú©Ù…Ù„ Ú©Ú¾Ø§ØªÛ' : 'Full statement')
             : null,
           Number(balance) > 0
-            ? h('button', { className: 'secondary', disabled: busy, onClick: () => printKhataStatement(customer, currentBook, balance, settings, setMessage) }, LANG === 'ur' ? 'کھاتہ پرنٹ' : 'Print khata')
+            ? h('button', { className: 'secondary', disabled: busy, onClick: () => printKhataStatement(customer, currentBook, balance, settings, setMessage) }, LANG === 'ur' ? 'Ú©Ú¾Ø§ØªÛ Ù¾Ø±Ù†Ù¹' : 'Print khata')
             : null,
           Number(balance) > 0 && monthKeys(history.length > 0 ? history : currentBook || []).length > 0
             ? h('div', { className: 'print-month-row' },
@@ -4471,10 +4471,10 @@ function KhataModal({ customer, client, settings, user, onClose, refresh, initia
                 value: printMonth,
                 onChange: e => setPrintMonth(e.target.value),
                 className: 'print-month-select'
-              }, h('option', { value: '', disabled: true }, LANG === 'ur' ? 'ماہ منتخب کریں' : 'Select month'),
+              }, h('option', { value: '', disabled: true }, LANG === 'ur' ? 'Ù…Ø§Û Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº' : 'Select month'),
                 monthKeys(history.length > 0 ? history : currentBook || []).map(monthKey => h('option', { key: monthKey, value: monthKey },
                   new Date(monthKey + '-01').toLocaleDateString('en-PK', { month: 'long', year: 'numeric' })))),
-              h('button', { className: 'secondary', disabled: busy || !printMonth, onClick: () => printMonthStatement(printMonth) }, LANG === 'ur' ? 'ماہ پرنٹ کریں' : 'Print month'))
+              h('button', { className: 'secondary', disabled: busy || !printMonth, onClick: () => printMonthStatement(printMonth) }, LANG === 'ur' ? 'Ù…Ø§Û Ù¾Ø±Ù†Ù¹ Ú©Ø±ÛŒÚº' : 'Print month'))
             : null,
           h('span', { className: `badge ${Number(balance) > 0 ? 'warning' : 'success'}` }, Number(balance) > 0 ? `${t('udharBadge')} ${money(balance)}` : t('clearBadge')))),
       h('div', { className: 'profile-details' },
@@ -4602,7 +4602,7 @@ function QuickAddCustomerModal({ name: initialName, client, onSaved, onClose }) 
     if (event) event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setMessage(LANG === 'ur' ? 'پہلے نام لکھیں۔' : 'Enter the customer name first.');
+      setMessage(LANG === 'ur' ? 'Ù¾ÛÙ„Û’ Ù†Ø§Ù… Ù„Ú©Ú¾ÛŒÚºÛ”' : 'Enter the customer name first.');
       return;
     }
     setBusy(true);
@@ -4683,7 +4683,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
       .map(p => `${p.name}${productQtyLabel(p)}`.trim())
       .filter(Boolean);
     const list = added.length ? added.join(', ') : t('productLabel');
-    return LANG === 'ur' ? `${list} — ${money(amount)}` : `${list} - ${money(amount)}`;
+    return LANG === 'ur' ? `${list} â€” ${money(amount)}` : `${list} - ${money(amount)}`;
   };
   // The product list is kept separate from the udhar total. Adding a priced product is not a silent
   // edit of a stored number, it is a dated entry in the khata, so the total on the form stays exactly
@@ -4810,7 +4810,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
     if (event) event.preventDefault();
     setMessage('');
     if (!(Number(extraUdhar.amount) > 0)) {
-      setMessage(LANG === 'ur' ? 'پہلے رقم درج کریں۔' : 'Enter the udhar amount first.');
+      setMessage(LANG === 'ur' ? 'Ù¾ÛÙ„Û’ Ø±Ù‚Ù… Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚºÛ”' : 'Enter the udhar amount first.');
       return;
     }
     setBusy(true);
@@ -4836,7 +4836,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
       // manual udhar the cashier just added.
       setForm(old => ({ ...old, udhaarTotal: round3((Number(old.udhaarTotal) || 0) + Number(result.entry.amount)) }));
       setMessage(LANG === 'ur'
-        ? `${money(result.entry.amount)} نیا اُدھار درج ہو گیا۔ کل بیلنس: ${money(result.balance)}۔`
+        ? `${money(result.entry.amount)} Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ ÛÙˆ Ú¯ÛŒØ§Û” Ú©Ù„ Ø¨ÛŒÙ„Ù†Ø³: ${money(result.balance)}Û”`
         : `New udhar of ${money(result.entry.amount)} recorded. New balance: ${money(result.balance)}.`);
       refresh();
     } catch (err) {
@@ -4923,9 +4923,9 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
       const addedUdhar = round3((entry ? Number(entry.amount) || 0 : 0) + (moneyEntry ? Number(moneyEntry.amount) || 0 : 0));
       setMessage(addedUdhar > 0
         ? (LANG === 'ur'
-          ? `محفوظ ہو گیا۔ ${money(addedUdhar)} کا نیا اُدھار درج ہو گیا۔`
+          ? `Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û” ${money(addedUdhar)} Ú©Ø§ Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ ÛÙˆ Ú¯ÛŒØ§Û”`
           : `Saved. ${money(addedUdhar)} recorded as new udhar.`)
-        : (LANG === 'ur' ? 'محفوظ ہو گیا۔' : 'Saved.'));
+        : (LANG === 'ur' ? 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”' : 'Saved.'));
       await refresh();
       onClose();
     } catch (err) {
@@ -4936,7 +4936,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
         queueAction('customer', { customerId: customer.id, ...payload });
         if (moneyPayload) queueAction('udhar', { customerId: customer.id, ...moneyPayload });
         setMessage(LANG === 'ur'
-          ? 'محفوظ ہو گیا۔ یہ تبدیلی انترنت آنے پر خودکار طور پر سنک ہو گئی۔'
+          ? 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û” ÛŒÛ ØªØ¨Ø¯ÛŒÙ„ÛŒ Ø§Ù†ØªØ±Ù†Øª Ø¢Ù†Û’ Ù¾Ø± Ø®ÙˆØ¯Ú©Ø§Ø± Ø·ÙˆØ± Ù¾Ø± Ø³Ù†Ú© ÛÙˆ Ú¯Ø¦ÛŒÛ”'
           : 'Saved on this device. It will sync automatically when the internet returns.');
         setTimeout(onClose, 1200);
       } else {
@@ -4966,13 +4966,13 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
             Number(prod.price) > 0
               ? h('span', { className: 'chip-amount' }, `${moneyRate(rowRate * (Number(prod.qty) || 0))}`)
               : null),
-          h('button', { type: 'button', className: 'chip-remove', title: t('clearProduct'), onClick: () => removeProduct(index) }, '×'));
+          h('button', { type: 'button', className: 'chip-remove', title: t('clearProduct'), onClick: () => removeProduct(index) }, 'Ã—'));
       })),
       // Spells out what saving is about to do, so a product that no longer nudges the total on the
       // form does not look like it was ignored.
       Number(pendingProductValue) > 0
         ? h('p', { className: 'hint chip-total' }, LANG === 'ur'
-          ? `نیا اُدھار درج ہو گا: ${moneyRate(pendingProductValue)}`
+          ? `Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ ÛÙˆ Ú¯Ø§: ${moneyRate(pendingProductValue)}`
           : `Will be added to udhar on save: ${moneyRate(pendingProductValue)}`)
         : Number(productsTotal) > 0
           ? h('p', { className: 'hint chip-total' }, `${t('productLabel')}: ${moneyRate(productsTotal)}`)
@@ -4994,7 +4994,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
       },
         h('span', { className: 'product-match-name' },
           h('strong', null, prod.name),
-          h('small', null, [prod.category, prod.sku].filter(Boolean).join(' · ') || t('productLabel'))),
+          h('small', null, [prod.category, prod.sku].filter(Boolean).join(' Â· ') || t('productLabel'))),
         h('span', { className: 'product-match-right' },
           // The rate is shown before picking so the cashier can choose the right product and see what it
           // will add to the udhar; the picked chip then keeps showing the running amount.
@@ -5050,7 +5050,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
           h('input', { type: 'time', value: extraUdharTime, onChange: e => setExtraUdharTime(e.target.value), title: t('udharTimeTitle') }),
           h('button', { type: 'button', className: 'primary', disabled: busy || !(Number(extraUdhar.amount) > 0), onClick: addExtraUdhar }, t('saveUdharBtn'))),
         canEditUdhar && Number(extraUdhar.amount) > 0 && h('p', { className: 'hint' }, LANG === 'ur'
-          ? `یہ ${money(Number(extraUdhar.amount))} بھی Save دبانے پر اُدھار میں شامل ہو جائے گا۔`
+          ? `ÛŒÛ ${money(Number(extraUdhar.amount))} Ø¨Ú¾ÛŒ Save Ø¯Ø¨Ø§Ù†Û’ Ù¾Ø± Ø§ÙØ¯Ú¾Ø§Ø± Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”`
           : `This ${money(Number(extraUdhar.amount))} will also be added to udhar when you press Save.`),
         canEditUdhar && h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('hTotalCredit')), h('input', { type: 'number', min: '0', value: form.udhaarTotal, onChange: e => setForm({ ...form, udhaarTotal: e.target.value }) })),
@@ -5060,7 +5060,7 @@ function CustomerEditModal({ customer, client, refresh, canEditUdhar, onClose, p
           h('div', null, h('label', null, t('hPaymentDate')), h('input', { type: 'date', value: form.paymentDate, onChange: e => setForm({ ...form, paymentDate: e.target.value }) })),
           h('div', null, h('label', null, t('hPaymentTime')), h('input', { type: 'time', value: form.paymentTime, onChange: e => setForm({ ...form, paymentTime: e.target.value }) }))),
         canEditUdhar && h('p', { className: 'hint' }, LANG === 'ur'
-          ? 'نوٹ: نیا اُدھار اوپر "نیا اُدھار درج کریں" سے درج کریں، یا رقم بھر کر سیدھا Save دبا دیں - ہر اُدھار الگ اندراج کے طور پر محفوظ ہوتا ہے۔ ادائیگی کھاتہ سے درج کریں۔'
+          ? 'Ù†ÙˆÙ¹: Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø§ÙˆÙ¾Ø± "Ù†ÛŒØ§ Ø§ÙØ¯Ú¾Ø§Ø± Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚº" Ø³Û’ Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚºØŒ ÛŒØ§ Ø±Ù‚Ù… Ø¨Ú¾Ø± Ú©Ø± Ø³ÛŒØ¯Ú¾Ø§ Save Ø¯Ø¨Ø§ Ø¯ÛŒÚº - ÛØ± Ø§ÙØ¯Ú¾Ø§Ø± Ø§Ù„Ú¯ Ø§Ù†Ø¯Ø±Ø§Ø¬ Ú©Û’ Ø·ÙˆØ± Ù¾Ø± Ù…Ø­ÙÙˆØ¸ ÛÙˆØªØ§ ÛÛ’Û” Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒ Ú©Ú¾Ø§ØªÛ Ø³Û’ Ø¯Ø±Ø¬ Ú©Ø±ÛŒÚºÛ”'
           : 'Add udhar with "Add New Udhaar" above, or just fill the amount and press Save - every entry is stored separately in the ledger. Record payments from the Khata.'),
         h('div', { className: 'form-actions' },
           h('button', { className: 'primary', disabled: busy }, t('saveLabel')),
@@ -5152,7 +5152,7 @@ function ProductEditModal({ product, client, refresh, onClose }) {
         active: form.active,
         status: form.active ? 'active' : 'inactive'
       });
-      setMessage(LANG === 'ur' ? 'محفوظ ہو گیا۔' : 'Saved.');
+      setMessage(LANG === 'ur' ? 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”' : 'Saved.');
       refresh();
       onClose();
     } catch (err) {
@@ -5176,11 +5176,11 @@ function ProductEditModal({ product, client, refresh, onClose }) {
           h('div', null, h('label', null, 'Barcode'), h('input', { value: form.barcode, onChange: e => setForm({ ...form, barcode: e.target.value }) })),
           h('div', null, h('label', null, t('hCost')), h('input', { type: 'number', min: '0', value: form.cost, onChange: e => setForm({ ...form, cost: e.target.value }) })),
           h('div', null, h('label', null, t('hPrice')), h('input', { type: 'number', min: '0', value: form.price, onChange: e => setForm({ ...form, price: e.target.value }) }))),
-        h('div', { className: 'section-label' }, LANG === 'ur' ? 'اسٹاک اور یونٹ' : 'Stock and Unit'),
+        h('div', { className: 'section-label' }, LANG === 'ur' ? 'Ø§Ø³Ù¹Ø§Ú© Ø§ÙˆØ± ÛŒÙˆÙ†Ù¹' : 'Stock and Unit'),
         h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('hStock')), h('input', { type: 'number', step: 'any', min: '0', value: form.stock, onChange: e => setForm({ ...form, stock: e.target.value }) })),
           h('div', null, h('label', null, t('phLowAlertAt')), h('input', { type: 'number', min: '0', value: form.reorderLevel, onChange: e => setForm({ ...form, reorderLevel: e.target.value }) })),
-          h('div', null, h('label', null, `${t('hStock')} ${LANG === 'ur' ? 'اکائی' : 'Unit'}`), h('select', { value: form.unit, onChange: e => setForm({ ...form, unit: e.target.value }) }, UNITS.map(unit => h('option', { key: unit.value, value: unit.value }, unit.urdu))))),
+          h('div', null, h('label', null, `${t('hStock')} ${LANG === 'ur' ? 'Ø§Ú©Ø§Ø¦ÛŒ' : 'Unit'}`), h('select', { value: form.unit, onChange: e => setForm({ ...form, unit: e.target.value }) }, UNITS.map(unit => h('option', { key: unit.value, value: unit.value }, unit.urdu))))),
         h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('locationLabel')), h('input', { value: form.location, onChange: e => setForm({ ...form, location: e.target.value }), placeholder: t('whLocation') }))),
         h('div', { className: 'section-label' }, t('packSpec')),
@@ -5238,7 +5238,7 @@ function WarehouseEditModal({ item, client, refresh, onClose }) {
         active: form.active,
         status: form.active ? 'active' : 'inactive'
       });
-      setMessage(LANG === 'ur' ? 'محفوظ ہو گیا۔' : 'Saved.');
+      setMessage(LANG === 'ur' ? 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”' : 'Saved.');
       await refresh();
       onClose();
     } catch (err) {
@@ -5262,11 +5262,11 @@ function WarehouseEditModal({ item, client, refresh, onClose }) {
           h('div', null, h('label', null, 'Barcode'), h('input', { value: form.barcode, onChange: e => setForm({ ...form, barcode: e.target.value }) })),
           h('div', null, h('label', null, t('whLocation')), h('input', { value: form.location, onChange: e => setForm({ ...form, location: e.target.value }) })),
           h('div', null, h('label', null, t('whSupplier')), h('input', { value: form.supplier, onChange: e => setForm({ ...form, supplier: e.target.value }) }))),
-        h('div', { className: 'section-label' }, LANG === 'ur' ? 'اسٹاک اور یونٹ' : 'Stock and Unit'),
+        h('div', { className: 'section-label' }, LANG === 'ur' ? 'Ø§Ø³Ù¹Ø§Ú© Ø§ÙˆØ± ÛŒÙˆÙ†Ù¹' : 'Stock and Unit'),
         h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('hStock')), h('input', { type: 'number', step: 'any', min: '0', value: form.stock, onChange: e => setForm({ ...form, stock: e.target.value }) })),
           h('div', null, h('label', null, t('phLowAlertAt')), h('input', { type: 'number', min: '0', value: form.reorderLevel, onChange: e => setForm({ ...form, reorderLevel: e.target.value }) })),
-          h('div', null, h('label', null, `${t('hStock')} ${LANG === 'ur' ? 'اکائی' : 'Unit'}`), h('select', { value: form.unit, onChange: e => setForm({ ...form, unit: e.target.value }) }, UNITS.map(unit => h('option', { key: unit.value, value: unit.value }, unit.urdu))))),
+          h('div', null, h('label', null, `${t('hStock')} ${LANG === 'ur' ? 'Ø§Ú©Ø§Ø¦ÛŒ' : 'Unit'}`), h('select', { value: form.unit, onChange: e => setForm({ ...form, unit: e.target.value }) }, UNITS.map(unit => h('option', { key: unit.value, value: unit.value }, unit.urdu))))),
         h('div', { className: 'section-label' }, t('packSpec')),
         h('div', { className: 'edit-form-row' },
           h('div', null, h('label', null, t('kgPerBoreeLabel')), h('input', { type: 'number', min: '0', step: 'any', value: form.kgPerBoree, onChange: e => setForm({ ...form, kgPerBoree: e.target.value }), placeholder: t('kgPerBoreePh') })),
@@ -5304,7 +5304,7 @@ function SupplierEditModal({ supplier, client, refresh, onClose }) {
         active: form.active,
         status: form.active ? 'active' : 'inactive'
       });
-      setMessage(LANG === 'ur' ? 'محفوظ ہو گیا۔' : 'Saved.');
+      setMessage(LANG === 'ur' ? 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯ÛŒØ§Û”' : 'Saved.');
       refresh();
       onClose();
     } catch (err) {
@@ -5366,21 +5366,21 @@ function ReturnsPage({ data, client, refresh }) {
       .filter(item => Number(quantities[item.productId || item.name]) > 0)
       .map(item => ({ productId: item.productId, name: item.name, qty: Number(quantities[item.productId || item.name]) }));
     const label = complete
-      ? (LANG === 'ur' ? `پورا بل ${lookup.sale.invoiceNo} واپس کریں؟` : `Return the COMPLETE bill ${lookup.sale.invoiceNo}?`)
-      : (LANG === 'ur' ? 'واپسی کی تصدیق کریں؟' : 'Confirm return?');
+      ? (LANG === 'ur' ? `Ù¾ÙˆØ±Ø§ Ø¨Ù„ ${lookup.sale.invoiceNo} ÙˆØ§Ù¾Ø³ Ú©Ø±ÛŒÚºØŸ` : `Return the COMPLETE bill ${lookup.sale.invoiceNo}?`)
+      : (LANG === 'ur' ? 'ÙˆØ§Ù¾Ø³ÛŒ Ú©ÛŒ ØªØµØ¯ÛŒÙ‚ Ú©Ø±ÛŒÚºØŸ' : 'Confirm return?');
     const detail = complete
-      ? (LANG === 'ur' ? 'تمام باقی مقدار دوبارہ اسٹاک میں شامل ہوگی اور بل مکمل واپس شدہ لگ جائے گا۔' : 'All remaining quantities will go back to stock and the invoice will be marked fully returned.')
-      : `${LANG === 'ur' ? 'اشیاء' : 'Products'}: ${items.map(item => `${item.name} x${item.qty}`).join(', ') || (LANG === 'ur' ? 'کوئی منتخب نہیں' : 'None selected')}\n${LANG === 'ur' ? 'واپس آیا مال اسٹاک میں شامل ہوگا۔' : 'Returned stock goes back to inventory.'}`;
-    if (!await askConfirm(label, `${detail}\n\n${LANG === 'ur' ? 'یہ واپس نہیں ہو سکتا۔' : 'This cannot be undone.'}`)) return;
-    if (!complete && !items.length) { setMessage(LANG === 'ur' ? 'کم از کم ایک پروڈکٹ کی مقدار منتخب کریں۔' : 'Select at least one product quantity to return.'); return; }
+      ? (LANG === 'ur' ? 'ØªÙ…Ø§Ù… Ø¨Ø§Ù‚ÛŒ Ù…Ù‚Ø¯Ø§Ø± Ø¯ÙˆØ¨Ø§Ø±Û Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚ¯ÛŒ Ø§ÙˆØ± Ø¨Ù„ Ù…Ú©Ù…Ù„ ÙˆØ§Ù¾Ø³ Ø´Ø¯Û Ù„Ú¯ Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”' : 'All remaining quantities will go back to stock and the invoice will be marked fully returned.')
+      : `${LANG === 'ur' ? 'Ø§Ø´ÛŒØ§Ø¡' : 'Products'}: ${items.map(item => `${item.name} x${item.qty}`).join(', ') || (LANG === 'ur' ? 'Ú©ÙˆØ¦ÛŒ Ù…Ù†ØªØ®Ø¨ Ù†ÛÛŒÚº' : 'None selected')}\n${LANG === 'ur' ? 'ÙˆØ§Ù¾Ø³ Ø¢ÛŒØ§ Ù…Ø§Ù„ Ø§Ø³Ù¹Ø§Ú© Ù…ÛŒÚº Ø´Ø§Ù…Ù„ ÛÙˆÚ¯Ø§Û”' : 'Returned stock goes back to inventory.'}`;
+    if (!await askConfirm(label, `${detail}\n\n${LANG === 'ur' ? 'ÛŒÛ ÙˆØ§Ù¾Ø³ Ù†ÛÛŒÚº ÛÙˆ Ø³Ú©ØªØ§Û”' : 'This cannot be undone.'}`)) return;
+    if (!complete && !items.length) { setMessage(LANG === 'ur' ? 'Ú©Ù… Ø§Ø² Ú©Ù… Ø§ÛŒÚ© Ù¾Ø±ÙˆÚˆÚ©Ù¹ Ú©ÛŒ Ù…Ù‚Ø¯Ø§Ø± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”' : 'Select at least one product quantity to return.'); return; }
     setBusy(true);
     setMessage('');
     try {
       const record = await client.post('/api/returns', { saleId: lookup.sale.id, items: complete ? undefined : items, complete, reason });
       setMessage(LANG === 'ur'
-        ? `${record.invoiceNo} کی واپس محفوظ۔ رقم روپے ${record.total.toLocaleString('en-PK')}`
-          + (record.udharAdjustment > 0 ? ` (اُدھار کم ہو کر روپے ${record.udharAdjustment.toLocaleString('en-PK')}` : '')
-          + (record.cashRefund > 0 ? `، نقد واپسی روپے ${record.cashRefund.toLocaleString('en-PK')})` : record.udharAdjustment > 0 ? ')' : '') + '. اسٹاک اپڈیٹ ہو گیا۔'
+        ? `${record.invoiceNo} Ú©ÛŒ ÙˆØ§Ù¾Ø³ Ù…Ø­ÙÙˆØ¸Û” Ø±Ù‚Ù… Ø±ÙˆÙ¾Û’ ${record.total.toLocaleString('en-PK')}`
+          + (record.udharAdjustment > 0 ? ` (Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ù… ÛÙˆ Ú©Ø± Ø±ÙˆÙ¾Û’ ${record.udharAdjustment.toLocaleString('en-PK')}` : '')
+          + (record.cashRefund > 0 ? `ØŒ Ù†Ù‚Ø¯ ÙˆØ§Ù¾Ø³ÛŒ Ø±ÙˆÙ¾Û’ ${record.cashRefund.toLocaleString('en-PK')})` : record.udharAdjustment > 0 ? ')' : '') + '. Ø§Ø³Ù¹Ø§Ú© Ø§Ù¾ÚˆÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”'
         : `Return saved for ${record.invoiceNo}. Refund Rs ${record.total.toLocaleString('en-PK')}` +
           (record.udharAdjustment > 0 ? ` (Udhar reduced by Rs ${record.udharAdjustment.toLocaleString('en-PK')}` : '') +
           (record.cashRefund > 0 ? `, cash refund Rs ${record.cashRefund.toLocaleString('en-PK')})` : record.udharAdjustment > 0 ? ')' : '') + '. Stock updated.');
@@ -5436,7 +5436,7 @@ function ReturnsPage({ data, client, refresh }) {
         h('div', null,
           h('h2', null, `${t('invoiceWord')} ${sale.invoiceNo}`),
           h('p', null, `${new Date(sale.createdAt).toLocaleString()} - ${t('cashierLabel')} ${sale.createdByName || '-'}`),
-          h('p', null, `${t('customerLabel')} ${lookup.customer ? `${lookup.customer.name} (${lookup.customer.phone || (LANG === 'ur' ? 'فون نہیں' : 'no phone')})` : t('walkIn')} - ${t('paymentLabel')} ${sale.paymentType}`),
+          h('p', null, `${t('customerLabel')} ${lookup.customer ? `${lookup.customer.name} (${lookup.customer.phone || (LANG === 'ur' ? 'ÙÙˆÙ† Ù†ÛÛŒÚº' : 'no phone')})` : t('walkIn')} - ${t('paymentLabel')} ${sale.paymentType}`),
           h('p', null, `${t('thTotal')} ${money(sale.total)} - ${t('paidLabel')} ${money(sale.paidAmount)}${sale.dueAmount > 0 ? ` - ${t('udharDueLabel')} ${money(sale.dueAmount)}` : ''}${sale.returnStatus !== 'none' ? ` - ${t('returnStatusLabel')} ${sale.returnStatus}` : ''}`))),
       h('div', { className: 'table-wrap' }, h('table', null,
         h('thead', null, h('tr', null, [t('hProduct'), t('hPurchased'), t('hAlreadyReturned'), t('hCanStillReturn'), t('hReturnNow')].map((label, index) => h('th', { key: index }, label)))),
@@ -5450,7 +5450,7 @@ function ReturnsPage({ data, client, refresh }) {
             : h(Badge, { tone: 'neutral' }, t('fullyReturned')))))))),
       h('div', { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', marginTop: '12px' } },
         h('input', { placeholder: t('reasonOptional'), value: reason, onChange: e => setReason(e.target.value), style: { maxWidth: '260px' } }),
-        h('button', { className: 'secondary', disabled: busy, onClick: () => printBillImage(lookupResultToBill(lookup), data.settings, lookup.customer, setMessage) }, LANG === 'ur' ? 'بل دیکھیں' : 'View bill'),
+        h('button', { className: 'secondary', disabled: busy, onClick: () => printBillImage(lookupResultToBill(lookup), data.settings, lookup.customer, setMessage) }, LANG === 'ur' ? 'Ø¨Ù„ Ø¯ÛŒÚ©Ú¾ÛŒÚº' : 'View bill'),
         h('button', { className: 'secondary', disabled: busy, onClick: () => submitReturn(false) }, t('returnSelected')),
         h('button', { className: 'danger-btn', disabled: busy || lookup.items.every(item => item.eligibleQty <= 0), onClick: () => submitReturn(true) }, t('returnComplete')),
         canVoid && h('button', { className: 'danger-btn', disabled: busy, onClick: voidBill }, t('voidBill')))),
@@ -5479,27 +5479,27 @@ function UsersAdmin({ client }) {
     try {
       await client.post('/api/users', form);
       setForm({ name: '', email: '', phone: '', role: 'Cashier', password: '' });
-      setMessage(LANG === 'ur' ? 'یوزر بن گیا۔' : 'User created.');
+      setMessage(LANG === 'ur' ? 'ÛŒÙˆØ²Ø± Ø¨Ù† Ú¯ÛŒØ§Û”' : 'User created.');
       await load();
     } catch (err) {
       setMessage(friendlyError(err));
     }
   }
   async function toggleActive(user) {
-    if (!await askConfirm(LANG === 'ur' ? `${user.name} کا اکاؤنٹ ${user.active ? 'بند' : 'چالو'} کریں؟` : `${user.active ? 'Deactivate' : 'Activate'} account?`, LANG === 'ur' ? `${user.name}` : `${user.name} (${user.email})`)) return;
+    if (!await askConfirm(LANG === 'ur' ? `${user.name} Ú©Ø§ Ø§Ú©Ø§Ø¤Ù†Ù¹ ${user.active ? 'Ø¨Ù†Ø¯' : 'Ú†Ø§Ù„Ùˆ'} Ú©Ø±ÛŒÚºØŸ` : `${user.active ? 'Deactivate' : 'Activate'} account?`, LANG === 'ur' ? `${user.name}` : `${user.name} (${user.email})`)) return;
     try { await client.put(`/api/users/${user.id}`, { active: !user.active }); await load(); }
     catch (err) { setMessage(friendlyError(err)); }
   }
   async function changeRole(user) {
-    const role = window.prompt(LANG === 'ur' ? `${user.name} کا نیا عہدہ (Admin, Manager یا Cashier):` : `New role for ${user.name} (Admin, Manager or Cashier):`, user.role);
+    const role = window.prompt(LANG === 'ur' ? `${user.name} Ú©Ø§ Ù†ÛŒØ§ Ø¹ÛØ¯Û (Admin, Manager ÛŒØ§ Cashier):` : `New role for ${user.name} (Admin, Manager or Cashier):`, user.role);
     if (!role || role === user.role) return;
     try { await client.put(`/api/users/${user.id}`, { role }); await load(); }
     catch (err) { setMessage(friendlyError(err)); }
   }
   async function resetPassword(user) {
-    const password = window.prompt(LANG === 'ur' ? `${user.name} کا نیا پاس ورڈ (کم از کم 8 حروف+اعداد):` : `New password for ${user.name} (min 8 chars, letters + numbers):`);
+    const password = window.prompt(LANG === 'ur' ? `${user.name} Ú©Ø§ Ù†ÛŒØ§ Ù¾Ø§Ø³ ÙˆØ±Úˆ (Ú©Ù… Ø§Ø² Ú©Ù… 8 Ø­Ø±ÙˆÙ+Ø§Ø¹Ø¯Ø§Ø¯):` : `New password for ${user.name} (min 8 chars, letters + numbers):`);
     if (!password) return;
-    try { await client.put(`/api/users/${user.id}`, { password }); setMessage(LANG === 'ur' ? `${user.name} کا پاس ورڈ بدل گیا۔` : `Password reset for ${user.name}.`); }
+    try { await client.put(`/api/users/${user.id}`, { password }); setMessage(LANG === 'ur' ? `${user.name} Ú©Ø§ Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø¨Ø¯Ù„ Ú¯ÛŒØ§Û”` : `Password reset for ${user.name}.`); }
     catch (err) { setMessage(friendlyError(err)); }
   }
   return h('div', { className: 'page' },
@@ -5560,22 +5560,22 @@ function Purchases({ data, client, refresh }) {
       await client.post('/api/suppliers', supp);
       setSupp({ name: '', phone: '', address: '' });
       refresh();
-      setSuppMessage(LANG === 'ur' ? 'سپلائر شامل ہو گیا۔' : 'Supplier added.');
+      setSuppMessage(LANG === 'ur' ? 'Ø³Ù¾Ù„Ø§Ø¦Ø± Ø´Ø§Ù…Ù„ ÛÙˆ Ú¯ÛŒØ§Û”' : 'Supplier added.');
     } catch (err) {
       setSuppMessage(friendlyError(err));
     }
   }
   async function confirmDeleteSupplier(row) {
     const ok = await askConfirm(LANG === 'ur'
-      ? `"${row.name}" سپلائر ڈیلیٹ کریں؟`
+      ? `"${row.name}" Ø³Ù¾Ù„Ø§Ø¦Ø± ÚˆÛŒÙ„ÛŒÙ¹ Ú©Ø±ÛŒÚºØŸ`
       : `Delete supplier "${row.name}"?`,
-      LANG === 'ur' ? 'اس کی خریداری کی تاریخ نہ ہونے پر حذف ہو گا۔' : 'Deletes only if it has no purchase history.');
+      LANG === 'ur' ? 'Ø§Ø³ Ú©ÛŒ Ø®Ø±ÛŒØ¯Ø§Ø±ÛŒ Ú©ÛŒ ØªØ§Ø±ÛŒØ® Ù†Û ÛÙˆÙ†Û’ Ù¾Ø± Ø­Ø°Ù ÛÙˆ Ú¯Ø§Û”' : 'Deletes only if it has no purchase history.');
     if (!ok) return;
     setSuppMessage('');
     try {
       await client.del(`/api/suppliers/${row.id}`);
       refresh();
-      setSuppMessage(LANG === 'ur' ? `"${row.name}" ڈیلیٹ ہو گیا۔` : `"${row.name}" deleted.`);
+      setSuppMessage(LANG === 'ur' ? `"${row.name}" ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆ Ú¯ÛŒØ§Û”` : `"${row.name}" deleted.`);
     } catch (err) {
       setSuppMessage(friendlyError(err));
     }
@@ -5619,8 +5619,8 @@ function Reports({ data, client, refresh }) {
   return h('div', { className: 'page' }, h('div', { className: 'page-title' }, h('div', null, h('p', { className: 'eyebrow' }, t('pnlEyebrow')), h('h1', null, t('nav_reports'))), h('button', { className: 'secondary', onClick: () => client.exportCsv('/api/reports/export.csv', 'sales-report.csv') }, 'Export CSV')),
     h('section', { className: 'metrics' }, ['day', 'month', 'year'].map(period => {
       const report = data.reports[period] || {};
-      const periodLabel = LANG === 'ur' ? { day: 'روزانہ', month: 'ماہانہ', year: 'سالانہ' }[period] : period;
-      return h(Metric, { key: period, title: `${periodLabel} ${t('netSalesToday').replace(/^آج کی /, '')}`, value: money(report.netSales), note: `${t('profitNote')} ${money(report.grossProfit)} - ${t('refundsNote')} ${money(report.refunds)}` });
+      const periodLabel = LANG === 'ur' ? { day: 'Ø±ÙˆØ²Ø§Ù†Û', month: 'Ù…Ø§ÛØ§Ù†Û', year: 'Ø³Ø§Ù„Ø§Ù†Û' }[period] : period;
+      return h(Metric, { key: period, title: `${periodLabel} ${t('netSalesToday').replace(/^Ø¢Ø¬ Ú©ÛŒ /, '')}`, value: money(report.netSales), note: `${t('profitNote')} ${money(report.grossProfit)} - ${t('refundsNote')} ${money(report.refunds)}` });
     })),
     h('article', { className: 'panel' }, h('h2', null, t('reportDefinitions')), h('p', { className: 'subtitle' }, t('reportDefinitionsNote'))));
 }
@@ -5655,18 +5655,18 @@ function Settings({ data, client }) {
   async function createBackup() {
     try {
       await client.post('/api/backups', {});
-      setMessage(LANG === 'ur' ? 'بیک اپ بن گیا۔' : 'Backup created. POS does not provide deletion.');
+      setMessage(LANG === 'ur' ? 'Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ù† Ú¯ÛŒØ§Û”' : 'Backup created. POS does not provide deletion.');
       await loadBackups();
     } catch (err) {
       setMessage(friendlyError(err));
     }
   }
   async function restoreBackup(file) {
-    const confirmed = await askConfirm(LANG === 'ur' ? `بیک اپ بحال کریں؟` : `Restore backup?`, LANG === 'ur' ? `بیک اپ ${file} بحال کریں؟ پہلے حفاظتی بیک اپ بن جائے گا۔` : `Restore backup ${file}? A safety backup will be created first.`);
+    const confirmed = await askConfirm(LANG === 'ur' ? `Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ø­Ø§Ù„ Ú©Ø±ÛŒÚºØŸ` : `Restore backup?`, LANG === 'ur' ? `Ø¨ÛŒÚ© Ø§Ù¾ ${file} Ø¨Ø­Ø§Ù„ Ú©Ø±ÛŒÚºØŸ Ù¾ÛÙ„Û’ Ø­ÙØ§Ø¸ØªÛŒ Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ù† Ø¬Ø§Ø¦Û’ Ú¯Ø§Û”` : `Restore backup ${file}? A safety backup will be created first.`);
     if (!confirmed) return;
     try {
       await client.post(`/api/backups/${encodeURIComponent(file)}/restore`, {});
-      setMessage(LANG === 'ur' ? 'بیک اپ بحال۔ ڈیٹا ریفریش ہو رہا ہے۔' : 'Backup restored. Refreshing POS data now.');
+      setMessage(LANG === 'ur' ? 'Ø¨ÛŒÚ© Ø§Ù¾ Ø¨Ø­Ø§Ù„Û” ÚˆÛŒÙ¹Ø§ Ø±ÛŒÙØ±ÛŒØ´ ÛÙˆ Ø±ÛØ§ ÛÛ’Û”' : 'Backup restored. Refreshing POS data now.');
       window.location.reload();
     } catch (err) {
       setMessage(friendlyError(err));
@@ -5678,7 +5678,7 @@ function Settings({ data, client }) {
     try {
       await client.post('/api/auth/password', passwordForm);
       setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
-      setMessage(LANG === 'ur' ? 'پاس ورڈ بدل گیا۔ اگلی بار نیا پاس ورڈ استعمال کریں۔' : 'Password changed. Use the new password next time you sign in.');
+      setMessage(LANG === 'ur' ? 'Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø¨Ø¯Ù„ Ú¯ÛŒØ§Û” Ø§Ú¯Ù„ÛŒ Ø¨Ø§Ø± Ù†ÛŒØ§ Ù¾Ø§Ø³ ÙˆØ±Úˆ Ø§Ø³ØªØ¹Ù…Ø§Ù„ Ú©Ø±ÛŒÚºÛ”' : 'Password changed. Use the new password next time you sign in.');
     } catch (err) {
       setMessage(friendlyError(err));
     }
@@ -5687,20 +5687,20 @@ function Settings({ data, client }) {
     const next = { ...printerCfg, [key]: value };
     setPrinterCfg(next);
     saveJson(printerConfigKey, next);
-    setMessage(LANG === 'ur' ? 'سیٹنگز محفوظ ہو گئیں۔' : 'Printer settings saved.');
+    setMessage(LANG === 'ur' ? 'Ø³ÛŒÙ¹Ù†Ú¯Ø² Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯Ø¦ÛŒÚºÛ”' : 'Printer settings saved.');
   }
   async function resetShop() {
-    if (!await askConfirm(LANG === 'ur' ? 'نیا آغاز؟' : 'START FRESH?',
+    if (!await askConfirm(LANG === 'ur' ? 'Ù†ÛŒØ§ Ø¢ØºØ§Ø²ØŸ' : 'START FRESH?',
       LANG === 'ur'
-      ? 'اس سے تمام سیلز، اُدھار کھاتہ، ادائیگیاں اور گاہک ریکارڈ مستقل ڈیلیٹ ہوں گے۔ جاری رکھیں؟'
+      ? 'Ø§Ø³ Ø³Û’ ØªÙ…Ø§Ù… Ø³ÛŒÙ„Ø²ØŒ Ø§ÙØ¯Ú¾Ø§Ø± Ú©Ú¾Ø§ØªÛØŒ Ø§Ø¯Ø§Ø¦ÛŒÚ¯ÛŒØ§Úº Ø§ÙˆØ± Ú¯Ø§ÛÚ© Ø±ÛŒÚ©Ø§Ø±Úˆ Ù…Ø³ØªÙ‚Ù„ ÚˆÛŒÙ„ÛŒÙ¹ ÛÙˆÚº Ú¯Û’Û” Ø¬Ø§Ø±ÛŒ Ø±Ú©Ú¾ÛŒÚºØŸ'
       : 'This permanently deletes ALL sales, udhar khata, payments and customer records. Continue?')) return;
-    const clearProducts = await askConfirm(LANG === 'ur' ? 'پروڈکٹس بھی؟' : 'Also delete products?',
+    const clearProducts = await askConfirm(LANG === 'ur' ? 'Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ Ø¨Ú¾ÛŒØŸ' : 'Also delete products?',
       LANG === 'ur'
-      ? 'OK = پروڈکٹس بھی ڈیلیٹ، Cancel = پروڈکٹس رہنے دیں'
+      ? 'OK = Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ Ø¨Ú¾ÛŒ ÚˆÛŒÙ„ÛŒÙ¹ØŒ Cancel = Ù¾Ø±ÙˆÚˆÚ©Ù¹Ø³ Ø±ÛÙ†Û’ Ø¯ÛŒÚº'
       : 'OK = delete all products too, Cancel = keep products');
     try {
       const result = await client.post('/api/reset', { clearProducts });
-      setMessage(result.warning || (LANG === 'ur' ? 'ڈیٹا صاف۔ نیا آغاز تیار - ری لوڈ ہو رہا ہے...' : 'Shop data cleared. Fresh start ready - reloading...'));
+      setMessage(result.warning || (LANG === 'ur' ? 'ÚˆÛŒÙ¹Ø§ ØµØ§ÙÛ” Ù†ÛŒØ§ Ø¢ØºØ§Ø² ØªÛŒØ§Ø± - Ø±ÛŒ Ù„ÙˆÚˆ ÛÙˆ Ø±ÛØ§ ÛÛ’...' : 'Shop data cleared. Fresh start ready - reloading...'));
       setTimeout(() => window.location.reload(), 1500);
     } catch (err) {
       setMessage(friendlyError(err));
@@ -5729,7 +5729,7 @@ function Settings({ data, client }) {
               h('small', null, t('scanModeNote'))),
             h('div', { className: 'scan-info' },
               h(Badge, { tone: 'success' }, t('scanModeAlways')),
-              h('small', null, 'F3 = ' + (LANG === 'ur' ? 'اسکینر فوکس' : 'Focus scanner input'), ' | F2 = ' + (LANG === 'ur' ? 'چارج' : 'Charge'), ' | F4 = ' + (LANG === 'ur' ? 'پرنٹ' : 'Print')))))),
+              h('small', null, 'F3 = ' + (LANG === 'ur' ? 'Ø§Ø³Ú©ÛŒÙ†Ø± ÙÙˆÚ©Ø³' : 'Focus scanner input'), ' | F2 = ' + (LANG === 'ur' ? 'Ú†Ø§Ø±Ø¬' : 'Charge'), ' | F4 = ' + (LANG === 'ur' ? 'Ù¾Ø±Ù†Ù¹' : 'Print')))))),
       h('article', { className: 'panel' },
         h('h2', null, t('changePasswordHeading')),
         h('form', { className: 'password-form', onSubmit: changePassword },
@@ -5894,7 +5894,7 @@ function App() {
       const done = await flushActionQueue(client);
       if (stopped) return;
       if (done.synced > 0) {
-        setSyncNotice(LANG === 'ur' ? `${done.synced} آف لائن اندراج سنک ہو گیا۔` : `${done.synced} offline entr${done.synced === 1 ? 'y' : 'ies'} synced.`);
+        setSyncNotice(LANG === 'ur' ? `${done.synced} Ø¢Ù Ù„Ø§Ø¦Ù† Ø§Ù†Ø¯Ø±Ø§Ø¬ Ø³Ù†Ú© ÛÙˆ Ú¯ÛŒØ§Û”` : `${done.synced} offline entr${done.synced === 1 ? 'y' : 'ies'} synced.`);
         refresh();
       }
       if (done.errors.length) setSyncNotice(friendlyErrorQueued(0, done.errors));
@@ -5916,9 +5916,9 @@ function App() {
   const activePage = visiblePages.some(([id]) => id === page) ? page : (visiblePages[0] || ['dashboard'])[0];
   return h('main', { className: 'app-shell', dir: LANG === 'ur' ? 'rtl' : 'ltr' },
     h('aside', { className: 'sidebar' + (navOpen ? ' open' : '') }, h('div', { className: 'brand' }, h('img', { className: 'brand-logo', src: 'logo.png?v=27', alt: '' }), h('div', null, h('strong', null, 'Faislabadi'), h('small', null, 'GENERAL STORE'))), h('nav', null, visiblePages.map(([id]) => h('button', { key: id, className: activePage === id ? 'nav-item active' : 'nav-item', onClick: () => { setPage(id); setNavOpen(false); } }, h('span', null, t('nav_' + id)))), h(LangToggle, { tick: bumpLang })), h('div', { className: 'sidebar-footer' }, h('div', { className: 'avatar' }, shownName.split(' ').map(part => part[0]).join('').slice(0, 2)), h('div', null, h('strong', null, shownName), h('small', null, role)), h('button', { className: 'more', onClick: () => { try { client.post('/api/auth/logout', {}).catch(() => {}); } catch (_) {} localStorage.removeItem(stateKey); setSession(null); } }, t('logout')))),
-    h('section', { className: 'main-area' }, h('header', { className: 'topbar' }, activePage === 'pos' && h('button', { className: 'menu-btn', 'aria-label': LANG === 'ur' ? 'مینو کھولیں' : 'Open menu', onClick: () => setNavOpen(!navOpen) }, h('span', { className: 'menu-btn-icon' }, '☰')), h('div', { className: 'crumb' }, 'Faislabadi General Store / ', h('strong', null, t('nav_' + activePage))), h('div', { className: 'top-actions' },
+    h('section', { className: 'main-area' }, h('header', { className: 'topbar' }, activePage === 'pos' && h('button', { className: 'menu-btn', 'aria-label': LANG === 'ur' ? 'Ù…ÛŒÙ†Ùˆ Ú©Ú¾ÙˆÙ„ÛŒÚº' : 'Open menu', onClick: () => setNavOpen(!navOpen) }, h('span', { className: 'menu-btn-icon' }, 'â˜°')), h('div', { className: 'crumb' }, 'Faislabadi General Store / ', h('strong', null, t('nav_' + activePage))), h('div', { className: 'top-actions' },
       cloudSync && cloudSync.enabled && h('span', { className: cloudSync.lastError ? 'sync-status offline' : 'sync-status', title: cloudSync.lastSuccessAt ? `${t('cloudSyncedAt')} ${new Date(cloudSync.lastSuccessAt).toLocaleTimeString()}` : t('waitingFirstSync') }, cloudSync.lastError ? t('cloudPending') : (cloudSync.lastSuccessAt ? t('cloudSynced') : t('cloudConnecting'))),
-      h('span', { className: online ? 'sync-status' : 'sync-status offline' }, online ? t('online') : t('offline')), pendingActions > 0 && h('span', { className: 'sync-status offline', title: LANG === 'ur' ? 'انترنت آنے پر یہ خودکار طور پر سنک ہوں گے' : 'These will sync automatically when the internet returns' }, LANG === 'ur' ? `${pendingActions} سنک باقی` : `${pendingActions} waiting to sync`), h('button', { className: 'secondary', onClick: refresh }, t('refresh')), h(LangToggle, { tick: bumpLang }))), dataWarning && h('div', { className: 'notice danger', style: { margin: '12px 20px 0' } }, dataWarning), syncNotice && h('div', { className: 'notice warning', style: { margin: '12px 20px 0' } }, syncNotice), storageNotice && h('div', { className: 'notice warning', style: { margin: '12px 20px 0' } }, storageNotice),     activePage === 'dashboard' ? h(Dashboard, { data, go: setPage, client, refresh }) : activePage === 'pos' ? h(POS, { client, data, refresh, applySale, applyCustomer, online, setOnline, go: setPage }) : activePage === 'users' ? h(UsersAdmin, { client }) : activePage === 'returns' ? h(ReturnsPage, { data, client, refresh }) : activePage === 'reports' ? h(Reports, { data, client }) : activePage === 'purchases' ? h(Purchases, { data, client, refresh }) : activePage === 'settings' ? h(Settings, { data, client }) : activePage === 'warehouse' ? h(WarehousePage, { data, client, refresh }) : h(DataPage, { page: activePage, data, client, refresh })));
+      h('span', { className: online ? 'sync-status' : 'sync-status offline' }, online ? t('online') : t('offline')), pendingActions > 0 && h('span', { className: 'sync-status offline', title: LANG === 'ur' ? 'Ø§Ù†ØªØ±Ù†Øª Ø¢Ù†Û’ Ù¾Ø± ÛŒÛ Ø®ÙˆØ¯Ú©Ø§Ø± Ø·ÙˆØ± Ù¾Ø± Ø³Ù†Ú© ÛÙˆÚº Ú¯Û’' : 'These will sync automatically when the internet returns' }, LANG === 'ur' ? `${pendingActions} Ø³Ù†Ú© Ø¨Ø§Ù‚ÛŒ` : `${pendingActions} waiting to sync`), h('button', { className: 'secondary', onClick: refresh }, t('refresh')), h(LangToggle, { tick: bumpLang }))), dataWarning && h('div', { className: 'notice danger', style: { margin: '12px 20px 0' } }, dataWarning), syncNotice && h('div', { className: 'notice warning', style: { margin: '12px 20px 0' } }, syncNotice), storageNotice && h('div', { className: 'notice warning', style: { margin: '12px 20px 0' } }, storageNotice),     activePage === 'dashboard' ? h(Dashboard, { data, go: setPage, client, refresh }) : activePage === 'pos' ? h(POS, { client, data, refresh, applySale, applyCustomer, online, setOnline, go: setPage }) : activePage === 'users' ? h(UsersAdmin, { client }) : activePage === 'returns' ? h(ReturnsPage, { data, client, refresh }) : activePage === 'reports' ? h(Reports, { data, client }) : activePage === 'purchases' ? h(Purchases, { data, client, refresh }) : activePage === 'settings' ? h(Settings, { data, client }) : activePage === 'warehouse' ? h(WarehousePage, { data, client, refresh }) : h(DataPage, { page: activePage, data, client, refresh })));
     navOpen && h('div', { className: 'menu-backdrop', onClick: () => setNavOpen(false) });
 }
 
