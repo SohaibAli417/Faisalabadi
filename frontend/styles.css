@@ -1862,7 +1862,7 @@ td {
   .customer-balance .pos-khata-btn { margin-inline-start: 0; width: 100%; }
 }
 
-/* PRINT — the receipt modal is portalled to document.body, so only it prints */
+/* PRINT ΓÇö the receipt modal is portalled to document.body, so only it prints */
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
