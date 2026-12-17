@@ -2790,7 +2790,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   function localBill(overrides) {
     return {
       preview: !overrides || !overrides.offlineDraft,
-      invoiceNo: 'FS-' + Date.now().toString().slice(-6),
+      invoiceNo: null,
       createdAt: new Date().toISOString(),
       createdBy: (data.user && (data.user.displayName || data.user.name)) || '',
       createdByName: (data.user && (data.user.displayName || data.user.name)) || '',
@@ -2871,7 +2871,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     // marked as still being issued and swapped for the real one the moment the server answers.
     setReceipt(localBill({ saving: true }));
     const shouldPrint = !!(printAfter || printerCfg.autoPrint);
-    if (shouldPrint) schedulePrint();
     try {
       const response = await client.post('/api/sales', payload);
       // The response carries the saved invoice plus the customer's recalculated row. The receipt and
@@ -2978,7 +2977,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
         }));
         return;
       }
-      if (waited >= 30) {
+      if (waited >= 40) {
         window.print();
         return;
       }
