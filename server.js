@@ -153,7 +153,7 @@ function seedData() {
       backupOnStartup: true
     },
     users: [
-      { id: 'usr_sohaib', name: 'Sohaib Ali', email: 'sohaib@faislabadi.pk', phone: '03074224449', role: 'Admin', active: true, passwordHash: hashPassword(adminPw) },
+      { id: 'usr_sohaib', name: 'Sohaib Ali', email: 'sohaib@faislabadi.pk', phone: '03716055841', role: 'Admin', active: true, passwordHash: hashPassword(adminPw) },
       { id: 'usr_akmal', name: 'Akmal', email: 'akmal@faislabadi.pk', phone: '03024503010', role: 'Manager', active: true, passwordHash: hashPassword(managerPw) }
     ],
     products: [

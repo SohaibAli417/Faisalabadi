@@ -861,7 +861,7 @@ td {
 .bill-row.low-stock .bill-product strong { color: var(--red); }
 /* Hover only. The row is already "selected" by being in the cart, so this must be a soft tint that
    disappears the moment the pointer leaves - never a selection-looking highlight. */
-.bill-product, .bill-qty, .bill-uom, .bill-rate, .bill-total, .bill-remove { border-radius: 8px; transition: background-color 0.12s ease; }
+.bill-product, .bill-qty, .bill-uom, .bill-rate, .bill-total, .bill-remove { border-radius: 8px; transition: background-color 0.12s ease; padding: 6px 4px; min-height: 42px; }
 .bill-row.hover .bill-product,
 .bill-row.hover .bill-qty,
 .bill-row.hover .bill-uom,
@@ -869,11 +869,11 @@ td {
 .bill-product {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   min-width: 0;
 }
-.bill-product strong { font-size: 14px; overflow-wrap: anywhere; }
-.bill-product small { font-size: 11px; color: var(--muted); }
+.bill-product strong { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.bill-product small { font-size: 11px; color: var(--muted); line-height: 1.3; }
 .low-badge {
   display: inline-block;
   align-self: flex-start;

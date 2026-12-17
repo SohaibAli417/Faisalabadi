@@ -1198,7 +1198,7 @@ function drawBillImage(sale, settings, customer, labels, options) {
   totals.push([t('grandTotalLabel'), money(grandTotal)]);
   if (handed > 0) totals.push([t('amountReceived'), money(handed)]);
   if (change > 0) totals.push([t('changeLabel'), money(change)]);
-  if (due > 0) totals.push([t('udharRemaining'), money(due)]);
+  totals.push([t('paidLabel'), money(accountPayment)]);
 
   // The customer's khata movement, spelled out as the shop reads it: what was already owed, what this
   // bill added (or, for a payment, what was received), and what is left to pay. A plain cash bill for
@@ -1478,7 +1478,6 @@ function drawBillImage(sale, settings, customer, labels, options) {
     if (showAccount) {
       if (baseBalance > 0) pair(printMode ? t('oldBalance') : t('remainingUdhar'), money(baseBalance), 17, '400', '#333');
       if (baseBalance === 0) pair(t('clearStatus'), t('clearBadge'), 17, '400', '#333');
-      if (accountPurchase > 0) pair(t('newUdharAmount'), '+ ' + money(accountPurchase), 17, '400', '#333');
       if (accountPayment > 0) pair(t('paymentReceived'), '- ' + money(accountPayment), 17, '400', '#333');
       y += stepOf(6);
       divider();
@@ -1516,7 +1515,7 @@ function drawBillImage(sale, settings, customer, labels, options) {
     y += stepOf(20);
     footerLine('Sohaib Ali', 16, '700', '#333');
     y += stepOf(20);
-    footerLine('Mobile No: 03074224449', 14, '400', '#777');
+    footerLine('Mobile No: 03716055841', 14, '400', '#777');
     y += pad;
     return y;
   };
@@ -1871,11 +1870,15 @@ function drawKhataStatementImage(customer, entries, balance, settings, options) 
       divider();
     }
 
-    pair(L.oldUdhar, money(oldUdhar), 18, '600', '#333');
     pair(L.newUdhar, money(newUdhar), 18, '600', '#267152');
+    pair(L.oldUdhar, money(oldUdhar), 18, '600', '#333');
+    y += stepOf(6);
+    divider();
     pair(L.totalUdhar, money(round3(oldUdhar + newUdhar)), 18, '700', '#111');
     pair(L.totalPaid, money(totalPaid), 18, '600', '#c0392b');
-    pair(L.total, money(remaining), 21, '700', '#111');
+    y += stepOf(6);
+    divider();
+    pair((ur ? '?? ????? ??????' : 'Overall Udhar Amount'), money(remaining), 21, '700', '#111');
     y += stepOf(6);
     divider();
 
@@ -1887,7 +1890,7 @@ function drawKhataStatementImage(customer, entries, balance, settings, options) 
     y += stepOf(20);
     centred('Sohaib Ali', 16, '700', '#333');
     y += stepOf(20);
-    centred('Mobile No: 03074224449', 14, '400', '#777');
+    centred('Mobile No: 03716055841', 14, '400', '#777');
     y += pad;
     return y;
   };
@@ -2257,10 +2260,10 @@ function saleBillText(sale, settings) {
   rows.push(waRow('*' + t('grandTotalLabel') + '*', '*' + money(total) + '*'));
   if (handed > 0) rows.push(waRow(t('amountReceived'), money(handed)));
   if (change > 0) rows.push(waRow(t('changeLabel'), money(change)));
-  if (due > 0) rows.push(waRow(t('udharRemaining'), money(due)));
   if (Number.isFinite(prevBalance) && prevBalance > 0) {
     rows.push(waRow(t('remainingUdhar'), money(prevBalance)));
-    rows.push(waRow('*' + t('newUdharAmount') + '*', '*' + money(due) + '*'));
+    rows.push(waRow(t('paidLabel'), money(paid)));
+    rows.push(waRule('-'));
     rows.push(waRow('*' + t('newBalance') + '*', '*' + money(prevBalance + due) + '*'));
   }
   if (sale.delivery && typeof sale.delivery === 'object') {
@@ -2275,7 +2278,7 @@ function saleBillText(sale, settings) {
   rows.push(waCenter('[' + methodLabel + ']'));
   rows.push(...waFooter(settings));
   rows.push(waCenter('Designed and Developed By'));
-  rows.push(waCenter('Sohaib Ali - 03074224449'));
+  rows.push(waCenter('Sohaib Ali - 03716055841'));
   return '```\n' + rows.join('\n') + '\n```';
 }
 // The written twin of the statement picture: the same udhar rows and the same total, so a phone that
@@ -2510,7 +2513,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   const paidNow = isCredit ? receivedNum : total;
   const dueAmount = Math.max(0, total - paidNow);
   const changeAmount = !isCredit ? Math.max(0, receivedNum - total) : 0;
-  const selectedCustomer = data.customers.find(item => item.id === customerId);
+  const selectedCustomer = (data.customers || []).find(item => item.id === customerId);
   const totalQty = cart.reduce((sum, item) => sum + Number(item.qty), 0);
   const totalPacks = cart.filter(item => ['pack', 'dozen', 'boree'].includes(item.unit)).reduce((sum, item) => sum + Number(item.qty), 0);
   const hasCharge = chargeActive;
@@ -2786,8 +2789,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   // receipt that Complete puts up are built here, so the two can never drift apart.
   function localBill(overrides) {
     return {
-      preview: true,
-      invoiceNo: null,
+      preview: !overrides || !overrides.offlineDraft,
+      invoiceNo: 'FS-' + Date.now().toString().slice(-6),
       createdAt: new Date().toISOString(),
       createdBy: (data.user && (data.user.displayName || data.user.name)) || '',
       createdByName: (data.user && (data.user.displayName || data.user.name)) || '',
@@ -2867,6 +2870,8 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
     // Every figure on the receipt is already known locally; only the invoice number is not, so it is
     // marked as still being issued and swapped for the real one the moment the server answers.
     setReceipt(localBill({ saving: true }));
+    const shouldPrint = !!(printAfter || printerCfg.autoPrint);
+    if (shouldPrint) schedulePrint();
     try {
       const response = await client.post('/api/sales', payload);
       // The response carries the saved invoice plus the customer's recalculated row. The receipt and
@@ -2893,9 +2898,6 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
           ? 'ان چیزوں کا stock درج نہیں تھا۔ Settings → Stock سے stock لگا لیں۔'
           : 'Stock was not set for some items. Please enter their stock in Settings -> Stock.')
         : t('saleCompleteMessage'));
-      // Print as soon as the receipt is on screen (next painted frame) instead of waiting on the
-      // background refresh - no artificial delay, and still never before the receipt is rendered.
-      if (printAfter || printerCfg.autoPrint) schedulePrint();
       // The save response already carries the saved invoice, so the screen is patched from it here
       // rather than pulling the whole store down again. A full /api/bootstrap fetch after every bill
       // was a second round trip the cashier waited through before the next one could start.
@@ -2963,25 +2965,20 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   function schedulePrint() {
     let waited = 0;
     (function printWhenReady() {
-      // Only the settled receipt. The instant one that appears the moment Complete is tapped carries no
-      // invoice number yet, and waiting for the real number is the whole point of the delay - printing
-      // that copy would put a bill with no number on paper and then print a second, correct one over it.
-      const node = document.querySelector('.receipt-modal:not(.saving) .receipt');
+      const node = document.querySelector('.receipt-modal .receipt');
       const printRoot = document.getElementById('print-root');
       if (node && printRoot) {
         printRoot.innerHTML = '';
         const copy = node.cloneNode(true);
         copy.removeAttribute('style');
         printRoot.appendChild(copy);
-        // Give the browser one paint with the copy in place, then hand over to the print dialog.
         requestAnimationFrame(() => requestAnimationFrame(() => {
           window.print();
-          // Clean up after the dialog closes so the next bill starts from a clean page.
           setTimeout(() => { printRoot.innerHTML = ''; }, 1000);
         }));
         return;
       }
-      if (waited >= 60) {
+      if (waited >= 30) {
         window.print();
         return;
       }
@@ -3663,9 +3660,8 @@ function ReceiptModal({ sale, customers, settings, onClose }) {
         h('div', { className: 'receipt-row receipt-grand' }, h('span', null, t('grandTotalLabel')), h('span', null, money(sale.total))),
         handed > 0 && h('div', { className: 'receipt-row' }, h('span', null, t('amountReceived')), h('span', null, money(handed))),
         change > 0 && h('div', { className: 'receipt-row receipt-change' }, h('span', null, t('changeLabel')), h('span', null, money(change))),
-        due > 0 && h('div', { className: 'receipt-row receipt-due' }, h('span', null, t('udharRemaining')), h('span', null, money(due))),
         baseBalance > 0 ? h('div', { className: 'receipt-row' }, h('span', null, t('remainingUdhar')), h('span', null, money(baseBalance))) : h('div', { className: 'receipt-row' }, h('span', null, t('clearStatus')), h('span', null, t('clearBadge'))),
-        due > 0 && h('div', { className: 'receipt-row receipt-credit' }, h('span', null, t('newUdharAmount')), h('span', null, money(due))),
+        h('div', { className: 'receipt-row receipt-change' }, h('span', null, t('paidLabel')), h('span', null, money(accountPayment))),
         (baseBalance > 0 || due > 0) && h('div', { className: 'receipt-row receipt-grand' }, h('span', null, t('newBalance')), h('span', null, money(newBalanceValue)))),
       delivery && h('div', { className: 'receipt-delivery' },
         h('div', { className: 'receipt-row receipt-delivery-head' }, h('span', null, t('deliveryInfo')), h('span', null, '')),
@@ -3681,7 +3677,7 @@ function ReceiptModal({ sale, customers, settings, onClose }) {
       h('div', { className: 'receipt-credit' },
         h('p', { className: 'credit-title' }, 'Designed and Developed By'),
         h('p', { className: 'credit-name' }, 'Sohaib Ali'),
-        h('p', { className: 'credit-phone' }, 'Mobile No: 03074224449')),
+        h('p', { className: 'credit-phone' }, 'Mobile No: 03716055841')),
       h('div', { className: 'success-actions no-print' },
         customer && customer.phone
           ? h('button', { className: 'wa-btn', onClick: onWhatsapp }, t('whatsappBill'))
