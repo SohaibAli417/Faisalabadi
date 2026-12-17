@@ -2790,7 +2790,7 @@ function POS({ client, data, refresh, applySale, applyCustomer, online, setOnlin
   function localBill(overrides) {
     return {
       preview: !overrides || !overrides.offlineDraft,
-      invoiceNo: null,
+      invoiceNo: 'TEMP-' + Date.now().toString().slice(-6),
       createdAt: new Date().toISOString(),
       createdBy: (data.user && (data.user.displayName || data.user.name)) || '',
       createdByName: (data.user && (data.user.displayName || data.user.name)) || '',
